@@ -28,10 +28,10 @@ Phase 0 already delivered most of what the original "Phase 1 digital vertical sl
 - [ ] Brandon signs off the design's shape (the plan's "Sign-off needed")
 - [x] Built: one execution roll per track per quarter on its own RNG stream; width shrinks with track level and grows with tech debt; projections stay mean-case (the expected quarter, with rolls centered at 0.85)
 - [x] Harness, variance alone (events off): Sales-led's 4/4 quarter-5 clearance drops, and bankruptcies appear on the aggressive builds (Q5 100% → 28%; bankruptcies on every strategy)
-- [ ] Harness, both on: every strategy stays in the 30–50% win band; no crashes, NaNs or clamp violations
+- [ ] Harness, both on: every strategy stays in the 30–50% win band; no crashes, NaNs or clamp violations (no crashes, NaNs or clamp violations; Product-led and CS-led at about 30%, Sales-led and Balanced about 65%, accepted for now: Brandon, 2026-12-21)
 - [ ] "Touch every track every other quarter" still holds as the real skill test
 - [x] 50+ trials per strategy (200)
-- [ ] GDD and STATUS updated
+- [x] GDD and STATUS updated
 
 ### Milestone 3: first-quarter player hints
 **Done when:**
