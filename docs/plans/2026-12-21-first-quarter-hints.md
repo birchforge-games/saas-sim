@@ -1,6 +1,6 @@
 # First-quarter player hints: scoping pass
 
-**Status: Proposed, waiting on Brandon's answers to the questions at the end.** Drafted 2026-12-21 for [Milestone 3](../ROADMAP.md) ("a short scoping pass: which concepts get a hint during the first allocation"). Nothing is built yet.
+**Status: Decided and built** (2026-12-21). Drafted for [Milestone 3](../ROADMAP.md) ("a short scoping pass: which concepts get a hint during the first allocation"); Brandon took the recommendation on all four questions at the end, and the hints are built as described here (`index.html`, "FIRST-QUARTER HINTS"). Waiting on a cold-player playtest.
 
 ## What this has to do
 
@@ -34,7 +34,7 @@ Five in total: the four decided concepts plus the goal. Each is one or two sente
 
 | # | Concept | When it appears (quarter 1 only) | Where | Draft text |
 |---|---|---|---|---|
-| 1 | **The goal** (proposed addition) | On load | Beside the gate chips in Company Vitals | "Raise your Series A at the end of quarter 6: ARR $1.2M+, 15%+ growth, 100%+ NRR and 50+ investor confidence, all four at once. Run out of cash first and it's over." |
+| 1 | **The goal** (added, Brandon 2026-12-21) | On load | Beside the gate chips in Company Vitals | "Raise your Series A at the end of quarter 6: ARR $1.2M+, 15%+ growth, 100%+ NRR and 50+ investor confidence, all four at once. Run out of cash first and it's over." |
 | 2 | **The tracks' tradeoffs** (decided) | On load, after hint 1 is dismissed | Top of Strategic Allocation | "Each track feeds different bars. Sales brings new bookings; Customer Success protects NRR; Product cuts tech debt and grows you organically; Ops cuts burn and steadies the board." |
 | 3 | **Points are cumulative and sticky** (decided) | The first time the player clicks + | Under Points remaining | "Points stay where you put them, and so does their cost: each one adds to your burn every quarter for the rest of the game. You get 3 new points a quarter." |
 | 4 | **Neglect-decay cadence** (decided) | When all 3 points are placed and a track got none | On the skipped track | "{Track} gets nothing this quarter. That's fine once; skip it two quarters running and it loses a level. Any strategy works if you touch every track at least every other quarter." |
@@ -46,12 +46,12 @@ Notes on the drafts:
 - **Hint 5's "about half"** matches the 45% firedrill chance. Macro events (30%) are left implicit in "surprises".
 - **The previews aren't hinted.** The plan for variability said to add no ± range on the dashboard and to revisit only if playtests show the divergence confuses players. A sixth hint could say "The +/− figures show a typical quarter; real results vary". It's an open question below rather than in the set.
 
-## How they behave (proposed)
+## How they behave (as built)
 
 - **Inline callouts, not a modal.** Each is a small box in the panel it explains, with "Got it" to dismiss it. A blocking intro screen front-loads reading the player has no context for yet. Coach marks that dim the screen are heavier to build and feel like a tutorial.
 - **Never blocking.** Every control keeps working while a hint shows; clicking past one dismisses it. This also keeps the balance harness working: it drives `adjustTrack()` and `beginQuarterSequence()` directly, so hints must hold no game state and gate nothing.
 - **Quarter 1 only.** From quarter 2 the existing neglect warning ("neglected last quarter — one more skip decays it") carries the cadence rule.
-- **A "Hide tips" link** on every hint turns off the rest for this game.
+- **A "Hide tips" link** on every hint turns them off. **First game only:** once the player commits quarter 1, the browser remembers (`localStorage`, key `saas-sim:first-quarter-tips-done`) and later games skip them. A **Show tips / Hide tips** button in the header turns them back on or off; turned on during quarter 1, they show at once.
 - **No new game state.** Hints read `state` and never write it, so seeds, replays and the harness are unaffected.
 - **Single file, plain HTML/CSS/JS,** in the game's existing style, with the panel's yellow accent for callouts.
 
@@ -63,15 +63,15 @@ Notes on the drafts:
 - Cheeky flavor text (scoped with event tiering).
 - The "Phase 0 Prototype" header.
 
-## Done when (proposed for Milestone 3)
+## Done when (Milestone 3)
 
-- [ ] Brandon signs off the hint set and wording (the questions below)
-- [ ] Built: the agreed hints appear in quarter 1 at their triggers, inline, dismissible, never blocking; "Hide tips" works
-- [ ] The harness still passes (no game state or flow touched)
+- [x] Brandon signs off the hint set and wording (the questions below; 2026-12-21)
+- [x] Built: the agreed hints appear in quarter 1 at their triggers, inline, dismissible, never blocking; "Hide tips" works (checked in a browser, desktop and phone width)
+- [x] The harness still passes (no game state or flow touched; 200-trial results identical to before)
 - [ ] A cold player sees them during quarter 1 (part of the Milestone 4 timed playtest)
-- [ ] GDD and STATUS updated
+- [x] GDD and STATUS updated
 
-## Questions for Brandon
+## Questions for Brandon (answered 2026-12-21: the recommendation on all four)
 
 1. **The goal hint (hint 1):** add it, given the quarter-6 surprise loss? It's the only hint outside the four decided concepts. *Recommended: yes.*
 2. **A preview hint:** add a sixth hint that the +/− figures show a typical quarter and real results vary? Or wait for a playtest to show the divergence confuses players, as the variability plan said? *Recommended: wait.*
