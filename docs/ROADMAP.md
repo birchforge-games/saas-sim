@@ -35,7 +35,7 @@ Phase 0 already delivered most of what the original "Phase 1 digital vertical sl
 
 ### Milestone 3: first-quarter player hints
 **Done when:**
-- [ ] A short scoping pass: which concepts get a hint during the first allocation (the tracks' tradeoffs, neglect decay, cumulative points, firedrills coming)
+- [ ] A short scoping pass: which concepts get a hint during the first allocation (the tracks' tradeoffs, neglect decay, cumulative points, firedrills coming). Drafted, waiting on Brandon: [plans/2026-12-21-first-quarter-hints.md](plans/2026-12-21-first-quarter-hints.md)
 - [ ] Built; a cold player sees them during quarter 1
 - [ ] GDD and STATUS updated
 

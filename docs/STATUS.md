@@ -38,9 +38,11 @@ Last updated: **2026-12-21** (the variability branch reviewed; hypergrowth strai
 ## Next work
 - Review and merge `variability-system` (pull request open): open decisions 1 and 4 are the sign-off questions on it.
 - A playtest of the tuned branch: whether a 15% shortfall on average reads as fair once the preview shows it.
-- Then, per [ROADMAP.md](ROADMAP.md): first-quarter player hints, the timed playtest checkpoint, event tiering.
+- First-quarter player hints (Milestone 3): the scoping pass is drafted, [plans/2026-12-21-first-quarter-hints.md](plans/2026-12-21-first-quarter-hints.md); it ends with four questions for Brandon. Then build.
+- Then, per [ROADMAP.md](ROADMAP.md): the timed playtest checkpoint, event tiering.
 
 ## Done recently
+- 2026-12-21: the Milestone 3 hint scoping pass drafted (Proposed).
 - 2026-12-21: the strategy spread accepted for now (Brandon); the pull request for `variability-system` opened.
 - 2026-12-20: per-track roll centers (`centerOffset`) added and swept, Sales lower and Product/CS higher; neither closes the gap. Offsets left at 0, so balance is unchanged.
   - Why: every strategy puts points into every track, so one track's center moves all four together. A lower Sales center (overall 0.85–0.90, Sales offset −0.10 to −0.25, 100 trials): Sales-led 27–65%, Product-led faster down at 5–29% (its bookings also come mostly through Sales); for example overall 0.90 with Sales at 0.65 gave 42/12/22/38% for Sales-led / Product-led / CS-led / Balanced. A higher Product and CS center (0.95–1.05) raised every strategy, for example 72/44/55/70%.
