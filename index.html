@@ -302,6 +302,25 @@ const CONFIG = {
   macroBaseChance: 0.30,
   hostingCostPct: 0.08,     // infra/hosting as a share of revenue (COGS)
   startARPA: 500,           // avg revenue per account/month at kickoff
+  // Allocation-outcome variability: a point invested doesn't always convert the same way.
+  // Rationale: docs/plans/2026-08-25-allocation-outcome-variability.md.
+  // Harness-tuned starting values (2026-12-20, Brandon's "moderate width plus shortfall-leaning rolls"):
+  // three times the design pass's widths, centered at 0.85, against the 30-50% win-band target. The sweep
+  // that chose them is in docs/STATUS.md; re-run tools/run-harness.ps1 after any change here.
+  execVariance: {
+    center: 0.85,              // where a roll centers. Below 1.0, execution falls short of plan more often than it
+                               // beats it (a plan is a best case). The live previews use it, so they show the
+                               // expected quarter, not the plan
+    centerOffset: { sales: 0, product: 0, cs: 0, ops: 0 }, // added to center for one track's rolls only
+    maturityFloorBase: 0.84,   // process-maturity term: 0.84 / sqrt(level) — tightens as a track levels up
+    debtFloorBase: 0.18,       // tech-debt term floor at debt=0 — even a mature, low-debt org isn't perfectly predictable
+    debtFloorSlope: 0.60,      // tech-debt term reaches debtFloorBase + this at debt=100
+    baseChaos: 1.1,            // flat multiplier applied to whichever floor (maturity or debt) is wider
+    sdMin: 0.05,
+    sdMax: 1.0,
+    multMin: 0,                // clamp on the sampled execution multiplier itself: at worst a track delivers
+    multMax: 2,                // nothing in a quarter, at best double
+  },
 };
 
 /* =========================================================
@@ -341,6 +360,7 @@ function freshState() {
     lastPnL: null,
     prevQuarterSnapshot: null, // set at the top of finishQuarterMath(); powers QoQ deltas in the review slideshow
     maxCashSeen: CONFIG.startCash, // rendering aid only (cash tank scale) — never read by game math
+    seeds: null, // { execution, events }: the two random streams' seeds, set by resetGame()
     pendingEventLogs: [], // this quarter's macro/firedrill narratives, held back until quarter close
                            // so they can be logged (and shown in the review modal) before the summary line
   };
@@ -386,7 +406,7 @@ const FIREDRILLS = [
         effect: s => { s.techDebt = Math.max(0, s.techDebt - 5); return 'Outage fixed fast — full team pulled in.'; } },
       { label: 'Patch and pray', sub: 'Quick fix, uncertain outcome.',
         effect: s => {
-          if (Math.random() < 0.5) return 'The quick patch held.';
+          if (rng.events() < 0.5) return 'The quick patch held.';
           s.nps -= 10; s.macro.churnAdd += 0.02; return 'The patch didn\'t hold — customers noticed.';
         } },
       { label: 'Deprioritize it — ship the roadmap instead', sub: 'Tech debt keeps compounding.',
@@ -565,6 +585,79 @@ function log(s, msg, cls) {
   s.log.unshift({ msg, cls: cls || '' });
 }
 function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+// Seeded random streams. Every gameplay roll goes through one of two independent, seedable
+// generators (variability design pass, Q3): rng.execution for allocation-outcome variability,
+// rng.events for firedrills and macro events. Separate streams mean a harness can hold one seed
+// fixed and sweep the other, so an outcome swing can be pinned on one source; a shared stream
+// would make every harness result ambiguous. resetGame() seeds both (fresh seeds for a normal
+// game, or the ones passed in); the seeds are kept in state.seeds so any run can be replayed.
+// Math.random() is used only to pick fresh seeds, never for a roll.
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function() {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function newSeed() { return Math.floor(Math.random() * 4294967296); }
+const rng = { execution: null, events: null };
+function seedRng(seeds) {
+  rng.execution = mulberry32(seeds.execution);
+  rng.events = mulberry32(seeds.events);
+}
+
+// Standard normal sample via Box-Muller — a uniform roll alone is flat, and execution variance
+// should cluster near 1.0x rather than being equally likely to be anywhere in its range.
+function gaussianRandom() {
+  let u = 0, v = 0;
+  while (u === 0) u = rng.execution();
+  while (v === 0) v = rng.execution();
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+}
+
+// Allocation-outcome variability: one execution-quality multiplier per track per quarter, centered
+// on 1.0x. Width comes from whichever is wider — process immaturity (a track that's barely been
+// invested in is inherently less predictable) or organizational chaos (high tech debt makes every
+// track harder to execute consistently, not just Sales/Product's own direct effects on it). Using
+// max() rather than multiplying the two together was a deliberate fix: multiplying let a highly
+// leveled track's tight maturity term blunt the tech-debt term almost entirely, which meant a
+// maxed-out-tech-debt, heavily specialized build ended up with LESS variance than a fresh early-game
+// track — backwards, since that build is exactly the case this system needs to add real risk to.
+// This max() departs from the design pass's multiplied form (docs/plans/2026-08-25-allocation-
+// outcome-variability.md, Q2 and Q4), which still waits on Brandon's sign-off.
+function rollExecutionVariance(t, techDebt) {
+  const cfg = CONFIG.execVariance;
+  const debtFloor = cfg.debtFloorBase + (techDebt / 100) * cfg.debtFloorSlope;
+  const sdFor = level => {
+    const maturityFloor = cfg.maturityFloorBase / Math.sqrt(Math.max(level, 1));
+    return clamp(Math.max(maturityFloor, debtFloor) * cfg.baseChaos, cfg.sdMin, cfg.sdMax);
+  };
+  const sample = key => clamp(execCenter(key) + gaussianRandom() * sdFor(t[key]), cfg.multMin, cfg.multMax);
+  return {
+    sales: sample('sales'),
+    product: sample('product'),
+    cs: sample('cs'),
+    ops: sample('ops'),
+  };
+}
+
+// Where a track's roll centers: the shared center plus that track's offset.
+function execCenter(key) {
+  const cfg = CONFIG.execVariance;
+  return cfg.center + (cfg.centerOffset[key] || 0);
+}
+
+// The expected execution-adjusted track levels: each level times its roll's center. The live previews
+// use these wherever finishQuarterMath() uses the rolled levels (te), so a preview shows the typical
+// quarter. Spend always uses the raw levels, in the preview as in the real quarter.
+function expectedEffectiveTracks(t) {
+  return { product: t.product * execCenter('product'), sales: t.sales * execCenter('sales'),
+           cs: t.cs * execCenter('cs'), ops: t.ops * execCenter('ops') };
+}
 function fmtMoney(v) { return '$' + Math.round(v).toLocaleString(); }
 function fmtMoneyOrDash(v) { return v == null ? '—' : fmtMoney(v); }
 function fmtPct(v) { return (v >= 0 ? '' : '') + v.toFixed(1) + '%'; }
@@ -611,6 +704,10 @@ function applyNeglectDecay(s) {
 // finishQuarterMath()'s formulas exactly, minus RNG/macro/firedrill effects, so it's a clean "if this
 // quarter played out with no surprises" baseline — lets a player see consequences before they commit,
 // including the very first decision of the game, when nothing has resolved yet.
+// Deliberately an EXPECTED-CASE projection: no execution roll is drawn here (docs/plans/2026-08-25-
+// allocation-outcome-variability.md, Q3); every roll is taken at its center instead
+// (expectedEffectiveTracks). The realized quarter can diverge from this preview for a third reason
+// (execution variance) alongside the two that already applied (firedrills, macro).
 function computeProjectedQuarter(s) {
   const t = {
     product: s.tracks.product + s.pending.product,
@@ -618,20 +715,21 @@ function computeProjectedQuarter(s) {
     cs: s.tracks.cs + s.pending.cs,
     ops: s.tracks.ops + s.pending.ops,
   };
+  const te = expectedEffectiveTracks(t);
   const mrrStart = s.mrr;
   const overExtended = t.sales > (t.product + t.cs + 2);
 
   let churn = CONFIG.baseChurnQuarterly
-    - t.cs * 0.04
-    - t.product * 0.015
+    - te.cs * 0.04
+    - te.product * 0.015
     + (s.techDebt > 50 ? (s.techDebt - 50) / 100 * 0.5 : 0)
     + (overExtended ? 0.005 : 0);
   churn = clamp(churn, 0.01, 0.5);
 
-  const upsell = mrrStart * (t.cs * 0.012);
+  const upsell = mrrStart * (te.cs * 0.012);
   const wordOfMouth = (s.nps - 50) * 40;
-  const referrals = t.cs * 300;
-  let newBookings = (t.sales * 3000 + t.product * 650 + wordOfMouth + referrals);
+  const referrals = te.cs * 300;
+  let newBookings = (te.sales * 3000 + te.product * 650 + wordOfMouth + referrals);
   if (overExtended) newBookings *= 0.8;
   newBookings = Math.max(0, newBookings);
 
@@ -653,7 +751,7 @@ function computeProjectedQuarter(s) {
   const grossProfit = revenue - cogs;
   const grossMarginPct = revenue > 0 ? (grossProfit / revenue) * 100 : 0;
 
-  const opexDiscount = clamp(t.ops * 0.02, 0, 0.2);
+  const opexDiscount = clamp(te.ops * 0.02, 0, 0.2);
   const rnd = t.product * CONFIG.trackCostMonthly.product * 3 * (1 - opexDiscount);
   const sm = t.sales * CONFIG.trackCostMonthly.sales * 3 * (1 - opexDiscount);
   const ga = (t.ops * CONFIG.trackCostMonthly.ops * 3 + CONFIG.baseOverheadMonthly * 3) * (1 - opexDiscount);
@@ -766,7 +864,7 @@ function computeMonthlyBurnForTracks(t) {
     + t.sales * CONFIG.trackCostMonthly.sales
     + t.cs * CONFIG.trackCostMonthly.cs
     + t.ops * CONFIG.trackCostMonthly.ops;
-  const opsDiscount = clamp(t.ops * 0.02, 0, 0.2);
+  const opsDiscount = clamp(expectedEffectiveTracks(t).ops * 0.02, 0, 0.2); // Ops' gain is execution-dependent, as in finishQuarterMath()
   return burn * (1 - opsDiscount);
 }
 function computeMonthlyBurn(s) {
@@ -914,8 +1012,9 @@ function render() {
   // figures), but their drift formulas are simple and deterministic — mirror finishQuarterMath()
   // exactly here so Product/CS allocation shows its most direct, named effect ("cuts tech debt")
   // instead of that impact being invisible until the quarter actually closes.
-  const projTechDebt = anyPending ? clamp(s.techDebt + (pendingTracks.sales * 1.5 - pendingTracks.product * 3), 0, 100) : null;
-  const projNPS = anyPending ? clamp(s.nps + (pendingTracks.cs * 1.5 + pendingTracks.product * 1.0 - pendingTracks.sales * 0.5), 0, 100) : null;
+  const pendingExpected = expectedEffectiveTracks(pendingTracks); // the drifts use rolled levels in finishQuarterMath()
+  const projTechDebt = anyPending ? clamp(s.techDebt + (pendingExpected.sales * 1.5 - pendingExpected.product * 3), 0, 100) : null;
+  const projNPS = anyPending ? clamp(s.nps + (pendingExpected.cs * 1.5 + pendingExpected.product * 1.0 - pendingExpected.sales * 0.5), 0, 100) : null;
   // Investor Confidence's real formula depends on this quarter's REALIZED growth outcome, which
   // is exactly what projGrowth already gives us whenever pending points exist — so unlike a
   // stray "not projectable" stat, this one just needed the other projections wired together.
@@ -923,7 +1022,7 @@ function render() {
   const projConfidence = anyPending ? clamp(
     s.investorConfidence
       + (projGrowth >= 15 ? 5 : -5)
-      + (pendingTracks.ops * 0.5)
+      + (pendingExpected.ops * 0.5)
       + (projNPS < 30 ? -3 : 0)
       + (projTechDebt > 70 ? -3 : 0)
       + s.macro.confidenceDrift,
@@ -1026,7 +1125,7 @@ window.resetPendingPoints = function() {
 function pickWeighted(items, s) {
   const weighted = items.map(i => ({ item: i, w: i.weight(s) }));
   const total = weighted.reduce((a, b) => a + b.w, 0);
-  let r = Math.random() * total;
+  let r = rng.events() * total;
   for (const w of weighted) { r -= w.w; if (r <= 0) return w.item; }
   return weighted[weighted.length - 1].item;
 }
@@ -1231,8 +1330,8 @@ function beginQuarterSequence() {
   setTimeout(() => {
     setTimePhase('Reading the market…', 35);
     let macroFired = null;
-    if (Math.random() < CONFIG.macroBaseChance) {
-      macroFired = MACRO_EVENTS[Math.floor(Math.random() * MACRO_EVENTS.length)];
+    if (rng.events() < CONFIG.macroBaseChance) {
+      macroFired = MACRO_EVENTS[Math.floor(rng.events() * MACRO_EVENTS.length)];
     }
 
     setTimeout(() => {
@@ -1240,7 +1339,7 @@ function beginQuarterSequence() {
         setTimePhase('Running day-to-day operations…', 65);
         setTimeout(() => {
           let firedrillFired = null;
-          if (Math.random() < CONFIG.firedrillBaseChance) {
+          if (rng.events() < CONFIG.firedrillBaseChance) {
             firedrillFired = pickWeighted(FIREDRILLS, s);
           }
           const closeOutQuarter = () => {
@@ -1319,13 +1418,28 @@ function finishQuarterMath() {
     lastPnL: s.lastPnL,
   };
 
-  // over-extension penalty: sales outrunning product+cs support
+  // over-extension penalty: sales outrunning product+cs support — a structural read of how points
+  // were COMMITTED this quarter, so it deliberately uses raw (unadjusted) track levels, not the
+  // execution-adjusted ones below.
   const overExtended = t.sales > (t.product + t.cs + 2);
+
+  // Allocation-outcome variability: roll one execution-quality multiplier per track for this
+  // quarter, then use the resulting effective levels (te) everywhere a track's invested points
+  // translate into a benefit (bookings, churn reduction, tech-debt/NPS drift, Ops' burn discount).
+  // Committed spend (rnd/sm/ga below) deliberately keeps using raw t — a bad quarter means the
+  // money didn't convert as well, not that less was spent.
+  const execMult = rollExecutionVariance(t, s.techDebt);
+  const te = {
+    sales: t.sales * execMult.sales,
+    product: t.product * execMult.product,
+    cs: t.cs * execMult.cs,
+    ops: t.ops * execMult.ops,
+  };
 
   // churn
   let churn = CONFIG.baseChurnQuarterly
-    - t.cs * 0.04
-    - t.product * 0.015
+    - te.cs * 0.04
+    - te.product * 0.015
     + (s.techDebt > 50 ? (s.techDebt - 50) / 100 * 0.5 : 0)
     + s.macro.churnAdd
     + (overExtended ? 0.005 : 0);
@@ -1333,7 +1447,7 @@ function finishQuarterMath() {
   s.churnHistory.push(churn);
 
   // upsell / expansion — land-and-expand motion; strong enough that a CS-heavy specialist can grow through it
-  const upsell = mrrStart * (t.cs * 0.012);
+  const upsell = mrrStart * (te.cs * 0.012);
 
   // NRR (existing-customer revenue retention, excludes new bookings)
   const nrr = mrrStart > 1 ? ((mrrStart - mrrStart * churn + upsell) / mrrStart) * 100 : 0;
@@ -1343,8 +1457,8 @@ function finishQuarterMath() {
   // referrals (CS-led/advocacy motion) are real secondary channels, giving specialists outside Sales
   // something to actually grow through instead of a hard ARR ceiling no matter how much they invest
   const wordOfMouth = (s.nps - 50) * 40;
-  const referrals = t.cs * 300;
-  let newBookings = (t.sales * 3000 + t.product * 650 + wordOfMouth + referrals) * s.macro.growthMult;
+  const referrals = te.cs * 300;
+  let newBookings = (te.sales * 3000 + te.product * 650 + wordOfMouth + referrals) * s.macro.growthMult;
   if (overExtended) newBookings *= 0.8;
   newBookings = Math.max(0, newBookings);
 
@@ -1368,7 +1482,9 @@ function finishQuarterMath() {
   const grossProfit = revenue - cogs;
   const grossMarginPct = revenue > 0 ? (grossProfit / revenue) * 100 : 0;
 
-  const opexDiscount = clamp(t.ops * 0.02, 0, 0.2); // Ops track = company-wide efficiency lever
+  // Ops' realized efficiency gain this quarter is execution-dependent (te.ops); the spend it's
+  // discounting off of below is not (raw t — committed headcount/overhead gets paid regardless).
+  const opexDiscount = clamp(te.ops * 0.02, 0, 0.2);
   const rnd = t.product * CONFIG.trackCostMonthly.product * 3 * (1 - opexDiscount);
   const sm = t.sales * CONFIG.trackCostMonthly.sales * 3 * (1 - opexDiscount);
   const ga = (t.ops * CONFIG.trackCostMonthly.ops * 3 + CONFIG.baseOverheadMonthly * 3) * (1 - opexDiscount);
@@ -1398,19 +1514,19 @@ function finishQuarterMath() {
   s.cash += operatingIncome;
 
   // tech debt drift
-  s.techDebt = clamp(s.techDebt + (t.sales * 1.5 - t.product * 3), 0, 100);
+  s.techDebt = clamp(s.techDebt + (te.sales * 1.5 - te.product * 3), 0, 100);
 
   // NPS drift — Product's contribution is doubled vs. the original tuning: a genuinely great product
   // delights users on its own, not just via support. This is what makes product-led growth (heavy
   // Product investment driving word-of-mouth bookings) a real path instead of a dead end.
-  s.nps = clamp(s.nps + (t.cs * 1.5 + t.product * 1.0 - t.sales * 0.5), 0, 100);
+  s.nps = clamp(s.nps + (te.cs * 1.5 + te.product * 1.0 - te.sales * 0.5), 0, 100);
 
   // investor confidence drift — growth is the dominant signal, but a board also notices a collapsing
   // product (tech debt) or a collapsing customer base (NPS) even while growth still looks fine
   s.investorConfidence = clamp(
     s.investorConfidence
       + (s.lastGrowthPct >= 15 ? 5 : -5)
-      + (t.ops * 0.5)
+      + (te.ops * 0.5)
       + (s.nps < 30 ? -3 : 0)
       + (s.techDebt > 70 ? -3 : 0)
       + s.macro.confidenceDrift,
@@ -1637,8 +1753,15 @@ window.toggleSound = function() {
   if (soundEnabled) playTone(660, 0.06, { volume: 0.05 });
 };
 
-window.resetGame = function() {
+// seeds (optional): { execution, events }, either one may be left out. A normal game passes
+// nothing and gets fresh seeds; a harness or a bug replay passes the ones it wants.
+window.resetGame = function(seeds) {
   state = freshState();
+  state.seeds = {
+    execution: (seeds && seeds.execution != null) ? seeds.execution >>> 0 : newSeed(),
+    events: (seeds && seeds.events != null) ? seeds.events >>> 0 : newSeed(),
+  };
+  seedRng(state.seeds);
   document.getElementById('endOverlay').classList.remove('show');
   render();
 };

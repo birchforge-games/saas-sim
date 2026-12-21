@@ -36,6 +36,8 @@ docs/ROADMAP.md   — milestones toward the vertical slice
 docs/SETUP.md     — running, deploying, checking balance
 docs/CREDITS.md   — third-party assets (none yet)
 docs/plans/       — design passes for upcoming systems
+tools/harness.html    — the balance harness: checks and a balance report (a dev page, not part of the game)
+tools/run-harness.ps1 — runs the harness headless; the test command (docs/SETUP.md)
 ```
 
 The design history moved here from Notion on 2026-12-16; the repo is the source of truth.

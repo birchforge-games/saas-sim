@@ -1,25 +1,54 @@
 # Status
 
-Last updated: **2026-12-16** (the repo brought up to the studio standard; the design notes moved here from Notion). Read this first when resuming, then [AGENTS.md](../AGENTS.md) and [GDD.md](GDD.md).
+Last updated: **2026-12-21** (the variability branch reviewed; hypergrowth strain split out; seeded random streams added; the balance harness brought into the repo; the win-band target confirmed; the rolls tuned to a moderate width with a shortfall-leaning center; per-track centers tried; the remaining spread accepted for now, and the pull request opened). Read this first when resuming, then [AGENTS.md](../AGENTS.md) and [GDD.md](GDD.md).
 
 ## Where things stand
 - **Phase 0 prototype, live on `main`** (last pushed 2026-08-25): feature-complete through seven rounds of playtesting. Core loop, four allocation tracks, firedrills, macro events, the Series A gate, the P&L and light balance sheet, Company Vitals with persistent gate chips, and the 5-page quarter review are built and balance-tested ([GDD.md](GDD.md), "As built").
-- **Live demo:** GitHub Pages, from `main` (the repo's homepage is `https://birchforge-games.github.io/saas-sim/` since the move to `birchforge-games`). Not checked from a browser since the move.
-- **Allocation-outcome variability, started:** a work-in-progress commit on the `variability-system` branch, `b01b70d` "WIP: allocation-outcome variability and hypergrowth strain" (2026-12-12; about 160 lines of `index.html`). Not merged, and not harness-tested here. It's the top priority (the plan: [plans/2026-08-25-allocation-outcome-variability.md](plans/2026-08-25-allocation-outcome-variability.md)).
-- **Two balance findings wait on that system:** Sales-led clears the gate a quarter early, and there's no real cash tension ([GDD.md](GDD.md), "Known balance findings").
-- **No tests in the repo.** Balance has been checked with an automated multi-trial harness run in past sessions; the harness itself isn't in the repo ([SETUP.md](SETUP.md)).
+- **Live demo:** GitHub Pages, from `main` (`https://birchforge-games.github.io/saas-sim/`). Responds (checked 2026-12-20).
+- **Allocation-outcome variability, in progress on `variability-system`** (top priority; the plan: [plans/2026-08-25-allocation-outcome-variability.md](plans/2026-08-25-allocation-outcome-variability.md)). Not merged.
+  - Built: one execution roll per track per quarter, applied to every formula the track feeds; committed spend stays at plan; track levels never change. The width shrinks with level and grows with tech debt, but uses `max()` of the two terms instead of the plan's multiplied form (a departure, waiting on sign-off).
+  - Built (2026-12-20): **seeded random streams.** `rng.execution` for the rolls and `rng.events` for firedrills and macro events, both seeded by `resetGame(seeds)` and kept in `state.seeds`. Same seeds replay an identical game; each stream can be held fixed while the other varies.
+  - **Tuned (2026-12-20, Brandon's call: moderate width plus shortfall-leaning rolls):** three times the design pass's widths (`maturityFloorBase` 0.84, `debtFloorBase` 0.18, `debtFloorSlope` 0.60, `sdMax` 1), rolls centered at **0.85** (`center`: execution falls short of plan more often than it beats it), clamped to 0–2×. Harness-tuned starting values, not signed off.
+  - **The previews show the expected quarter:** wherever the real quarter uses rolled levels, the P&L preview, the Tech Debt, NPS and Confidence deltas and the runway burn now use each level times the center (`expectedEffectiveTracks()`), so they don't overpromise by 15% every quarter. Spend still uses the raw levels in both.
+  - **Results** (harness, 200 trials per strategy, seed 1). Wins / bankrupt / cleared by Q5:
+
+    | Strategy | Before (baseline) | Variance alone | Both on |
+    |---|---|---|---|
+    | Sales-led | 100% / 0% / 100% | 66% / 18% / 28% | 64% / 17% / 32% |
+    | Product-led | 100% / 0% / 0% | 22% / 43% / 2% | 28% / 38% / 2% |
+    | CS-led | 100% / 0% / 0% | 26% / 30% / 0% | 30% / 28% / 0% |
+    | Balanced | 100% / 0% / 38% | 64% / 14% / 8% | 67% / 14% / 11% |
+    | Sales all-in (bot) | 0% / 94% / 0% | 0% / 94% / 0% | 0% / 92% / 0% |
+    | Random (bot) | 68% / 0% / 24% | 31% / 8% / 5% | 30% / 8% / 8% |
+
+    Both findings move: Sales-led's Q5 clearance falls from 100% to about 30%, and every strategy now goes bankrupt some of the time. Product-led and CS-led land at the band's lower edge; **Sales-led and Balanced sit about 15 points above it.** Brandon accepted that spread for now (2026-12-21); why per-track centers can't close it is below. No single center fits all four, because Sales-led (median ARR about $1.9M) and Balanced (a Sales point every quarter) finish further above the gate than Product-led and CS-led (about $1.3M), so a uniform shortfall hits the thin-cushion strategies first. Two other things to weigh: Product-led loses more often to bankruptcy than to the gate (38%), and the random bot now wins about as often as Product-led and CS-led (30%), so luck may be crowding out the skill of the allocation.
+  - The sweep that chose the values (`both`, wins for Sales-led / Product-led / CS-led / Balanced): at 50 trials, widths 2×, 2.5× and 3× against centers 0.90, 0.85, 0.80 and 0.75, the Product-led and CS-led columns fell through the band (for example 56/56 → 8/2 at 2×) while Sales-led and Balanced stayed 15-40 points higher; at 200 trials, 3× gave 53/14/22/48 at 0.80, 61/21/26/56 at 0.825 and 64/28/30/67 at 0.85, and 2.5× at 0.825 gave 66/20/24/64. 3× at 0.85 is the closest fit with the least harsh bankruptcy rates.
+- **Hypergrowth strain, split out to `hypergrowth-strain`** (2026-12-20): a second system that was in the same WIP commit, not part of the variability plan (it came from the Notion backlog). Its premise doesn't hold: every build, Balanced, CS-led and Product-led included, grows past its 30% threshold and pays the strain in 4 of 6 quarters, so it acts as a flat cost on everyone. Kept unchanged on its own branch, on top of `variability-system`, as a separate decision.
+- **The two balance findings variability was for** (Sales-led clears early; no cash tension, [GDD.md](GDD.md) §8) both move under the tuned values, but Sales-led still wins most (above).
+- **The balance harness is in the repo** (on `variability-system`, 2026-12-20): [`tools/harness.html`](../tools/harness.html) plays the game through its own code; `tools/run-harness.ps1` runs it headless and is the test command ([SETUP.md](SETUP.md)). Seven pass/fail checks (seeded replay, stream independence, the P&L preview mirroring the real math, no errors, NaNs or out-of-range values) all pass, and a deliberately broken preview makes it fail. It's a rebuild from the description of the past sessions' harness, not that harness itself.
+- **The 30–50% win band is the target, and today the decay-safe strategies win about 100%.** The band was measured before the softening pass ([GDD.md](GDD.md) §7); after it, decay-safe play won 20/20, which the rebuilt harness reproduces (`baseline`: Sales-led, Product-led, CS-led and Balanced 100% of 50 runs). Brandon kept 30–50% as the target (2026-12-20).
+- **Width alone couldn't reach it** (sweep with rolls averaging 1.0×, `both`, 50 trials each): Sales-led / Product-led / CS-led / Balanced won 100/96/96/100% at 1×, 86/82/76/90% at 3× and 74/72/70/82% at 4×. Wider rolls add misses at the edges without moving the middle, hence the shortfall-leaning center above.
 
 ## Open decisions (Brandon's)
-1. **Sign off the variability design's constants** (the plan's "Sign-off needed"), or treat them as harness-tuned starting values.
-2. **Finish or restart the WIP branch:** play `variability-system` and decide whether it's the basis for the system.
+1. **Sign off the variability design's shape and constants** (the plan's "Sign-off needed"), including the `max()` width formula the branch uses instead of the plan's multiplied one, or treat them as harness-tuned starting values.
+2. **Hypergrowth strain:** keep, rework (for example a threshold relative to the strategy's own pace, or a much higher one) or drop. It's on `hypergrowth-strain`.
 3. **The order after variability** ([ROADMAP.md](ROADMAP.md), "Open"): Company Morale is recorded as the next major phase after variability, while event tiering is also recorded as following variability.
-4. **The harness:** bring it into the repo (it isn't here), so every balance change can be re-run.
+4. **Luck versus skill:** the random bot now wins about as often as Product-led and CS-led (30%). Is that acceptable for now, or should the width come down once the gap is closed?
 
 ## Next work
-- Allocation-outcome variability: finish it from the WIP branch or the plan, then the plan's harness re-test (variance alone, then with events, 50+ trials per strategy).
+- Review and merge `variability-system` (pull request open): open decisions 1 and 4 are the sign-off questions on it.
+- A playtest of the tuned branch: whether a 15% shortfall on average reads as fair once the preview shows it.
 - Then, per [ROADMAP.md](ROADMAP.md): first-quarter player hints, the timed playtest checkpoint, event tiering.
 
 ## Done recently
+- 2026-12-21: the strategy spread accepted for now (Brandon); the pull request for `variability-system` opened.
+- 2026-12-20: per-track roll centers (`centerOffset`) added and swept, Sales lower and Product/CS higher; neither closes the gap. Offsets left at 0, so balance is unchanged.
+  - Why: every strategy puts points into every track, so one track's center moves all four together. A lower Sales center (overall 0.85–0.90, Sales offset −0.10 to −0.25, 100 trials): Sales-led 27–65%, Product-led faster down at 5–29% (its bookings also come mostly through Sales); for example overall 0.90 with Sales at 0.65 gave 42/12/22/38% for Sales-led / Product-led / CS-led / Balanced. A higher Product and CS center (0.95–1.05) raised every strategy, for example 72/44/55/70%.
+  - The gap is in the base numbers: before any luck, Product-led and CS-led clear the $1.2M ARR bar by about $0.1M at quarter 6, Sales-led by about $0.7M. Narrowing it would take a base-formula design pass (Product's and CS's bookings paths, or Sales' direct term, which the "don't nerf Sales directly" rule covers).
+- 2026-12-20: the rolls tuned (3× width, center 0.85, clamp 0–2×) after a width-by-center sweep; previews switched to the expected quarter (Brandon chose moderate width plus shortfall-leaning rolls).
+- 2026-12-20: the 30–50% target confirmed (Brandon); a roll-width sweep run; the harness gained `-Set` overrides, and its runner now stops the server it starts (the Windows Store `python` launcher had left it running).
+- 2026-12-20: the balance harness and the test command added (`tools/`); SETUP and AGENTS updated.
+- 2026-12-20: `variability-system` reviewed against the plan; hypergrowth strain moved to `hypergrowth-strain`; seeded random streams added; `main` merged into the branch.
 - 2026-12-16: the repo brought up to the studio's game repo standard: `AGENTS.md` (from `CLAUDE.md`, which now points to it), `GEMINI.md`, and `docs/` with the GDD, roadmap, status, setup and credits; the Notion design notes moved into `docs/GDD.md`, `docs/ROADMAP.md` and `docs/plans/`.
 - 2026-12-12: the variability work pushed to `variability-system` (WIP).
 - 2026-12-12: the repo moved to `birchforge-games`.

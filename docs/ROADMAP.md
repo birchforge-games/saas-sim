@@ -6,7 +6,7 @@ From Notion's "Vertical Slice Plan" (2026-07-30) as reordered in the reprioritiz
 
 Phase 0 already delivered most of what the original "Phase 1 digital vertical slice" was scoped to prove: it's a real playable build. What's left is the harder question: **not "can this be played," but "does a cold player get a satisfying sit-down session out of this, not just a fast validated loop."**
 
-**Already proven (don't re-litigate):** the core loop and SWOT coupling create real tension; the three stat → event feedback loops work; specialization is viable under the "touch every track every other quarter" rule; balance sits in a 30–50% win band by harness. Every milestone below re-runs the harness before it's called done.
+**Already proven (don't re-litigate):** the core loop and SWOT coupling create real tension; the three stat → event feedback loops work; specialization is viable under the "touch every track every other quarter" rule. (The 30–50% win band was measured before the softening pass, [GDD.md](GDD.md) §7; decay-safe strategies now win about 100% by the harness. 30–50% stays the target: Brandon, 2026-12-20.) Every milestone below re-runs the harness before it's called done.
 
 **Pacing target** (Proposed): **20–30 minutes for a full arc**, still Seed → Series A over 6 quarters. Add decision surface before reaching for a longer arc; if 6 quarters still resolves in under 10 minutes after the milestones below, revisit arc length next.
 
@@ -22,16 +22,16 @@ Phase 0 already delivered most of what the original "Phase 1 digital vertical sl
 ## Next
 
 ### Milestone 2: allocation-outcome variability (top priority)
-[Plan](plans/2026-08-25-allocation-outcome-variability.md). A work-in-progress commit is on `variability-system` (2026-12-12).
+[Plan](plans/2026-08-25-allocation-outcome-variability.md). Built and harness-tuned on `variability-system` (2026-12-20; results in [STATUS.md](STATUS.md)).
 
 **Done when:**
 - [ ] Brandon signs off the design's shape (the plan's "Sign-off needed")
-- [ ] Built: one execution roll per track per quarter on its own RNG stream; width shrinks with track level and grows with tech debt; projections stay mean-case
-- [ ] Harness, variance alone (events off): Sales-led's 4/4 quarter-5 clearance drops, and bankruptcies appear on the aggressive builds
-- [ ] Harness, both on: every strategy stays in the 30–50% win band; no crashes, NaNs or clamp violations
+- [x] Built: one execution roll per track per quarter on its own RNG stream; width shrinks with track level and grows with tech debt; projections stay mean-case (the expected quarter, with rolls centered at 0.85)
+- [x] Harness, variance alone (events off): Sales-led's 4/4 quarter-5 clearance drops, and bankruptcies appear on the aggressive builds (Q5 100% → 28%; bankruptcies on every strategy)
+- [ ] Harness, both on: every strategy stays in the 30–50% win band; no crashes, NaNs or clamp violations (no crashes, NaNs or clamp violations; Product-led and CS-led at about 30%, Sales-led and Balanced about 65%, accepted for now: Brandon, 2026-12-21)
 - [ ] "Touch every track every other quarter" still holds as the real skill test
-- [ ] 50+ trials per strategy
-- [ ] GDD and STATUS updated
+- [x] 50+ trials per strategy (200)
+- [x] GDD and STATUS updated
 
 ### Milestone 3: first-quarter player hints
 **Done when:**

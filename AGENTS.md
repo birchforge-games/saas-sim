@@ -16,15 +16,19 @@ Follow the studio [Git workflow](https://github.com/birchforge-games/studio/blob
 3. The plan for the work in hand, in `docs/plans/`.
 
 ## Commands
-No build step and no test runner. Open `index.html` in a browser, or serve it locally:
+No build step. Open `index.html` in a browser, or serve it locally:
 ```
 python3 -m http.server 8000     # then visit http://localhost:8000
 ```
-Details, and how balance is checked, in [docs/SETUP.md](docs/SETUP.md).
+Test command, run before every commit (the balance harness, headless; exits 1 if a check fails):
+```
+powershell -ExecutionPolicy Bypass -File tools\run-harness.ps1
+```
+Details, other platforms, and how to read the balance report in [docs/SETUP.md](docs/SETUP.md).
 
 ## Cloud sessions
 Studio-wide split: [cloud and local sessions](https://github.com/birchforge-games/studio/blob/main/AGENTS.md#cloud-and-local-sessions). For this game:
-- Cloud environment: none needed beyond a browser for checks; a cloud session can serve `index.html` and drive it headless (Playwright) to check it loads and plays.
+- Cloud environment: none needed beyond a browser for checks; a cloud session can serve the repo and run `tools/harness.html` headless in Chromium (docs/SETUP.md) to check the game and its balance.
 - Needs Brandon's PC: playtests.
 
 ## Scope
