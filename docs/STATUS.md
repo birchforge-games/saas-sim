@@ -1,6 +1,6 @@
 # Status
 
-Last updated: **2026-12-20** (the variability branch reviewed; hypergrowth strain split out; seeded random streams added; the balance harness brought into the repo; the win-band target confirmed; the rolls tuned to a moderate width with a shortfall-leaning center). Read this first when resuming, then [AGENTS.md](../AGENTS.md) and [GDD.md](GDD.md).
+Last updated: **2026-12-20** (the variability branch reviewed; hypergrowth strain split out; seeded random streams added; the balance harness brought into the repo; the win-band target confirmed; the rolls tuned to a moderate width with a shortfall-leaning center; per-track centers tried). Read this first when resuming, then [AGENTS.md](../AGENTS.md) and [GDD.md](GDD.md).
 
 ## Where things stand
 - **Phase 0 prototype, live on `main`** (last pushed 2026-08-25): feature-complete through seven rounds of playtesting. Core loop, four allocation tracks, firedrills, macro events, the Series A gate, the P&L and light balance sheet, Company Vitals with persistent gate chips, and the 5-page quarter review are built and balance-tested ([GDD.md](GDD.md), "As built").
@@ -33,7 +33,10 @@ Last updated: **2026-12-20** (the variability branch reviewed; hypergrowth strai
 1. **Sign off the variability design's shape and constants** (the plan's "Sign-off needed"), including the `max()` width formula the branch uses instead of the plan's multiplied one, or treat them as harness-tuned starting values.
 2. **Hypergrowth strain:** keep, rework (for example a threshold relative to the strategy's own pace, or a much higher one) or drop. It's on `hypergrowth-strain`.
 3. **The order after variability** ([ROADMAP.md](ROADMAP.md), "Open"): Company Morale is recorded as the next major phase after variability, while event tiering is also recorded as following variability.
-4. **Closing the remaining gap:** Sales-led and Balanced win about 65%, Product-led and CS-led about 30%. One option on-brief for the plan ("a marketing dollar doesn't always convert the same way") is a lower center for the Sales track's rolls only; it would bring Sales-led and Balanced down without touching Product-led and CS-led. Because it's a Sales-specific lean, it sits close to the "don't nerf Sales directly" rule, so it's your call. Alternatives: accept the spread, or lift Product-led and CS-led instead.
+4. **Closing the remaining gap** (Sales-led and Balanced win about 65%, Product-led and CS-led about 30%). **Per-track centers can't do it** (tried 2026-12-20 at Brandon's request; `centerOffset` is in the code, all 0). Every strategy puts points into every track, so moving one track's center moves all four together:
+   - A lower center for Sales only (overall 0.85–0.90, Sales offset −0.10 to −0.25, 100 trials, `both`): Sales-led fell to 27–65%, but Product-led fell faster (5–29%), because its bookings also come mostly through Sales. For example, overall 0.90 with Sales at 0.65: Sales-led 42%, Product-led 12%, CS-led 22%, Balanced 38%.
+   - A higher center for Product and CS (0.95–1.05, with Sales at 0.85 or 0.75): every strategy rose, for example 72/44/55/70% with Product and CS at 1.05 and Sales at 0.75.
+   - The gap is in the base numbers: before any luck, Product-led and CS-led clear the $1.2M ARR bar by about $0.1M at quarter 6, Sales-led by about $0.7M, so any shortfall drops the thin-margin strategies first. Options: accept the spread for now; or a base-formula pass (a design pass first) that narrows the margins, for example strengthening Product's and CS's bookings paths, or Sales' direct bookings term, which the "don't nerf Sales directly" rule covers.
 5. **Luck versus skill:** the random bot now wins about as often as Product-led and CS-led (30%). Is that acceptable for now, or should the width come down once the gap is closed?
 
 ## Next work
@@ -42,6 +45,7 @@ Last updated: **2026-12-20** (the variability branch reviewed; hypergrowth strai
 - Then, per [ROADMAP.md](ROADMAP.md): first-quarter player hints, the timed playtest checkpoint, event tiering.
 
 ## Done recently
+- 2026-12-20: per-track roll centers (`centerOffset`) added and swept, Sales lower and Product/CS higher; neither closes the gap (open decision 4). Offsets left at 0, so balance is unchanged.
 - 2026-12-20: the rolls tuned (3× width, center 0.85, clamp 0–2×) after a width-by-center sweep; previews switched to the expected quarter (Brandon chose moderate width plus shortfall-leaning rolls).
 - 2026-12-20: the 30–50% target confirmed (Brandon); a roll-width sweep run; the harness gained `-Set` overrides, and its runner now stops the server it starts (the Windows Store `python` launcher had left it running).
 - 2026-12-20: the balance harness and the test command added (`tools/`); SETUP and AGENTS updated.

@@ -117,13 +117,13 @@ function harnessDriver() {
     const savedChances = { macro: CONFIG.macroBaseChance, firedrill: CONFIG.firedrillBaseChance };
     const realRoll = rollExecutionVariance;
     const ev = CONFIG.execVariance;
-    const savedCenter = ev.center;
+    const savedCenter = ev.center, savedOffsets = { ...ev.centerOffset };
     const result = { quarters: [], events: [], error: null, rangeErrors: [], execOutOfRange: 0, previewMaxDiff: 0 };
     try {
       window.setTimeout = f => { f(); return 0; };   // animations play out instantly
       soundEnabled = false;
       if (!opts.eventsOn) { CONFIG.macroBaseChance = 0; CONFIG.firedrillBaseChance = 0; }
-      if (opts.atPlan) ev.center = 1;
+      if (opts.atPlan) { ev.center = 1; for (const k of TRACKS) ev.centerOffset[k] = 0; }
       window.rollExecutionVariance = (t, d) => {
         const m = realRoll(t, d);
         for (const k of TRACKS) if (!(m[k] >= ev.multMin && m[k] <= ev.multMax)) result.execOutOfRange++;
@@ -171,7 +171,7 @@ function harnessDriver() {
       window.rollExecutionVariance = realRoll;
       CONFIG.macroBaseChance = savedChances.macro;
       CONFIG.firedrillBaseChance = savedChances.firedrill;
-      ev.center = savedCenter;
+      ev.center = savedCenter; Object.assign(ev.centerOffset, savedOffsets);
       document.getElementById('endOverlay').classList.remove('show');
     }
     return result;

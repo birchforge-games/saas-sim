@@ -311,6 +311,7 @@ const CONFIG = {
     center: 0.85,              // where a roll centers. Below 1.0, execution falls short of plan more often than it
                                // beats it (a plan is a best case). The live previews use it, so they show the
                                // expected quarter, not the plan
+    centerOffset: { sales: 0, product: 0, cs: 0, ops: 0 }, // added to center for one track's rolls only
     maturityFloorBase: 0.84,   // process-maturity term: 0.84 / sqrt(level) — tightens as a track levels up
     debtFloorBase: 0.18,       // tech-debt term floor at debt=0 — even a mature, low-debt org isn't perfectly predictable
     debtFloorSlope: 0.60,      // tech-debt term reaches debtFloorBase + this at debt=100
@@ -635,21 +636,27 @@ function rollExecutionVariance(t, techDebt) {
     const maturityFloor = cfg.maturityFloorBase / Math.sqrt(Math.max(level, 1));
     return clamp(Math.max(maturityFloor, debtFloor) * cfg.baseChaos, cfg.sdMin, cfg.sdMax);
   };
-  const sample = level => clamp(cfg.center + gaussianRandom() * sdFor(level), cfg.multMin, cfg.multMax);
+  const sample = key => clamp(execCenter(key) + gaussianRandom() * sdFor(t[key]), cfg.multMin, cfg.multMax);
   return {
-    sales: sample(t.sales),
-    product: sample(t.product),
-    cs: sample(t.cs),
-    ops: sample(t.ops),
+    sales: sample('sales'),
+    product: sample('product'),
+    cs: sample('cs'),
+    ops: sample('ops'),
   };
 }
 
-// The expected execution-adjusted track levels: each level times the roll's center. The live previews
+// Where a track's roll centers: the shared center plus that track's offset.
+function execCenter(key) {
+  const cfg = CONFIG.execVariance;
+  return cfg.center + (cfg.centerOffset[key] || 0);
+}
+
+// The expected execution-adjusted track levels: each level times its roll's center. The live previews
 // use these wherever finishQuarterMath() uses the rolled levels (te), so a preview shows the typical
 // quarter. Spend always uses the raw levels, in the preview as in the real quarter.
 function expectedEffectiveTracks(t) {
-  const c = CONFIG.execVariance.center;
-  return { product: t.product * c, sales: t.sales * c, cs: t.cs * c, ops: t.ops * c };
+  return { product: t.product * execCenter('product'), sales: t.sales * execCenter('sales'),
+           cs: t.cs * execCenter('cs'), ops: t.ops * execCenter('ops') };
 }
 function fmtMoney(v) { return '$' + Math.round(v).toLocaleString(); }
 function fmtMoneyOrDash(v) { return v == null ? '—' : fmtMoney(v); }
