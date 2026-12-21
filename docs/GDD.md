@@ -175,3 +175,4 @@ Single file, `index.html`, live on GitHub Pages from `main`.
 | Phase 0 | A light balance sheet: totals only | Enough for the slice; a fuller model stays backlog | Brandon (round 2) |
 | Phase 0 | Starting cash $1.6M | $1.5M too tight, $1.75M overcorrected | Harness |
 | 2026-12-16 | Design notes move from Notion into this repo | Git is the studio's source of truth | Studio standard |
+| 2026-12-20 | The 30–50% win band stays the balance target for the decay-safe strategies, though today's harness puts them at about 100% | The band was measured before the softening pass (§7); since it, decay-safe play wins nearly always | Brandon |

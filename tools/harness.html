@@ -17,7 +17,9 @@
 
   Needs the game served over http (an iframe can't be read from file://). How to run it, in a
   browser or headless: docs/SETUP.md. URL parameters: trials (default 50), seed (default 1),
-  modes (comma list of baseline, variance, both; default all three).
+  modes (comma list of baseline, variance, both; default all three), set (CONFIG overrides for tuning
+  experiments, without editing the game: semicolon-separated path=number pairs, for example
+  set=execVariance.maturityFloorBase=0.56;execVariance.sdMax=1).
 -->
 <style>
   body { font: 14px/1.45 system-ui, sans-serif; margin: 24px; color: #1d2330; background: #fafbfc; }
@@ -54,6 +56,10 @@ const TRIALS = Math.max(1, parseInt(params.get('trials') || '50', 10));
 const BASE_SEED = (parseInt(params.get('seed') || '1', 10) >>> 0);
 const ALL_MODES = ['baseline', 'variance', 'both'];
 const MODES = (params.get('modes') || ALL_MODES.join(',')).split(',').map(m => m.trim()).filter(m => ALL_MODES.includes(m));
+const OVERRIDES = (params.get('set') || '').split(';').map(x => x.trim()).filter(Boolean).map(x => {
+  const i = x.lastIndexOf('=');
+  return { path: x.slice(0, i).trim(), value: Number(x.slice(i + 1)) };
+});
 
 /* ---------- strategies ----------
    Each is a cycle of per-quarter allocations (3 points a quarter), picked by quarter number.
@@ -166,7 +172,16 @@ function harnessDriver() {
     }
     return result;
   }
-  return { playGame, gate: CONFIG.seriesAGate };
+  // Tuning experiments: set a numeric CONFIG value by its dotted path (an existing one only).
+  function setConfig(path, value) {
+    const keys = path.split('.');
+    let obj = CONFIG;
+    for (const k of keys.slice(0, -1)) obj = obj[k];
+    const last = keys[keys.length - 1];
+    if (!obj || typeof obj[last] !== 'number' || !Number.isFinite(value)) throw new Error(`Can't set CONFIG.${path} to ${value}`);
+    obj[last] = value;
+  }
+  return { playGame, setConfig, gate: CONFIG.seriesAGate };
 }
 
 /* ---------- helpers ---------- */
@@ -293,6 +308,7 @@ function run() {
   try {
     const game = document.getElementById('game').contentWindow;
     const drv = game.eval('(' + harnessDriver.toString() + ')()');
+    for (const o of OVERRIDES) drv.setConfig(o.path, o.value);
     checks = runChecks(drv);
     balance = runBalance(drv);
     checks = checks.concat(sanityChecks(balance));
@@ -303,14 +319,16 @@ function run() {
   renderChecks(checks);
   renderBalance(balance);
   const seconds = ((performance.now() - started) / 1000).toFixed(1);
-  document.getElementById('harness-json').textContent = JSON.stringify({ trials: TRIALS, seed: BASE_SEED, modes: MODES, seconds: +seconds, checks, balance }, null, 2);
+  document.getElementById('harness-json').textContent = JSON.stringify({ trials: TRIALS, seed: BASE_SEED, modes: MODES, overrides: OVERRIDES, seconds: +seconds, checks, balance }, null, 2);
   status.dataset.status = pass ? 'PASS' : 'FAIL';
   status.textContent = `HARNESS: ${pass ? 'PASS' : 'FAIL'} (${checks.filter(c => c.pass).length}/${checks.length} checks, ${seconds}s)`;
   document.title = `${pass ? 'PASS' : 'FAIL'} - SaaS Sim balance harness`;
 }
 
 document.getElementById('params').textContent =
-  `${TRIALS} trials per strategy per mode, base seed ${BASE_SEED}, modes: ${MODES.join(', ')}. Change with ?trials=&seed=&modes= in the URL.`;
+  `${TRIALS} trials per strategy per mode, base seed ${BASE_SEED}, modes: ${MODES.join(', ')}` +
+  (OVERRIDES.length ? `, CONFIG overrides: ${OVERRIDES.map(o => o.path + '=' + o.value).join(', ')}` : '') +
+  '. Change with ?trials=&seed=&modes=&set= in the URL.';
 document.getElementById('game').addEventListener('load', () => setTimeout(run, 30));
 </script>
 </body>

@@ -3,12 +3,14 @@
 # Needs Python (for a local web server) and Chrome or Edge. Usage, from the repo root:
 #   powershell -ExecutionPolicy Bypass -File tools\run-harness.ps1
 #   powershell -ExecutionPolicy Bypass -File tools\run-harness.ps1 -Trials 200 -Seed 7 -Modes both
+#   ... -Set 'execVariance.maturityFloorBase=0.56;execVariance.sdMax=1'   (tuning experiments; the game file is untouched)
 param(
   [int]$Trials = 50,
   [int]$Seed = 1,
   [string]$Modes = 'baseline,variance,both',
   [int]$Port = 8099,
-  [string]$Browser = ''
+  [string]$Browser = '',
+  [string]$Set = ''
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -29,6 +31,9 @@ $work = Join-Path $env:TEMP "saas-sim-harness-$PID"
 New-Item -ItemType Directory -Force $work | Out-Null
 $server = $null
 try {
+  if (Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue) {
+    Write-Host "Port $Port is already in use; pass -Port <n>."; exit 1
+  }
   $server = Start-Process -FilePath python -ArgumentList @('-m', 'http.server', "$Port", '--bind', '127.0.0.1') `
     -WorkingDirectory $root -PassThru -WindowStyle Hidden
   $up = $false
@@ -39,6 +44,7 @@ try {
   if (-not $up) { Write-Host "The local server didn't start on port $Port."; exit 1 }
 
   $url = "http://127.0.0.1:$Port/tools/harness.html?trials=$Trials&seed=$Seed&modes=$Modes"
+  if ($Set) { $url += '&set=' + [uri]::EscapeDataString($Set) }
   $out = Join-Path $work 'harness.html'
   $browserArgs = @('--headless=new', '--disable-gpu', '--no-first-run', "--user-data-dir=$work\profile",
                    '--virtual-time-budget=1800000', '--dump-dom', $url)
@@ -73,6 +79,11 @@ try {
   if ($status.Groups[1].Value -eq 'PASS') { exit 0 } else { exit 1 }
 }
 finally {
-  if ($server -and -not $server.HasExited) { Stop-Process -Id $server.Id -Force }
+  if ($server) {
+    # The Windows Store python.exe is a launcher that starts the real Python as a child: stop both.
+    Get-CimInstance Win32_Process -Filter "ParentProcessId=$($server.Id)" -ErrorAction SilentlyContinue |
+      ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+    if (-not $server.HasExited) { Stop-Process -Id $server.Id -Force -ErrorAction SilentlyContinue }
+  }
   Remove-Item -Recurse -Force $work -ErrorAction SilentlyContinue
 }

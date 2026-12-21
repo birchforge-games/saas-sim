@@ -6,7 +6,7 @@ From Notion's "Vertical Slice Plan" (2026-07-30) as reordered in the reprioritiz
 
 Phase 0 already delivered most of what the original "Phase 1 digital vertical slice" was scoped to prove: it's a real playable build. What's left is the harder question: **not "can this be played," but "does a cold player get a satisfying sit-down session out of this, not just a fast validated loop."**
 
-**Already proven (don't re-litigate):** the core loop and SWOT coupling create real tension; the three stat → event feedback loops work; specialization is viable under the "touch every track every other quarter" rule; balance sits in a 30–50% win band by harness. Every milestone below re-runs the harness before it's called done.
+**Already proven (don't re-litigate):** the core loop and SWOT coupling create real tension; the three stat → event feedback loops work; specialization is viable under the "touch every track every other quarter" rule. (The 30–50% win band was measured before the softening pass, [GDD.md](GDD.md) §7; decay-safe strategies now win about 100% by the harness. 30–50% stays the target: Brandon, 2026-12-20.) Every milestone below re-runs the harness before it's called done.
 
 **Pacing target** (Proposed): **20–30 minutes for a full arc**, still Seed → Series A over 6 quarters. Add decision surface before reaching for a longer arc; if 6 quarters still resolves in under 10 minutes after the milestones below, revisit arc length next.
 
