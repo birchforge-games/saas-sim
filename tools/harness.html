@@ -112,7 +112,8 @@ function harnessDriver() {
   }
   function playGame(opts) {
     // opts: { seeds: {execution, events}, choiceSeed, cycle, eventsOn, pinExecution, atPlan, checkPreview }
-    // pinExecution: every roll lands on its center. atPlan: the center is 1.0 for this run.
+    // pinExecution: every roll lands on its expected value, the one the previews assume (expectedExecMult:
+    // the clamped roll's true average). atPlan: the center is 1.0 for this run, so pinned rolls land on 1.0x.
     const realSetTimeout = window.setTimeout;
     const savedChances = { macro: CONFIG.macroBaseChance, firedrill: CONFIG.firedrillBaseChance };
     const realRoll = rollExecutionVariance;
@@ -125,12 +126,13 @@ function harnessDriver() {
       if (!opts.eventsOn) { CONFIG.macroBaseChance = 0; CONFIG.firedrillBaseChance = 0; }
       if (opts.atPlan) { ev.center = 1; for (const k of TRACKS) ev.centerOffset[k] = 0; }
       window.rollExecutionVariance = (t, d) => {
-        const m = realRoll(t, d);
+        const m = opts.pinExecution
+          ? Object.fromEntries(TRACKS.map(k => [k, expectedExecMult(k, t[k], d)]))
+          : realRoll(t, d);
         for (const k of TRACKS) if (!(m[k] >= ev.multMin && m[k] <= ev.multMax)) result.execOutOfRange++;
         return m;
       };
       resetGame(opts.seeds);
-      if (opts.pinExecution) rng.execution = () => 0.25; // Box-Muller with u = v = 0.25 gives ~0: every roll at its center
       const choice = mulberry32(opts.choiceSeed);
       let minCash = state.cash, clearedQ5 = false, guard = 0;
       while (!state.over && state.quarter < CONFIG.maxQuarters && guard++ < 20) {
@@ -225,7 +227,7 @@ function runChecks(drv) {
     if (r.error) errs.push(`${name}: ${r.error}`);
     worst = Math.max(worst, r.previewMaxDiff);
   }
-  add('The P&L preview matches the real quarter (rolls pinned at their center, events off)', !errs.length && worst < 1,
+  add('The P&L preview matches the real quarter (rolls pinned at their expected value, events off)', !errs.length && worst < 1,
     errs.length ? errs.join('; ') : `largest difference ${money(worst)} over every line of every quarter`);
   return checks;
 }
