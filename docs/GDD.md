@@ -177,6 +177,7 @@ Single file, `index.html`, live on GitHub Pages from `main`.
 | Phase 0 | A light balance sheet: totals only | Enough for the slice; a fuller model stays backlog | Brandon (round 2) |
 | Phase 0 | Starting cash $1.6M | $1.5M too tight, $1.75M overcorrected | Harness |
 | 2026-12-16 | Design notes move from Notion into this repo | Git is the studio's source of truth | Studio standard |
+| 2026-12-21 | Drop hypergrowth strain (built in the variability WIP commit, never merged) | Every strategy crossed its 30% growth threshold, so it acted as a flat cost on everyone rather than a price on growth at all costs; the code stays in commit `b01b70d` | Brandon |
 | 2026-12-21 | First-quarter hints: five (the goal, added to the four decided concepts), inline and never blocking, first game only with a Show tips toggle; no preview hint until a playtest shows the need; the drafted wording as is | The recommendation on each of the scoping pass's questions | Brandon |
 | 2026-12-21 | Accept the strategy spread for now: Sales-led and Balanced win about 65%, Product-led and CS-led about 30%; no base-formula pass yet | Per-track roll centers move every strategy together; the gap is in the base numbers, which would need its own design pass | Brandon |
 | 2026-12-20 | Variability uses a moderate width plus rolls that lean toward shortfall (centered below 1.0×), not width alone; the previews show the expected quarter | A width-only sweep couldn't reach the band without letting dice decide; rolls averaging 1.0× don't move the middle | Brandon (after the harness sweep) |
