@@ -2,7 +2,9 @@
 
 A browser-based SaaS business simulation game. Play as a founder taking a company from Seed to Series A over 6 quarters — allocate strategic points across four tracks (Product, Sales & Marketing, Customer Success, Ops/Efficiency), navigate firedrills and macro events, and try to clear the Series A gate before you run out of cash.
 
-**Play it:** open `index.html` in any browser, or visit the live GitHub Pages demo (link TBD once Pages is enabled).
+**Play it:** open `index.html` in any browser, or play the live demo on GitHub Pages: https://birchforge-games.github.io/saas-sim/
+
+A [Birchforge Games](https://github.com/birchforge-games/studio) project.
 
 Single-file HTML, zero dependencies, zero build step.
 
@@ -16,7 +18,7 @@ To raise, you need all four at once by quarter 6:
 
 ## Current status
 
-Phase 0 prototype — feature-complete through several rounds of playtesting. See `CLAUDE.md` for full project context, design history, and what's next; the short version:
+Phase 0 prototype — feature-complete through several rounds of playtesting. Where things stand and what's next: [docs/STATUS.md](docs/STATUS.md). The short version:
 
 - Core loop, allocation tracks, firedrills, macro events, and the Series A gate are built and balance-tested.
 - Company Vitals panel (cash tank, runway forecast, persistent gate-status chips), a 5-page quarter-close review slideshow with QoQ deltas throughout, full P&L/balance sheet, and delta previews on all allocation-influenced metrics are all shipped.
@@ -25,10 +27,18 @@ Phase 0 prototype — feature-complete through several rounds of playtesting. Se
 ## Repo structure
 
 ```
-index.html   — the game (single file, no build step)
-README.md    — this file
-CLAUDE.md    — full project context for AI-assisted development
+index.html        — the game (single file, no build step)
+README.md         — this file
+AGENTS.md         — rules for AI agents (CLAUDE.md and GEMINI.md point to it)
+docs/GDD.md       — the design: pillars, the real-world numbers, the mechanics as built, balance findings, backlog
+docs/STATUS.md    — where things stand and what's next
+docs/ROADMAP.md   — milestones toward the vertical slice
+docs/SETUP.md     — running, deploying, checking balance
+docs/CREDITS.md   — third-party assets (none yet)
+docs/plans/       — design passes for upcoming systems
 ```
+
+The design history moved here from Notion on 2026-12-16; the repo is the source of truth.
 
 ## Local development
 
