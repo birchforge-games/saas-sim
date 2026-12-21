@@ -131,6 +131,8 @@ Single file, `index.html`, live on GitHub Pages from `main`.
 
 **Both are deferred to the same fix: allocation-outcome variability**, not a targeted nerf (Brandon). Both are the explicit test criteria for it: [plans/2026-08-25-allocation-outcome-variability.md](plans/2026-08-25-allocation-outcome-variability.md).
 
+**Progress on `variability-system` (2026-12-20, harness, 200 trials):** with the tuned rolls, Sales-led's Q5 clearance falls from 100% to about 30%, and every strategy now goes bankrupt some of the time (14–38%). Sales-led and Balanced still win about 65% against Product-led's and CS-led's 30%: [STATUS.md](STATUS.md).
+
 **Known simplifications** (flagged, not urgent):
 - Churn and growth are flat quarterly rates, not compounding monthly (the benchmarks are monthly).
 - Firedrill and macro pools are static lists, not a scaling difficulty curve.
@@ -175,4 +177,5 @@ Single file, `index.html`, live on GitHub Pages from `main`.
 | Phase 0 | A light balance sheet: totals only | Enough for the slice; a fuller model stays backlog | Brandon (round 2) |
 | Phase 0 | Starting cash $1.6M | $1.5M too tight, $1.75M overcorrected | Harness |
 | 2026-12-16 | Design notes move from Notion into this repo | Git is the studio's source of truth | Studio standard |
+| 2026-12-20 | Variability uses a moderate width plus rolls that lean toward shortfall (centered below 1.0×), not width alone; the previews show the expected quarter | A width-only sweep couldn't reach the band without letting dice decide; rolls averaging 1.0× don't move the middle | Brandon (after the harness sweep) |
 | 2026-12-20 | The 30–50% win band stays the balance target for the decay-safe strategies, though today's harness puts them at about 100% | The band was measured before the softening pass (§7); since it, decay-safe play wins nearly always | Brandon |

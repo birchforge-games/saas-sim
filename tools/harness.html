@@ -76,11 +76,11 @@ const STRATEGIES = {
 };
 
 /* ---------- modes ----------
-   baseline: events on, execution rolls pinned at 1.0x (the game as it was before variability).
+   baseline: events on, execution rolls fixed at exactly 1.0x (the game as it was before variability).
    variance: execution rolls on, firedrills and macro events off (the plan's re-test, step 1).
    both:     everything on (the plan's re-test, step 2). */
 const MODE_INFO = {
-  baseline: { eventsOn: true,  pinExecution: true,  label: 'Baseline: events on, no execution variance' },
+  baseline: { eventsOn: true,  pinExecution: true, atPlan: true, label: 'Baseline: events on, no execution variance (rolls fixed at 1.0x)' },
   variance: { eventsOn: false, pinExecution: false, label: 'Variance alone: execution variance on, events off' },
   both:     { eventsOn: true,  pinExecution: false, label: 'Both: execution variance and events on' },
 };
@@ -111,23 +111,26 @@ function harnessDriver() {
     return out;
   }
   function playGame(opts) {
-    // opts: { seeds: {execution, events}, choiceSeed, cycle, eventsOn, pinExecution, checkPreview }
+    // opts: { seeds: {execution, events}, choiceSeed, cycle, eventsOn, pinExecution, atPlan, checkPreview }
+    // pinExecution: every roll lands on its center. atPlan: the center is 1.0 for this run.
     const realSetTimeout = window.setTimeout;
     const savedChances = { macro: CONFIG.macroBaseChance, firedrill: CONFIG.firedrillBaseChance };
     const realRoll = rollExecutionVariance;
     const ev = CONFIG.execVariance;
+    const savedCenter = ev.center;
     const result = { quarters: [], events: [], error: null, rangeErrors: [], execOutOfRange: 0, previewMaxDiff: 0 };
     try {
       window.setTimeout = f => { f(); return 0; };   // animations play out instantly
       soundEnabled = false;
       if (!opts.eventsOn) { CONFIG.macroBaseChance = 0; CONFIG.firedrillBaseChance = 0; }
+      if (opts.atPlan) ev.center = 1;
       window.rollExecutionVariance = (t, d) => {
         const m = realRoll(t, d);
         for (const k of TRACKS) if (!(m[k] >= ev.multMin && m[k] <= ev.multMax)) result.execOutOfRange++;
         return m;
       };
       resetGame(opts.seeds);
-      if (opts.pinExecution) rng.execution = () => 0.25; // Box-Muller with u = v = 0.25 gives ~0: every roll 1.0x
+      if (opts.pinExecution) rng.execution = () => 0.25; // Box-Muller with u = v = 0.25 gives ~0: every roll at its center
       const choice = mulberry32(opts.choiceSeed);
       let minCash = state.cash, clearedQ5 = false, guard = 0;
       while (!state.over && state.quarter < CONFIG.maxQuarters && guard++ < 20) {
@@ -168,6 +171,7 @@ function harnessDriver() {
       window.rollExecutionVariance = realRoll;
       CONFIG.macroBaseChance = savedChances.macro;
       CONFIG.firedrillBaseChance = savedChances.firedrill;
+      ev.center = savedCenter;
       document.getElementById('endOverlay').classList.remove('show');
     }
     return result;
@@ -221,7 +225,7 @@ function runChecks(drv) {
     if (r.error) errs.push(`${name}: ${r.error}`);
     worst = Math.max(worst, r.previewMaxDiff);
   }
-  add('The P&L preview matches the real quarter (rolls pinned at 1.0x, events off)', !errs.length && worst < 1,
+  add('The P&L preview matches the real quarter (rolls pinned at their center, events off)', !errs.length && worst < 1,
     errs.length ? errs.join('; ') : `largest difference ${money(worst)} over every line of every quarter`);
   return checks;
 }
@@ -236,7 +240,7 @@ function runBalance(drv) {
       const rows = [];
       for (let t = 0; t < TRIALS; t++) {
         const s = trialSeeds(t);
-        rows.push(drv.playGame({ seeds: { execution: s.execution, events: s.events }, choiceSeed: s.choices, cycle: st.cycle, eventsOn: info.eventsOn, pinExecution: info.pinExecution }));
+        rows.push(drv.playGame({ seeds: { execution: s.execution, events: s.events }, choiceSeed: s.choices, cycle: st.cycle, eventsOn: info.eventsOn, pinExecution: info.pinExecution, atPlan: info.atPlan }));
       }
       const misses = {};
       for (const r of rows) for (const m of (r.gateMisses || [])) misses[m] = (misses[m] || 0) + 1;

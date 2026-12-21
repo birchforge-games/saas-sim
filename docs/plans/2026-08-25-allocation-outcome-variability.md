@@ -2,6 +2,8 @@
 
 **Status: Proposed, waiting for Brandon's sign-off on the constants** (see the end). Design pass completed 2026-08-25, per direction that this is the engine for the whole game and the top priority. Moved here from Notion on 2026-12-16. A work-in-progress build is on the `variability-system` branch (2026-12-12), not yet checked against this plan or the harness.
 
+**As built (2026-12-20):** the shape is built on `variability-system`, with harness-tuned values that differ from the ones below: widths three times these, rolls centered at 0.85 rather than 1.0 (Brandon's call, after a sweep showed width alone can't reach the 30–50% band), a 0–2× clamp, and previews that show the expected quarter. Results and the remaining gap: [STATUS.md](../STATUS.md).
+
 It answers the four open questions from playtest feedback round 2 ([GDD.md](../GDD.md)). The numbers are a first pass for implementation and harness tuning, not final balance.
 
 ## What this system has to do

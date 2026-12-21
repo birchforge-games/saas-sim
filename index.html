@@ -304,16 +304,21 @@ const CONFIG = {
   startARPA: 500,           // avg revenue per account/month at kickoff
   // Allocation-outcome variability: a point invested doesn't always convert the same way.
   // Rationale: docs/plans/2026-08-25-allocation-outcome-variability.md.
-  // These are a first proposal for harness-tuning, not final balance.
+  // Harness-tuned starting values (2026-12-20, Brandon's "moderate width plus shortfall-leaning rolls"):
+  // three times the design pass's widths, centered at 0.85, against the 30-50% win-band target. The sweep
+  // that chose them is in docs/STATUS.md; re-run tools/run-harness.ps1 after any change here.
   execVariance: {
-    maturityFloorBase: 0.28,   // process-maturity term: 0.28 / sqrt(level) — tightens as a track levels up
-    debtFloorBase: 0.06,       // tech-debt term floor at debt=0 — even a mature, low-debt org isn't perfectly predictable
-    debtFloorSlope: 0.20,      // tech-debt term reaches debtFloorBase + this at debt=100
+    center: 0.85,              // where a roll centers. Below 1.0, execution falls short of plan more often than it
+                               // beats it (a plan is a best case). The live previews use it, so they show the
+                               // expected quarter, not the plan
+    maturityFloorBase: 0.84,   // process-maturity term: 0.84 / sqrt(level) — tightens as a track levels up
+    debtFloorBase: 0.18,       // tech-debt term floor at debt=0 — even a mature, low-debt org isn't perfectly predictable
+    debtFloorSlope: 0.60,      // tech-debt term reaches debtFloorBase + this at debt=100
     baseChaos: 1.1,            // flat multiplier applied to whichever floor (maturity or debt) is wider
     sdMin: 0.05,
-    sdMax: 0.5,
-    multMin: 0.5,              // clamp on the sampled execution multiplier itself
-    multMax: 1.5,
+    sdMax: 1.0,
+    multMin: 0,                // clamp on the sampled execution multiplier itself: at worst a track delivers
+    multMax: 2,                // nothing in a quarter, at best double
   },
 };
 
@@ -630,13 +635,21 @@ function rollExecutionVariance(t, techDebt) {
     const maturityFloor = cfg.maturityFloorBase / Math.sqrt(Math.max(level, 1));
     return clamp(Math.max(maturityFloor, debtFloor) * cfg.baseChaos, cfg.sdMin, cfg.sdMax);
   };
-  const sample = level => clamp(1 + gaussianRandom() * sdFor(level), cfg.multMin, cfg.multMax);
+  const sample = level => clamp(cfg.center + gaussianRandom() * sdFor(level), cfg.multMin, cfg.multMax);
   return {
     sales: sample(t.sales),
     product: sample(t.product),
     cs: sample(t.cs),
     ops: sample(t.ops),
   };
+}
+
+// The expected execution-adjusted track levels: each level times the roll's center. The live previews
+// use these wherever finishQuarterMath() uses the rolled levels (te), so a preview shows the typical
+// quarter. Spend always uses the raw levels, in the preview as in the real quarter.
+function expectedEffectiveTracks(t) {
+  const c = CONFIG.execVariance.center;
+  return { product: t.product * c, sales: t.sales * c, cs: t.cs * c, ops: t.ops * c };
 }
 function fmtMoney(v) { return '$' + Math.round(v).toLocaleString(); }
 function fmtMoneyOrDash(v) { return v == null ? '—' : fmtMoney(v); }
@@ -684,10 +697,10 @@ function applyNeglectDecay(s) {
 // finishQuarterMath()'s formulas exactly, minus RNG/macro/firedrill effects, so it's a clean "if this
 // quarter played out with no surprises" baseline — lets a player see consequences before they commit,
 // including the very first decision of the game, when nothing has resolved yet.
-// Deliberately a MEAN-CASE projection: allocation-outcome variability (execMult, in
-// finishQuarterMath) is not applied here, by design — see docs/plans/2026-08-25-allocation-
-// outcome-variability.md, Q3. The realized quarter can now diverge from this preview for a
-// third reason (execution variance) alongside the two that already applied (firedrills, macro).
+// Deliberately an EXPECTED-CASE projection: no execution roll is drawn here (docs/plans/2026-08-25-
+// allocation-outcome-variability.md, Q3); every roll is taken at its center instead
+// (expectedEffectiveTracks). The realized quarter can diverge from this preview for a third reason
+// (execution variance) alongside the two that already applied (firedrills, macro).
 function computeProjectedQuarter(s) {
   const t = {
     product: s.tracks.product + s.pending.product,
@@ -695,20 +708,21 @@ function computeProjectedQuarter(s) {
     cs: s.tracks.cs + s.pending.cs,
     ops: s.tracks.ops + s.pending.ops,
   };
+  const te = expectedEffectiveTracks(t);
   const mrrStart = s.mrr;
   const overExtended = t.sales > (t.product + t.cs + 2);
 
   let churn = CONFIG.baseChurnQuarterly
-    - t.cs * 0.04
-    - t.product * 0.015
+    - te.cs * 0.04
+    - te.product * 0.015
     + (s.techDebt > 50 ? (s.techDebt - 50) / 100 * 0.5 : 0)
     + (overExtended ? 0.005 : 0);
   churn = clamp(churn, 0.01, 0.5);
 
-  const upsell = mrrStart * (t.cs * 0.012);
+  const upsell = mrrStart * (te.cs * 0.012);
   const wordOfMouth = (s.nps - 50) * 40;
-  const referrals = t.cs * 300;
-  let newBookings = (t.sales * 3000 + t.product * 650 + wordOfMouth + referrals);
+  const referrals = te.cs * 300;
+  let newBookings = (te.sales * 3000 + te.product * 650 + wordOfMouth + referrals);
   if (overExtended) newBookings *= 0.8;
   newBookings = Math.max(0, newBookings);
 
@@ -730,7 +744,7 @@ function computeProjectedQuarter(s) {
   const grossProfit = revenue - cogs;
   const grossMarginPct = revenue > 0 ? (grossProfit / revenue) * 100 : 0;
 
-  const opexDiscount = clamp(t.ops * 0.02, 0, 0.2);
+  const opexDiscount = clamp(te.ops * 0.02, 0, 0.2);
   const rnd = t.product * CONFIG.trackCostMonthly.product * 3 * (1 - opexDiscount);
   const sm = t.sales * CONFIG.trackCostMonthly.sales * 3 * (1 - opexDiscount);
   const ga = (t.ops * CONFIG.trackCostMonthly.ops * 3 + CONFIG.baseOverheadMonthly * 3) * (1 - opexDiscount);
@@ -843,7 +857,7 @@ function computeMonthlyBurnForTracks(t) {
     + t.sales * CONFIG.trackCostMonthly.sales
     + t.cs * CONFIG.trackCostMonthly.cs
     + t.ops * CONFIG.trackCostMonthly.ops;
-  const opsDiscount = clamp(t.ops * 0.02, 0, 0.2);
+  const opsDiscount = clamp(expectedEffectiveTracks(t).ops * 0.02, 0, 0.2); // Ops' gain is execution-dependent, as in finishQuarterMath()
   return burn * (1 - opsDiscount);
 }
 function computeMonthlyBurn(s) {
@@ -991,8 +1005,9 @@ function render() {
   // figures), but their drift formulas are simple and deterministic — mirror finishQuarterMath()
   // exactly here so Product/CS allocation shows its most direct, named effect ("cuts tech debt")
   // instead of that impact being invisible until the quarter actually closes.
-  const projTechDebt = anyPending ? clamp(s.techDebt + (pendingTracks.sales * 1.5 - pendingTracks.product * 3), 0, 100) : null;
-  const projNPS = anyPending ? clamp(s.nps + (pendingTracks.cs * 1.5 + pendingTracks.product * 1.0 - pendingTracks.sales * 0.5), 0, 100) : null;
+  const pendingExpected = expectedEffectiveTracks(pendingTracks); // the drifts use rolled levels in finishQuarterMath()
+  const projTechDebt = anyPending ? clamp(s.techDebt + (pendingExpected.sales * 1.5 - pendingExpected.product * 3), 0, 100) : null;
+  const projNPS = anyPending ? clamp(s.nps + (pendingExpected.cs * 1.5 + pendingExpected.product * 1.0 - pendingExpected.sales * 0.5), 0, 100) : null;
   // Investor Confidence's real formula depends on this quarter's REALIZED growth outcome, which
   // is exactly what projGrowth already gives us whenever pending points exist — so unlike a
   // stray "not projectable" stat, this one just needed the other projections wired together.
@@ -1000,7 +1015,7 @@ function render() {
   const projConfidence = anyPending ? clamp(
     s.investorConfidence
       + (projGrowth >= 15 ? 5 : -5)
-      + (pendingTracks.ops * 0.5)
+      + (pendingExpected.ops * 0.5)
       + (projNPS < 30 ? -3 : 0)
       + (projTechDebt > 70 ? -3 : 0)
       + s.macro.confidenceDrift,
