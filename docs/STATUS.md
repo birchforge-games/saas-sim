@@ -1,11 +1,11 @@
 # Status
 
-Last updated: **2026-12-21** (the variability branch reviewed; hypergrowth strain split out; seeded random streams added; the balance harness brought into the repo; the win-band target confirmed; the rolls tuned to a moderate width with a shortfall-leaning center; per-track centers tried; the remaining spread accepted for now, and the pull request opened). Read this first when resuming, then [AGENTS.md](../AGENTS.md) and [GDD.md](GDD.md).
+Last updated: **2026-12-21** (the variability branch reviewed; hypergrowth strain split out; seeded random streams added; the balance harness brought into the repo; the win-band target confirmed; the rolls tuned to a moderate width with a shortfall-leaning center; per-track centers tried; the remaining spread accepted for now; variability merged to `main` and live; the first-quarter hints built). Read this first when resuming, then [AGENTS.md](../AGENTS.md) and [GDD.md](GDD.md).
 
 ## Where things stand
-- **Phase 0 prototype, live on `main`** (last pushed 2026-08-25): feature-complete through seven rounds of playtesting. Core loop, four allocation tracks, firedrills, macro events, the Series A gate, the P&L and light balance sheet, Company Vitals with persistent gate chips, and the 5-page quarter review are built and balance-tested ([GDD.md](GDD.md), "As built").
+- **Phase 0 prototype, live on `main`**, with allocation-outcome variability merged 2026-12-21 (#2): feature-complete through seven rounds of playtesting. Core loop, four allocation tracks, firedrills, macro events, the Series A gate, the P&L and light balance sheet, Company Vitals with persistent gate chips, and the 5-page quarter review are built and balance-tested ([GDD.md](GDD.md), "As built").
 - **Live demo:** GitHub Pages, from `main` (`https://birchforge-games.github.io/saas-sim/`). Responds (checked 2026-12-20).
-- **Allocation-outcome variability, in progress on `variability-system`** (top priority; the plan: [plans/2026-08-25-allocation-outcome-variability.md](plans/2026-08-25-allocation-outcome-variability.md)). Not merged.
+- **Allocation-outcome variability, merged to `main` and live** (2026-12-21, #2; the plan: [plans/2026-08-25-allocation-outcome-variability.md](plans/2026-08-25-allocation-outcome-variability.md)). Merged before a playtest, at Brandon's call; open decisions 1 and 4 below are still the sign-off questions on it.
   - Built: one execution roll per track per quarter, applied to every formula the track feeds; committed spend stays at plan; track levels never change. The width shrinks with level and grows with tech debt, but uses `max()` of the two terms instead of the plan's multiplied form (a departure, waiting on sign-off).
   - Built (2026-12-20): **seeded random streams.** `rng.execution` for the rolls and `rng.events` for firedrills and macro events, both seeded by `resetGame(seeds)` and kept in `state.seeds`. Same seeds replay an identical game; each stream can be held fixed while the other varies.
   - **Tuned (2026-12-20, Brandon's call: moderate width plus shortfall-leaning rolls):** three times the design pass's widths (`maturityFloorBase` 0.84, `debtFloorBase` 0.18, `debtFloorSlope` 0.60, `sdMax` 1), rolls centered at **0.85** (`center`: execution falls short of plan more often than it beats it), clamped to 0–2×. Harness-tuned starting values, not signed off.
@@ -36,12 +36,12 @@ Last updated: **2026-12-21** (the variability branch reviewed; hypergrowth strai
 4. **Luck versus skill:** the random bot now wins about as often as Product-led and CS-led (30%). Is that acceptable for now, or should the width come down once the gap is closed?
 
 ## Next work
-- Review and merge `variability-system` (pull request open): open decisions 1 and 4 are the sign-off questions on it.
-- A playtest of the tuned branch: whether a 15% shortfall on average reads as fair once the preview shows it.
-- First-quarter player hints (Milestone 3): built on `hints-scoping` (pull request stacked on the variability one); review and merge after it. The cold-player check is the Milestone 4 playtest.
+- A playtest of the live variability: whether a 15% shortfall on average reads as fair once the preview shows it (it can be part of Milestone 4).
+- First-quarter player hints (Milestone 3): built on `hints-scoping`, pull request #3 into `main`; review and merge. The cold-player check is the Milestone 4 playtest.
 - Then, per [ROADMAP.md](ROADMAP.md): the timed playtest checkpoint, event tiering.
 
 ## Done recently
+- 2026-12-21: variability merged to `main` (#2) at Brandon's call; GitHub Pages redeployed and the live game checked (rolls centered at 0.85, seeded games, no console errors). The hints pull request (#3) retargeted to `main`.
 - 2026-12-21: first-quarter hints built: the goal, the tracks, points being permanent, neglect decay at the first skipped track, and firedrills coming. Inline, never blocking, first game only (`localStorage`), with a Show/Hide tips button. Checked in a browser at desktop and phone width; the harness passes with identical results.
 - 2026-12-21: the Milestone 3 hint scoping pass drafted; Brandon took the recommendation on all four questions.
 - 2026-12-21: the strategy spread accepted for now (Brandon); the pull request for `variability-system` opened.

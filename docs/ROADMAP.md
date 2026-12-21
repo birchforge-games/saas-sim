@@ -22,7 +22,7 @@ Phase 0 already delivered most of what the original "Phase 1 digital vertical sl
 ## Next
 
 ### Milestone 2: allocation-outcome variability (top priority)
-[Plan](plans/2026-08-25-allocation-outcome-variability.md). Built and harness-tuned on `variability-system` (2026-12-20; results in [STATUS.md](STATUS.md)).
+[Plan](plans/2026-08-25-allocation-outcome-variability.md). Built, harness-tuned, and merged to `main` 2026-12-21 (#2; results in [STATUS.md](STATUS.md)).
 
 **Done when:**
 - [ ] Brandon signs off the design's shape (the plan's "Sign-off needed")
