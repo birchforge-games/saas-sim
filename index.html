@@ -633,7 +633,7 @@ function gaussianRandom() {
 }
 
 // Allocation-outcome variability: one execution-quality multiplier per track per quarter, centered
-// on 1.0x. Width comes from whichever is wider — process immaturity (a track that's barely been
+// on CONFIG.execVariance.center (plus the track's centerOffset) and clamped to multMin..multMax. Width comes from whichever is wider — process immaturity (a track that's barely been
 // invested in is inherently less predictable) or organizational chaos (high tech debt makes every
 // track harder to execute consistently, not just Sales/Product's own direct effects on it). Using
 // max() rather than multiplying the two together was a deliberate fix: multiplying let a highly
@@ -644,12 +644,7 @@ function gaussianRandom() {
 // outcome-variability.md, Q2 and Q4), which still waits on Brandon's sign-off.
 function rollExecutionVariance(t, techDebt) {
   const cfg = CONFIG.execVariance;
-  const debtFloor = cfg.debtFloorBase + (techDebt / 100) * cfg.debtFloorSlope;
-  const sdFor = level => {
-    const maturityFloor = cfg.maturityFloorBase / Math.sqrt(Math.max(level, 1));
-    return clamp(Math.max(maturityFloor, debtFloor) * cfg.baseChaos, cfg.sdMin, cfg.sdMax);
-  };
-  const sample = key => clamp(execCenter(key) + gaussianRandom() * sdFor(t[key]), cfg.multMin, cfg.multMax);
+  const sample = key => clamp(execCenter(key) + gaussianRandom() * executionSd(t[key], techDebt), cfg.multMin, cfg.multMax);
   return {
     sales: sample('sales'),
     product: sample('product'),
@@ -658,18 +653,52 @@ function rollExecutionVariance(t, techDebt) {
   };
 }
 
+// A roll's width (its normal distribution's standard deviation) for a track at this level and this tech debt.
+function executionSd(level, techDebt) {
+  const cfg = CONFIG.execVariance;
+  const debtFloor = cfg.debtFloorBase + (techDebt / 100) * cfg.debtFloorSlope;
+  const maturityFloor = cfg.maturityFloorBase / Math.sqrt(Math.max(level, 1));
+  return clamp(Math.max(maturityFloor, debtFloor) * cfg.baseChaos, cfg.sdMin, cfg.sdMax);
+}
+
+// The error function (Abramowitz and Stegun 7.1.26, accurate to about 1.5e-7); JavaScript has none built in.
+function erf(x) {
+  const sign = x < 0 ? -1 : 1, a = Math.abs(x), k = 1 / (1 + 0.3275911 * a);
+  const y = 1 - (((((1.061405429 * k - 1.453152027) * k) + 1.421413741) * k - 0.284496736) * k + 0.254829592) * k * Math.exp(-a * a);
+  return sign * y;
+}
+
+// The average of a normal roll (mean mu, width sd) after it's clamped to lo..hi. Clamping moves the
+// average off mu whenever the roll is wide enough to hit a bound: at the tuned center (0.85) a wide roll
+// hits 0 more often than 2, so its true average sits above 0.85 (about 0.89 for a new track).
+function clampedNormalMean(mu, sd, lo, hi) {
+  if (sd <= 0) return clamp(mu, lo, hi);
+  const pdf = z => Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI);
+  const cdf = z => 0.5 * (1 + erf(z / Math.SQRT2));
+  const a = (lo - mu) / sd, b = (hi - mu) / sd;
+  return lo * cdf(a) + hi * (1 - cdf(b)) + mu * (cdf(b) - cdf(a)) + sd * (pdf(a) - pdf(b));
+}
+
+// The expected execution multiplier for one track: the true average of its clamped roll, so the previews
+// show the typical quarter, not a slightly pessimistic one.
+function expectedExecMult(key, level, techDebt) {
+  const cfg = CONFIG.execVariance;
+  return clampedNormalMean(execCenter(key), executionSd(level, techDebt), cfg.multMin, cfg.multMax);
+}
+
 // Where a track's roll centers: the shared center plus that track's offset.
 function execCenter(key) {
   const cfg = CONFIG.execVariance;
   return cfg.center + (cfg.centerOffset[key] || 0);
 }
 
-// The expected execution-adjusted track levels: each level times its roll's center. The live previews
-// use these wherever finishQuarterMath() uses the rolled levels (te), so a preview shows the typical
-// quarter. Spend always uses the raw levels, in the preview as in the real quarter.
-function expectedEffectiveTracks(t) {
-  return { product: t.product * execCenter('product'), sales: t.sales * execCenter('sales'),
-           cs: t.cs * execCenter('cs'), ops: t.ops * execCenter('ops') };
+// The expected execution-adjusted track levels: each level times its roll's expected multiplier, at this
+// quarter's tech debt (the roll in finishQuarterMath() uses the debt the quarter starts with). The live
+// previews use these wherever finishQuarterMath() uses the rolled levels (te), so a preview shows the
+// typical quarter. Spend always uses the raw levels, in the preview as in the real quarter.
+function expectedEffectiveTracks(t, techDebt) {
+  const e = key => t[key] * expectedExecMult(key, t[key], techDebt);
+  return { product: e('product'), sales: e('sales'), cs: e('cs'), ops: e('ops') };
 }
 function fmtMoney(v) { return '$' + Math.round(v).toLocaleString(); }
 function fmtMoneyOrDash(v) { return v == null ? '—' : fmtMoney(v); }
@@ -728,7 +757,7 @@ function computeProjectedQuarter(s) {
     cs: s.tracks.cs + s.pending.cs,
     ops: s.tracks.ops + s.pending.ops,
   };
-  const te = expectedEffectiveTracks(t);
+  const te = expectedEffectiveTracks(t, s.techDebt);
   const mrrStart = s.mrr;
   const overExtended = t.sales > (t.product + t.cs + 2);
 
@@ -871,17 +900,17 @@ function deltaSpan(base, projValue, formatFn, higherIsBetter) {
 /* =========================================================
    RENDER
    ========================================================= */
-function computeMonthlyBurnForTracks(t) {
+function computeMonthlyBurnForTracks(t, techDebt) {
   let burn = CONFIG.baseOverheadMonthly
     + t.product * CONFIG.trackCostMonthly.product
     + t.sales * CONFIG.trackCostMonthly.sales
     + t.cs * CONFIG.trackCostMonthly.cs
     + t.ops * CONFIG.trackCostMonthly.ops;
-  const opsDiscount = clamp(expectedEffectiveTracks(t).ops * 0.02, 0, 0.2); // Ops' gain is execution-dependent, as in finishQuarterMath()
+  const opsDiscount = clamp(expectedEffectiveTracks(t, techDebt).ops * 0.02, 0, 0.2); // Ops' gain is execution-dependent, as in finishQuarterMath()
   return burn * (1 - opsDiscount);
 }
 function computeMonthlyBurn(s) {
-  return computeMonthlyBurnForTracks(s.tracks);
+  return computeMonthlyBurnForTracks(s.tracks, s.techDebt);
 }
 
 /* ===========================================================================
@@ -1019,13 +1048,13 @@ function render() {
     cs: s.tracks.cs + s.pending.cs,
     ops: s.tracks.ops + s.pending.ops,
   };
-  const monthlyBurnPending = anyPending ? computeMonthlyBurnForTracks(pendingTracks) : null;
+  const monthlyBurnPending = anyPending ? computeMonthlyBurnForTracks(pendingTracks, s.techDebt) : null;
 
   // Tech Debt and NPS drift aren't part of computeProjectedQuarter() (they're not GTM/P&L
   // figures), but their drift formulas are simple and deterministic — mirror finishQuarterMath()
   // exactly here so Product/CS allocation shows its most direct, named effect ("cuts tech debt")
   // instead of that impact being invisible until the quarter actually closes.
-  const pendingExpected = expectedEffectiveTracks(pendingTracks); // the drifts use rolled levels in finishQuarterMath()
+  const pendingExpected = expectedEffectiveTracks(pendingTracks, s.techDebt); // the drifts use rolled levels in finishQuarterMath()
   const projTechDebt = anyPending ? clamp(s.techDebt + (pendingExpected.sales * 1.5 - pendingExpected.product * 3), 0, 100) : null;
   const projNPS = anyPending ? clamp(s.nps + (pendingExpected.cs * 1.5 + pendingExpected.product * 1.0 - pendingExpected.sales * 0.5), 0, 100) : null;
   // Investor Confidence's real formula depends on this quarter's REALIZED growth outcome, which
