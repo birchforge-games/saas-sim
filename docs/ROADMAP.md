@@ -53,3 +53,15 @@ After Milestones 2 and 3.
 - **Heads of Function and executive directives:** after variability and event tiering, with its own design pass first ([plans/heads-of-function.md](plans/heads-of-function.md)). Expect to retune: it changes track effectiveness directly.
 - **Second playtest checkpoint:** a full cold-player session against the assembled slice, to choose between Company Morale, Black Swan and arc extension as the next investment.
 - **QBR review**, the **post-Series-A teaser**, and the rest of the backlog ([GDD.md](GDD.md) §9).
+
+## Future vision (revisit when the game comes off hold)
+
+Brandon's ideas, logged 2026-12-21: [plans/2026-12-21-simulation-vision.md](plans/2026-12-21-simulation-vision.md). Open, not scheduled; the first step on picking it up is deciding how these fit with the milestones above.
+
+- **A simulation game:** a virtual office the player walks around, with cubicles and offices for each function, the simulation running around them.
+- **Leaving single-file HTML:** the engine is an open decision.
+- **Minigames on scripted events:** a persuasion minigame for customer escalations, a puzzle for product bugs, a reflex or timing challenge for security breaches.
+- **Software types to choose from,** each with pros and cons, for replayability.
+- **Upgradable offices,** from a garage to Series A, B, C, D and beyond.
+- **A growth timer:** move fast while balancing risk.
+- **Tagline** (Proposed): "Manage the business. Survive the shareholders."
