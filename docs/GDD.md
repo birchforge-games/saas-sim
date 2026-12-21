@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Owner** | Brandon (decides everything marked Open or Proposed) |
-| **Last updated** | 2026-12-16 (moved into the repo from Notion's "SaaS Sim" pages) |
+| **Last updated** | 2026-12-21 (allocation-outcome variability and the first-quarter hints merged) |
 
 Status words: *Open* → *Proposed* → *Decided* → *Built* → *Played*.
 
@@ -88,7 +88,7 @@ Single file, `index.html`, live on GitHub Pages from `main`.
 - **The P&L drives cash:** Revenue − COGS (hosting 8% of revenue + CS cost) = Gross Profit − OpEx (R&D/S&M/G&A, discounted up to 20% by the Ops track) = Operating Income, which moves cash. EBITDA equals Operating Income (no interest, taxes or D&A modeled). Also modeled: CAC, LTV (floored at 0), LTV:CAC, CAC payback, GRR beside NRR, churn rate.
 - **Light balance sheet:** cash is the only modeled asset, $0 liabilities, equity = Common Equity & APIC (fixed at the amount raised) + Retained Earnings (= Cash − Common Equity). Balances by construction.
 - **Postmortem:** rule-based and reason-aware. On a bankruptcy it tells the cash story; on a quarter-6 gate failure with healthy cash it names the bars that were missed. A per-criterion gate checklist (✓/✗, actual vs. bar) shows on every failed run.
-- **Interface:** Strategic Allocation as the centre column (Growth & Retention and GTM/Unit Economics left, P&L and Balance Sheet right, the log as a full-width footer); live projected figures with colored deltas for pending allocation on every allocation-driven metric (including Tech Debt, NPS, Investor Confidence and Churn Rate); Company Vitals (cash tank, runway forecast, ARR-vs-gate bar with all four gate criteria as pass/fail chips); a 5-page quarter review slideshow (Overview with events, Growth & Retention, GTM & Unit Economics, Quarterly P&L, Company Vitals) with QoQ deltas against last quarter's actuals, shown every quarter, before the end screen; a reset-points button; a second-click confirm when committing with unspent points; a staged "time passing" animation on commit; synthesized Web Audio sound effects with a mute toggle; first-quarter hints (on `hints-scoping`, not yet on `main`): five dismissible callouts during the first allocation, shown in the player's first game only, with a Show/Hide tips toggle ([plans/2026-12-21-first-quarter-hints.md](plans/2026-12-21-first-quarter-hints.md)).
+- **Interface:** Strategic Allocation as the centre column (Growth & Retention and GTM/Unit Economics left, P&L and Balance Sheet right, the log as a full-width footer); live projected figures with colored deltas for pending allocation on every allocation-driven metric (including Tech Debt, NPS, Investor Confidence and Churn Rate); Company Vitals (cash tank, runway forecast, ARR-vs-gate bar with all four gate criteria as pass/fail chips); a 5-page quarter review slideshow (Overview with events, Growth & Retention, GTM & Unit Economics, Quarterly P&L, Company Vitals) with QoQ deltas against last quarter's actuals, shown every quarter, before the end screen; a reset-points button; a second-click confirm when committing with unspent points; a staged "time passing" animation on commit; synthesized Web Audio sound effects with a mute toggle; first-quarter hints (merged 2026-12-21, #3): five dismissible callouts during the first allocation, shown in the player's first game only, with a Show/Hide tips toggle ([plans/2026-12-21-first-quarter-hints.md](plans/2026-12-21-first-quarter-hints.md)).
 
 ### Shipped, in order
 1. Core loop, 4 tracks, firedrills, macro events, Series A gate.
