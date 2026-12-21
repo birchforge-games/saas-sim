@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SaaS Sim balance harness</title>
+<!--
+  SaaS Sim balance harness. A dev tool, not part of the game: it loads ../index.html in a hidden
+  iframe and plays it many times through the game's own code (the real quarter sequence, events and
+  firedrills included, with the animation timers made instant), then reports.
+
+  Two parts:
+  1. Checks (pass/fail): seeded replays are identical, the two random streams are independent, the
+     live P&L preview still mirrors the real math, and no run throws, produces a NaN, or leaves a
+     stat or an execution roll out of range. The page's status line reads HARNESS: PASS or FAIL.
+  2. Balance report (numbers, not pass/fail): each strategy's win rate, bankruptcies, gate misses
+     and Q5 clearance, in three modes, against the variability milestone's targets.
+
+  Needs the game served over http (an iframe can't be read from file://). How to run it, in a
+  browser or headless: docs/SETUP.md. URL parameters: trials (default 50), seed (default 1),
+  modes (comma list of baseline, variance, both; default all three).
+-->
+<style>
+  body { font: 14px/1.45 system-ui, sans-serif; margin: 24px; color: #1d2330; background: #fafbfc; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 24px 0 6px; }
+  .dim { color: #667085; }
+  #harness-status { font-weight: 700; font-size: 16px; }
+  #harness-status[data-status="PASS"] { color: #137333; }
+  #harness-status[data-status="FAIL"] { color: #b3261e; }
+  table { border-collapse: collapse; margin: 6px 0 4px; }
+  th, td { border: 1px solid #d0d5dd; padding: 4px 9px; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  th { background: #eef1f5; }
+  .pass { color: #137333; } .fail { color: #b3261e; font-weight: 600; } .warn { color: #a15c00; }
+  pre { background: #eef1f5; padding: 10px; overflow: auto; max-height: 260px; font-size: 12px; }
+  iframe { position: absolute; left: -10000px; top: 0; width: 1280px; height: 900px; }
+</style>
+</head>
+<body>
+<h1>SaaS Sim balance harness</h1>
+<p class="dim" id="params"></p>
+<p id="harness-status" data-status="RUNNING">HARNESS: RUNNING</p>
+<div id="checks"></div>
+<div id="report"></div>
+<h2>Raw results</h2>
+<pre id="harness-json"></pre>
+<iframe id="game" src="../index.html" title="game under test"></iframe>
+<script>
+'use strict';
+
+/* ---------- parameters ---------- */
+const params = new URLSearchParams(location.search);
+const TRIALS = Math.max(1, parseInt(params.get('trials') || '50', 10));
+const BASE_SEED = (parseInt(params.get('seed') || '1', 10) >>> 0);
+const ALL_MODES = ['baseline', 'variance', 'both'];
+const MODES = (params.get('modes') || ALL_MODES.join(',')).split(',').map(m => m.trim()).filter(m => ALL_MODES.includes(m));
+
+/* ---------- strategies ----------
+   Each is a cycle of per-quarter allocations (3 points a quarter), picked by quarter number.
+   The four named strategies are decay-safe: no track goes two quarters in a row without a point,
+   so neglect decay never fires ("touch every track every other quarter"). The adversarial ones
+   aren't, on purpose. */
+const STRATEGIES = {
+  'Sales-led':   { decaySafe: true,  cycle: [{ sales: 2, product: 1 }, { sales: 1, cs: 1, ops: 1 }] },
+  'Product-led': { decaySafe: true,  cycle: [{ product: 2, sales: 1 }, { product: 1, cs: 1, ops: 1 }] },
+  'CS-led':      { decaySafe: true,  cycle: [{ cs: 2, product: 1 }, { cs: 1, sales: 1, ops: 1 }] },
+  'Balanced':    { decaySafe: true,  cycle: [{ sales: 1, product: 1, cs: 1 }, { ops: 1, sales: 1, product: 1 }, { cs: 1, ops: 1, sales: 1 }] },
+  'Sales all-in (adversarial)': { decaySafe: false, cycle: [{ sales: 3 }] },
+  'Random (adversarial)':       { decaySafe: false, cycle: 'random' },
+};
+
+/* ---------- modes ----------
+   baseline: events on, execution rolls pinned at 1.0x (the game as it was before variability).
+   variance: execution rolls on, firedrills and macro events off (the plan's re-test, step 1).
+   both:     everything on (the plan's re-test, step 2). */
+const MODE_INFO = {
+  baseline: { eventsOn: true,  pinExecution: true,  label: 'Baseline: events on, no execution variance' },
+  variance: { eventsOn: false, pinExecution: false, label: 'Variance alone: execution variance on, events off' },
+  both:     { eventsOn: true,  pinExecution: false, label: 'Both: execution variance and events on' },
+};
+
+/* Per-trial seeds: the same list for every strategy and mode, so they're compared on the same luck. */
+function mixSeed(base, trial, stream) {
+  let h = (base ^ Math.imul(trial + 1, 0x9E3779B1) ^ Math.imul(stream, 0x85EBCA77)) >>> 0;
+  h = Math.imul(h ^ (h >>> 16), 0x7FEB352D) >>> 0;
+  h = Math.imul(h ^ (h >>> 15), 0x846CA68B) >>> 0;
+  return (h ^ (h >>> 16)) >>> 0;
+}
+function trialSeeds(trial) {
+  return { execution: mixSeed(BASE_SEED, trial, 1), events: mixSeed(BASE_SEED, trial, 2), choices: mixSeed(BASE_SEED, trial, 3) };
+}
+
+/* ---------- the driver ----------
+   Its source is evaluated inside the game's window, so it runs in the game's global scope and
+   can read and call the game's own state, CONFIG, rng and functions. */
+function harnessDriver() {
+  const TRACKS = ['product', 'sales', 'cs', 'ops'];
+  function snapshot(s) {
+    return { q: s.quarter, cash: s.cash, mrr: s.mrr, techDebt: s.techDebt, nps: s.nps, conf: s.investorConfidence,
+             growth: s.lastGrowthPct, nrr: s._lastNRR == null ? null : s._lastNRR, customers: s.customers };
+  }
+  function picksFor(alloc) {
+    const out = [];
+    for (const k of TRACKS) for (let i = 0; i < (alloc[k] || 0); i++) out.push(k);
+    return out;
+  }
+  function playGame(opts) {
+    // opts: { seeds: {execution, events}, choiceSeed, cycle, eventsOn, pinExecution, checkPreview }
+    const realSetTimeout = window.setTimeout;
+    const savedChances = { macro: CONFIG.macroBaseChance, firedrill: CONFIG.firedrillBaseChance };
+    const realRoll = rollExecutionVariance;
+    const ev = CONFIG.execVariance;
+    const result = { quarters: [], events: [], error: null, rangeErrors: [], execOutOfRange: 0, previewMaxDiff: 0 };
+    try {
+      window.setTimeout = f => { f(); return 0; };   // animations play out instantly
+      soundEnabled = false;
+      if (!opts.eventsOn) { CONFIG.macroBaseChance = 0; CONFIG.firedrillBaseChance = 0; }
+      window.rollExecutionVariance = (t, d) => {
+        const m = realRoll(t, d);
+        for (const k of TRACKS) if (!(m[k] >= ev.multMin && m[k] <= ev.multMax)) result.execOutOfRange++;
+        return m;
+      };
+      resetGame(opts.seeds);
+      if (opts.pinExecution) rng.execution = () => 0.25; // Box-Muller with u = v = 0.25 gives ~0: every roll 1.0x
+      const choice = mulberry32(opts.choiceSeed);
+      let minCash = state.cash, clearedQ5 = false, guard = 0;
+      while (!state.over && state.quarter < CONFIG.maxQuarters && guard++ < 20) {
+        const alloc = opts.cycle === 'random'
+          ? Object.fromEntries(TRACKS.map(k => [k, 0]))
+          : opts.cycle[state.quarter % opts.cycle.length];
+        if (opts.cycle === 'random') for (let i = 0; i < CONFIG.pointsPerQuarter; i++) alloc[TRACKS[Math.floor(choice() * 4)]]++;
+        const picks = picksFor(alloc);
+        for (let i = 0; state.pointsRemaining > 0 && i < 50; i++) adjustTrack(picks[i % picks.length], +1);
+        const proj = opts.checkPreview ? computeProjectedQuarter(state) : null;
+        beginQuarterSequence();
+        for (let n = 0; document.getElementById('firedrillOverlay').classList.contains('show') && n < 5; n++) {
+          resolveFiredrill(Math.floor(choice() * window._activeFiredrill.options.length));
+        }
+        document.getElementById('quarterReviewOverlay').classList.remove('show');
+        if (proj) for (const k of Object.keys(proj.pnl)) {
+          result.previewMaxDiff = Math.max(result.previewMaxDiff, Math.abs(state.lastPnL[k] - proj.pnl[k]));
+        }
+        const snap = snapshot(state);
+        result.quarters.push(snap);
+        for (const [k, v] of Object.entries(snap)) if (v !== null && !Number.isFinite(v)) result.rangeErrors.push(`Q${snap.q} ${k} = ${v}`);
+        for (const k of ['techDebt', 'nps', 'conf']) if (snap[k] < 0 || snap[k] > 100) result.rangeErrors.push(`Q${snap.q} ${k} = ${snap[k]}`);
+        minCash = Math.min(minCash, state.cash);
+        if (state.quarter === 5 && gateChecklist(state).every(r => r.pass)) clearedQ5 = true;
+      }
+      const bankrupt = state.cash <= 0;
+      const gatePass = gateChecklist(state).map(r => r.pass);
+      result.outcome = bankrupt ? 'bankrupt' : (state.quarter >= CONFIG.maxQuarters && gatePass.every(Boolean) ? 'won' : 'gate');
+      result.gateMisses = bankrupt ? [] : gateChecklist(state).filter(r => !r.pass).map(r => r.label);
+      result.clearedQ5 = clearedQ5;
+      result.minCash = minCash;
+      result.finalArr = state.mrr * 12;
+      result.events = state.log.filter(e => e.cls === 'macro' || e.cls === 'firedrill').map(e => e.msg);
+    } catch (e) {
+      result.error = String((e && e.stack) || e);
+    } finally {
+      window.setTimeout = realSetTimeout;
+      window.rollExecutionVariance = realRoll;
+      CONFIG.macroBaseChance = savedChances.macro;
+      CONFIG.firedrillBaseChance = savedChances.firedrill;
+      document.getElementById('endOverlay').classList.remove('show');
+    }
+    return result;
+  }
+  return { playGame, gate: CONFIG.seriesAGate };
+}
+
+/* ---------- helpers ---------- */
+const pct = (n, d) => d ? Math.round((n / d) * 100) : 0;
+const money = v => (v < 0 ? '-$' : '$') + Math.round(Math.abs(v)).toLocaleString();
+function quantile(arr, q) {
+  const a = [...arr].sort((x, y) => x - y);
+  return a.length ? a[Math.min(a.length - 1, Math.floor(q * a.length))] : NaN;
+}
+function esc(s) { return String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
+
+/* ---------- checks ---------- */
+function runChecks(drv) {
+  const checks = [];
+  const add = (name, pass, detail) => checks.push({ name, pass, detail });
+  const strat = STRATEGIES['Sales-led'].cycle;
+  const s0 = trialSeeds(0);
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+  const a = drv.playGame({ seeds: s0, choiceSeed: s0.choices, cycle: strat, eventsOn: true });
+  const b = drv.playGame({ seeds: s0, choiceSeed: s0.choices, cycle: strat, eventsOn: true });
+  add('Same seeds replay an identical game', !a.error && same([a.quarters, a.events], [b.quarters, b.events]),
+    `${a.quarters.length} quarters, ${a.events.length} events`);
+
+  const c = drv.playGame({ seeds: { execution: s0.execution, events: s0.events + 1 }, choiceSeed: s0.choices, cycle: strat, eventsOn: false });
+  const d = drv.playGame({ seeds: s0, choiceSeed: s0.choices, cycle: strat, eventsOn: false });
+  add('With events off, the events seed changes nothing', !c.error && same(c.quarters, d.quarters), 'execution seed held, events seed changed');
+
+  const e = drv.playGame({ seeds: { execution: s0.execution + 1, events: s0.events }, choiceSeed: s0.choices, cycle: strat, eventsOn: true, pinExecution: true });
+  const f = drv.playGame({ seeds: s0, choiceSeed: s0.choices, cycle: strat, eventsOn: true, pinExecution: true });
+  add('With execution pinned, the execution seed changes nothing', !e.error && same([e.quarters, e.events], [f.quarters, f.events]), 'events seed held, execution seed changed');
+
+  let worst = 0, errs = [];
+  for (const [name, st] of Object.entries(STRATEGIES)) {
+    if (!st.decaySafe) continue; // the preview doesn't model neglect decay (as on main), so only decay-safe builds can match
+    const r = drv.playGame({ seeds: s0, choiceSeed: s0.choices, cycle: st.cycle, eventsOn: false, pinExecution: true, checkPreview: true });
+    if (r.error) errs.push(`${name}: ${r.error}`);
+    worst = Math.max(worst, r.previewMaxDiff);
+  }
+  add('The P&L preview matches the real quarter (rolls pinned at 1.0x, events off)', !errs.length && worst < 1,
+    errs.length ? errs.join('; ') : `largest difference ${money(worst)} over every line of every quarter`);
+  return checks;
+}
+
+/* ---------- balance report ---------- */
+function runBalance(drv) {
+  const out = {};
+  for (const mode of MODES) {
+    const info = MODE_INFO[mode];
+    out[mode] = {};
+    for (const [name, st] of Object.entries(STRATEGIES)) {
+      const rows = [];
+      for (let t = 0; t < TRIALS; t++) {
+        const s = trialSeeds(t);
+        rows.push(drv.playGame({ seeds: { execution: s.execution, events: s.events }, choiceSeed: s.choices, cycle: st.cycle, eventsOn: info.eventsOn, pinExecution: info.pinExecution }));
+      }
+      const misses = {};
+      for (const r of rows) for (const m of (r.gateMisses || [])) misses[m] = (misses[m] || 0) + 1;
+      out[mode][name] = {
+        trials: rows.length,
+        won: rows.filter(r => r.outcome === 'won').length,
+        bankrupt: rows.filter(r => r.outcome === 'bankrupt').length,
+        gateMiss: rows.filter(r => r.outcome === 'gate').length,
+        clearedQ5: rows.filter(r => r.clearedQ5).length,
+        medianFinalArr: quantile(rows.map(r => r.finalArr), 0.5),
+        minCashP10: quantile(rows.map(r => r.minCash), 0.1),
+        minCashMedian: quantile(rows.map(r => r.minCash), 0.5),
+        gateMissesByCriterion: misses,
+        errors: rows.filter(r => r.error).map(r => r.error).slice(0, 3),
+        rangeErrors: rows.flatMap(r => r.rangeErrors).slice(0, 5),
+        execOutOfRange: rows.reduce((n, r) => n + r.execOutOfRange, 0),
+      };
+    }
+  }
+  return out;
+}
+
+function sanityChecks(balance) {
+  let errors = 0, ranges = 0, exec = 0;
+  const examples = [];
+  for (const mode of Object.keys(balance)) for (const [name, r] of Object.entries(balance[mode])) {
+    errors += r.errors.length; ranges += r.rangeErrors.length; exec += r.execOutOfRange;
+    if (r.errors.length) examples.push(`${mode} / ${name}: ${r.errors[0]}`);
+    if (r.rangeErrors.length) examples.push(`${mode} / ${name}: ${r.rangeErrors[0]}`);
+  }
+  return [
+    { name: 'No run throws an error', pass: errors === 0, detail: errors ? examples.join('; ') : 'every balance run finished' },
+    { name: 'No NaN, and Tech Debt, NPS and Confidence stay within 0-100', pass: ranges === 0, detail: ranges ? examples.join('; ') : 'checked after every quarter' },
+    { name: 'Every execution roll stays within its clamp', pass: exec === 0, detail: exec ? `${exec} rolls out of range` : 'checked on every roll' },
+  ];
+}
+
+/* ---------- rendering ---------- */
+function renderChecks(checks) {
+  document.getElementById('checks').innerHTML = `<h2>Checks</h2><table><tr><th>Check</th><th>Result</th><th>Detail</th></tr>${
+    checks.map(c => `<tr><td>${esc(c.name)}</td><td class="${c.pass ? 'pass' : 'fail'}">${c.pass ? 'PASS' : 'FAIL'}</td><td style="text-align:left">${esc(c.detail)}</td></tr>`).join('')
+  }</table>`;
+}
+function renderBalance(balance) {
+  let html = `<h2>Balance report</h2>
+    <p class="dim">Numbers, not pass/fail. The variability milestone's targets (docs/ROADMAP.md, Milestone 2):
+    variance alone should cut Sales-led's Q5 clearance and produce bankruptcies on aggressive builds; with both on,
+    every strategy should sit in a 30-50% win band. Firedrill choices are picked at random (seeded).</p>`;
+  for (const mode of Object.keys(balance)) {
+    html += `<h2>${esc(MODE_INFO[mode].label)}</h2><table><tr><th>Strategy</th><th>Won</th><th>Bankrupt</th><th>Missed gate</th><th>Cleared by Q5</th><th>Median final ARR</th><th>Min cash, P10</th><th>Min cash, median</th><th>Gate misses</th></tr>`;
+    for (const [name, r] of Object.entries(balance[mode])) {
+      const winPct = pct(r.won, r.trials);
+      const band = mode === 'both' ? (winPct >= 30 && winPct <= 50 ? 'pass' : 'warn') : '';
+      const misses = Object.entries(r.gateMissesByCriterion).map(([k, v]) => `${k} ${v}`).join(', ') || '-';
+      html += `<tr><td>${esc(name)}</td><td class="${band}">${r.won}/${r.trials} (${winPct}%)</td><td>${r.bankrupt} (${pct(r.bankrupt, r.trials)}%)</td>
+        <td>${r.gateMiss} (${pct(r.gateMiss, r.trials)}%)</td><td>${r.clearedQ5} (${pct(r.clearedQ5, r.trials)}%)</td>
+        <td>${money(r.medianFinalArr)}</td><td>${money(r.minCashP10)}</td><td>${money(r.minCashMedian)}</td><td style="text-align:left">${esc(misses)}</td></tr>`;
+    }
+    html += `</table>`;
+  }
+  document.getElementById('report').innerHTML = html;
+}
+
+/* ---------- run ---------- */
+function run() {
+  const started = performance.now();
+  const status = document.getElementById('harness-status');
+  let checks = [], balance = {};
+  try {
+    const game = document.getElementById('game').contentWindow;
+    const drv = game.eval('(' + harnessDriver.toString() + ')()');
+    checks = runChecks(drv);
+    balance = runBalance(drv);
+    checks = checks.concat(sanityChecks(balance));
+  } catch (e) {
+    checks.push({ name: 'The harness could load and drive the game', pass: false, detail: String((e && e.stack) || e) });
+  }
+  const pass = checks.length > 0 && checks.every(c => c.pass);
+  renderChecks(checks);
+  renderBalance(balance);
+  const seconds = ((performance.now() - started) / 1000).toFixed(1);
+  document.getElementById('harness-json').textContent = JSON.stringify({ trials: TRIALS, seed: BASE_SEED, modes: MODES, seconds: +seconds, checks, balance }, null, 2);
+  status.dataset.status = pass ? 'PASS' : 'FAIL';
+  status.textContent = `HARNESS: ${pass ? 'PASS' : 'FAIL'} (${checks.filter(c => c.pass).length}/${checks.length} checks, ${seconds}s)`;
+  document.title = `${pass ? 'PASS' : 'FAIL'} - SaaS Sim balance harness`;
+}
+
+document.getElementById('params').textContent =
+  `${TRIALS} trials per strategy per mode, base seed ${BASE_SEED}, modes: ${MODES.join(', ')}. Change with ?trials=&seed=&modes= in the URL.`;
+document.getElementById('game').addEventListener('load', () => setTimeout(run, 30));
+</script>
+</body>
+</html>
