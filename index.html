@@ -60,7 +60,6 @@
   #log .entry b { color: var(--text); }
   #log .macro { color: var(--yellow); }
   #log .firedrill { color: var(--accent); }
-  #log .strain { color: var(--yellow); }
   #log .loss { color: var(--red); }
   #log .win { color: var(--green); }
   .overlay {
@@ -139,7 +138,6 @@
   .qr-event-line b { color: var(--text); }
   .qr-event-line.macro { border-left-color: var(--yellow); }
   .qr-event-line.firedrill { border-left-color: var(--accent); }
-  .qr-event-line.strain { border-left-color: var(--yellow); }
   .qr-no-events { color: var(--dim); font-size: 13px; font-style: italic; margin-bottom: 8px; }
   .qr-nav-row { display: flex; align-items: center; gap: 10px; margin-top: 18px; }
   .qr-nav-btn { padding: 10px 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel2); color: var(--text); cursor: pointer; font-size: 14px; font-weight: 600; }
@@ -316,30 +314,6 @@ const CONFIG = {
     sdMax: 0.5,
     multMin: 0.5,              // clamp on the sampled execution multiplier itself
     multMax: 1.5,
-  },
-  // Hypergrowth strain: growth-at-all-costs should be a real, viable path — but one that visibly
-  // costs something, not one variance alone can quietly price in. Deliberately keyed off LAST
-  // quarter's growth (not this quarter's, which isn't known yet at the point this fires) — a
-  // one-quarter lag between overselling and support/product feeling the strain. Only strategies
-  // that overshoot the threshold ever see this; Balanced/CS-led/Product-led structurally can't
-  // reach 30%+ QoQ growth under normal play, so this can't touch them.
-  // See Notion > SaaS Sim > Backlog & Future Ideas for the full design note.
-  hypergrowth: {
-    thresholdPct: 30,       // QoQ growth above this starts counting as "overheated"
-    minMrrMultiple: 2,      // don't evaluate until MRR has grown to 2x starting MRR — a tiny early
-                             // base makes % growth noisy (any modest bookings reads as 60%+ off
-                             // $15K), which isn't a real "growth at all costs" choice, just a
-                             // small-denominator artifact of quarter 1
-    churnPerPoint: 0.003,   // +0.3% quarterly churn per point of overshoot
-    npsPerPoint: 0.4,       // -0.4 NPS per point of overshoot
-    techDebtPerPoint: 0.5,  // +0.5 tech debt per point of overshoot — additive to, not a multiple of, the existing Sales-linked term
-    // Surge support cost: onboarding a customer during an overheated quarter costs more than
-    // onboarding one at a sustainable pace (temp contractors, overtime, rushed setup) — a real
-    // COGS hit, not just a stat penalty, which is what actually threatens cash. Scales with BOTH
-    // how many new customers came in and how far over the threshold growth was, so a brief mild
-    // overheat costs little but a large, sustained surge costs real money.
-    surgeCostPerCustomer: 400,     // base extra $ per new customer acquired this quarter, when overheated
-    surgeCostOvershootScale: 0.03, // per-customer cost multiplies by (1 + overshoot × this)
   },
 };
 
@@ -723,17 +697,11 @@ function computeProjectedQuarter(s) {
   };
   const mrrStart = s.mrr;
   const overExtended = t.sales > (t.product + t.cs + 2);
-  // Hypergrowth strain preview — mirrors finishQuarterMath()'s lagged calc so a player sees the
-  // consequence of last quarter's growth before they commit again this quarter.
-  const hgEligible = mrrStart >= CONFIG.startMRR * CONFIG.hypergrowth.minMrrMultiple;
-  const hgOvershoot = hgEligible ? Math.max(0, s.lastGrowthPct - CONFIG.hypergrowth.thresholdPct) : 0;
-  const hgChurnAdd = hgOvershoot * CONFIG.hypergrowth.churnPerPoint;
 
   let churn = CONFIG.baseChurnQuarterly
     - t.cs * 0.04
     - t.product * 0.015
     + (s.techDebt > 50 ? (s.techDebt - 50) / 100 * 0.5 : 0)
-    + hgChurnAdd
     + (overExtended ? 0.005 : 0);
   churn = clamp(churn, 0.01, 0.5);
 
@@ -755,14 +723,9 @@ function computeProjectedQuarter(s) {
   const newCustomers = arpaStart > 0 ? newBookings / arpaStart : 0;
   const customersEnd = Math.max(1, customersStart * (1 - churn) + newCustomers);
 
-  // Surge support cost preview — mirrors finishQuarterMath()'s calc (see CONFIG.hypergrowth).
-  const hgSurgeCost = hgOvershoot > 0
-    ? newCustomers * CONFIG.hypergrowth.surgeCostPerCustomer * (1 + hgOvershoot * CONFIG.hypergrowth.surgeCostOvershootScale)
-    : 0;
-
   const revenue = ((mrrStart + mrrEnd) / 2) * 3;
   const hostingCost = revenue * CONFIG.hostingCostPct;
-  const csCost = t.cs * CONFIG.trackCostMonthly.cs * 3 + hgSurgeCost;
+  const csCost = t.cs * CONFIG.trackCostMonthly.cs * 3;
   const cogs = hostingCost + csCost;
   const grossProfit = revenue - cogs;
   const grossMarginPct = revenue > 0 ? (grossProfit / revenue) * 100 : 0;
@@ -1028,14 +991,8 @@ function render() {
   // figures), but their drift formulas are simple and deterministic — mirror finishQuarterMath()
   // exactly here so Product/CS allocation shows its most direct, named effect ("cuts tech debt")
   // instead of that impact being invisible until the quarter actually closes.
-  // Hypergrowth strain (see CONFIG.hypergrowth) also touches these two, lagged off last quarter's
-  // growth — mirrored here for the same reason as the base formulas above.
-  const projHgEligible = s.mrr >= CONFIG.startMRR * CONFIG.hypergrowth.minMrrMultiple;
-  const projHgOvershoot = projHgEligible ? Math.max(0, s.lastGrowthPct - CONFIG.hypergrowth.thresholdPct) : 0;
-  const projHgTechDebtAdd = projHgOvershoot * CONFIG.hypergrowth.techDebtPerPoint;
-  const projHgNpsHit = projHgOvershoot * CONFIG.hypergrowth.npsPerPoint;
-  const projTechDebt = anyPending ? clamp(s.techDebt + (pendingTracks.sales * 1.5 - pendingTracks.product * 3) + projHgTechDebtAdd, 0, 100) : null;
-  const projNPS = anyPending ? clamp(s.nps + (pendingTracks.cs * 1.5 + pendingTracks.product * 1.0 - pendingTracks.sales * 0.5) - projHgNpsHit, 0, 100) : null;
+  const projTechDebt = anyPending ? clamp(s.techDebt + (pendingTracks.sales * 1.5 - pendingTracks.product * 3), 0, 100) : null;
+  const projNPS = anyPending ? clamp(s.nps + (pendingTracks.cs * 1.5 + pendingTracks.product * 1.0 - pendingTracks.sales * 0.5), 0, 100) : null;
   // Investor Confidence's real formula depends on this quarter's REALIZED growth outcome, which
   // is exactly what projGrowth already gives us whenever pending points exist — so unlike a
   // stray "not projectable" stat, this one just needed the other projections wired together.
@@ -1457,25 +1414,12 @@ function finishQuarterMath() {
     ops: t.ops * execMult.ops,
   };
 
-  // Hypergrowth strain — keyed off LAST quarter's growth (s.lastGrowthPct still holds it at this
-  // point, before this quarter overwrites it below), so it's a one-quarter-lagged consequence of
-  // overselling, not a same-quarter penalty. Only fires above the threshold, so it structurally
-  // can't touch a strategy that never grows that fast.
-  const hg = CONFIG.hypergrowth;
-  const hgPriorGrowthPct = s.lastGrowthPct; // captured before this quarter overwrites it below
-  const hgEligible = mrrStart >= CONFIG.startMRR * hg.minMrrMultiple;
-  const hgOvershoot = hgEligible ? Math.max(0, hgPriorGrowthPct - hg.thresholdPct) : 0;
-  const hgChurnAdd = hgOvershoot * hg.churnPerPoint;
-  const hgNpsHit = hgOvershoot * hg.npsPerPoint;
-  const hgTechDebtAdd = hgOvershoot * hg.techDebtPerPoint;
-
   // churn
   let churn = CONFIG.baseChurnQuarterly
     - te.cs * 0.04
     - te.product * 0.015
     + (s.techDebt > 50 ? (s.techDebt - 50) / 100 * 0.5 : 0)
     + s.macro.churnAdd
-    + hgChurnAdd
     + (overExtended ? 0.005 : 0);
   churn = clamp(churn, 0.01, 0.5);
   s.churnHistory.push(churn);
@@ -1509,17 +1453,9 @@ function finishQuarterMath() {
   const newCustomers = arpaStart > 0 ? newBookings / arpaStart : 0;
   const customersEnd = Math.max(1, customersStart * (1 - churn) + newCustomers);
 
-  // Surge support cost — onboarding this many new customers during an overheated quarter costs
-  // more per head than doing it at a sustainable pace. This is what actually threatens cash
-  // (folded into the existing Customer Success COGS line); churn/NPS/tech-debt above threaten the
-  // gate criteria but don't meaningfully move the P&L on their own.
-  const hgSurgeCost = hgOvershoot > 0
-    ? newCustomers * hg.surgeCostPerCustomer * (1 + hgOvershoot * hg.surgeCostOvershootScale)
-    : 0;
-
   const revenue = ((mrrStart + s.mrr) / 2) * 3; // avg MRR over the quarter x 3 months
   const hostingCost = revenue * CONFIG.hostingCostPct;
-  const csCost = t.cs * CONFIG.trackCostMonthly.cs * 3 + hgSurgeCost;
+  const csCost = t.cs * CONFIG.trackCostMonthly.cs * 3;
   const cogs = hostingCost + csCost;
   const grossProfit = revenue - cogs;
   const grossMarginPct = revenue > 0 ? (grossProfit / revenue) * 100 : 0;
@@ -1555,16 +1491,13 @@ function finishQuarterMath() {
   // cash moves by the actual operating result for the quarter (revenue net of all costs)
   s.cash += operatingIncome;
 
-  // tech debt drift — hgTechDebtAdd is deliberately additive to, not a multiple of, the existing
-  // Sales-linked term: more customers onboarding fast means more bugs/feature requests surfacing
-  // sooner, on top of (not instead of) the debt Sales' own pace already accrues.
-  s.techDebt = clamp(s.techDebt + (te.sales * 1.5 - te.product * 3) + hgTechDebtAdd, 0, 100);
+  // tech debt drift
+  s.techDebt = clamp(s.techDebt + (te.sales * 1.5 - te.product * 3), 0, 100);
 
   // NPS drift — Product's contribution is doubled vs. the original tuning: a genuinely great product
   // delights users on its own, not just via support. This is what makes product-led growth (heavy
   // Product investment driving word-of-mouth bookings) a real path instead of a dead end.
-  // hgNpsHit: support/onboarding strain from last quarter's overheated growth.
-  s.nps = clamp(s.nps + (te.cs * 1.5 + te.product * 1.0 - te.sales * 0.5) - hgNpsHit, 0, 100);
+  s.nps = clamp(s.nps + (te.cs * 1.5 + te.product * 1.0 - te.sales * 0.5), 0, 100);
 
   // investor confidence drift — growth is the dominant signal, but a board also notices a collapsing
   // product (tech debt) or a collapsing customer base (NPS) even while growth still looks fine
@@ -1578,16 +1511,6 @@ function finishQuarterMath() {
     0, 100
   );
   s.macro.confidenceDrift = 0;
-
-  // Hypergrowth strain never happens silently — same "no gotcha" bar as firedrills/macro events.
-  // Buffered into pendingEventLogs like they are, so it shows up in both the log and the review
-  // slideshow's "This Quarter's Events" section, above the summary line.
-  if (hgOvershoot > 0) {
-    s.pendingEventLogs.push({
-      msg: `<b>Hypergrowth strain:</b> last quarter's ${hgPriorGrowthPct.toFixed(0)}% growth outpaced support and product — Churn +${(hgChurnAdd * 100).toFixed(1)}%, NPS &minus;${hgNpsHit.toFixed(1)}, Tech Debt +${hgTechDebtAdd.toFixed(1)}, Surge Support Cost ${fmtMoney(hgSurgeCost)}`,
-      cls: 'strain',
-    });
-  }
 
   s.quarter += 1;
 
