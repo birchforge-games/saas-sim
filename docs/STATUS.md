@@ -3,6 +3,7 @@
 Last updated: **2026-12-21** (the variability branch reviewed; hypergrowth strain split out; seeded random streams added; the balance harness brought into the repo; the win-band target confirmed; the rolls tuned to a moderate width with a shortfall-leaning center; per-track centers tried; the remaining spread accepted for now; variability merged to `main` and live; the first-quarter hints built, merged and live; hypergrowth strain dropped). Read this first when resuming, then [AGENTS.md](../AGENTS.md) and [GDD.md](GDD.md).
 
 ## Where things stand
+- **On hold** since 2026-12-21 (Brandon: other projects first). Brandon's ideas for when it's picked up again: [plans/2026-12-21-simulation-vision.md](plans/2026-12-21-simulation-vision.md) ([ROADMAP.md](ROADMAP.md), "Future vision").
 - **Phase 0 prototype, live on `main`**, with allocation-outcome variability merged 2026-12-21 (#2): feature-complete through seven rounds of playtesting. Core loop, four allocation tracks, firedrills, macro events, the Series A gate, the P&L and light balance sheet, Company Vitals with persistent gate chips, and the 5-page quarter review are built and balance-tested ([GDD.md](GDD.md), "As built").
 - **Live demo:** GitHub Pages, from `main` (`https://birchforge-games.github.io/saas-sim/`). Responds (checked 2026-12-20).
 - **Allocation-outcome variability, merged to `main` and live** (2026-12-21, #2; the plan: [plans/2026-08-25-allocation-outcome-variability.md](plans/2026-08-25-allocation-outcome-variability.md)). Merged before a playtest, at Brandon's call; open decisions 1 and 3 below are still the sign-off questions on it.
@@ -40,6 +41,7 @@ Last updated: **2026-12-21** (the variability branch reviewed; hypergrowth strai
 - Then, per [ROADMAP.md](ROADMAP.md): event tiering or Company Morale (the order is open decision 2).
 
 ## Done recently
+- 2026-12-21: the game put on hold; Brandon's simulation-game ideas logged (a walkable office, an engine port, event minigames, software types, upgradable offices, a growth timer, the tagline).
 - 2026-12-21: hypergrowth strain dropped (Brandon); its branch deleted, along with the merged branches (`claude/repo-standard`, `variability-system`, `hints-scoping`, `fix/preview-clipped-mean`). `main` is the only branch.
 - 2026-12-21: #4 merged (from a review of #2, in another session): the previews use the clamped roll's true average instead of the bare center, which they had underpromised against by up to about 4% on new tracks; the harness pins rolls at that value. Game rules and balance unchanged.
 - 2026-12-21: the first-quarter hints merged to `main` (#3) at Brandon's call; GitHub Pages redeployed and the live game checked (the goal hint shows on a first visit, no console errors).

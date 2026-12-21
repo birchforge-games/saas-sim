@@ -3,11 +3,13 @@
 | | |
 |---|---|
 | **Owner** | Brandon (decides everything marked Open or Proposed) |
-| **Last updated** | 2026-12-21 (allocation-outcome variability and the first-quarter hints merged) |
+| **Last updated** | 2026-12-21 (allocation-outcome variability and the first-quarter hints merged; the simulation-game ideas logged) |
 
 Status words: *Open* → *Proposed* → *Decided* → *Built* → *Played*.
 
-Working title. A VC-backed SaaS business simulator: Seed to a $100M exit, with SWOT-driven strategy under real financial stakes. The built game (Phase 0) covers Seed to Series A over 6 quarters.
+Working title. Tagline (Proposed, 2026-12-21): **"Manage the business. Survive the shareholders."**
+
+A VC-backed SaaS business simulator: Seed to a $100M exit, with SWOT-driven strategy under real financial stakes. The built game (Phase 0) covers Seed to Series A over 6 quarters.
 
 Moved from Notion on 2026-12-16: "Core Fundamentals", "Phase 0 Build Log" and "Backlog & Future Ideas" are here; "Vertical Slice Plan" is in [ROADMAP.md](ROADMAP.md); the two design passes are in [plans/](plans/). The repo is the source of truth from now on; the Notion pages stay as history.
 
@@ -154,6 +156,7 @@ Single file, `index.html`, live on GitHub Pages from `main`.
 - **A fuller three-statement model** (AR/AP, deferred revenue, PP&E, depreciation): only if ever wanted; the light balance sheet doesn't block it.
 - **VC and Outside Hire modes:** parked until Founder mode's vertical slice is proven. Sequencing, not a cut.
 - **Arc extension** into Growth (B/C) and the path to exit.
+- **The simulation-game vision** (2026-12-21): a walkable virtual office with an area per function, a port off single-file HTML, minigames on the scripted events, software types to choose from, offices that upgrade with each funding stage, and a growth timer. Its own notes: [plans/2026-12-21-simulation-vision.md](plans/2026-12-21-simulation-vision.md).
 
 ## 10. Open questions
 
@@ -161,6 +164,7 @@ Single file, `index.html`, live on GitHub Pages from `main`.
 2. The order after variability: Company Morale is recorded as the next major phase, and event tiering as following variability ([ROADMAP.md](ROADMAP.md)).
 3. The pacing target for the vertical slice: 20–30 minutes for a full 6-quarter arc is the recommendation ([ROADMAP.md](ROADMAP.md)); not confirmed.
 4. Heads of Function's open questions: [plans/heads-of-function.md](plans/heads-of-function.md).
+5. The simulation-game vision: whether the game becomes a walkable-office simulation, which engine it moves to, and how the other ideas fit ([plans/2026-12-21-simulation-vision.md](plans/2026-12-21-simulation-vision.md)).
 
 ## 11. Decision log
 
