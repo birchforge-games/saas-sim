@@ -22,7 +22,7 @@ Phase 0 already delivered most of what the original "Phase 1 digital vertical sl
 ## Next
 
 ### Milestone 2: allocation-outcome variability (top priority)
-[Plan](plans/2026-08-25-allocation-outcome-variability.md). Built and harness-tuned on `variability-system` (2026-12-20; results in [STATUS.md](STATUS.md)).
+[Plan](plans/2026-08-25-allocation-outcome-variability.md). Built, harness-tuned, and merged to `main` 2026-12-21 (#2; results in [STATUS.md](STATUS.md)).
 
 **Done when:**
 - [ ] Brandon signs off the design's shape (the plan's "Sign-off needed")
@@ -35,9 +35,9 @@ Phase 0 already delivered most of what the original "Phase 1 digital vertical sl
 
 ### Milestone 3: first-quarter player hints
 **Done when:**
-- [ ] A short scoping pass: which concepts get a hint during the first allocation (the tracks' tradeoffs, neglect decay, cumulative points, firedrills coming)
-- [ ] Built; a cold player sees them during quarter 1
-- [ ] GDD and STATUS updated
+- [x] A short scoping pass: which concepts get a hint during the first allocation (the tracks' tradeoffs, neglect decay, cumulative points, firedrills coming): [plans/2026-12-21-first-quarter-hints.md](plans/2026-12-21-first-quarter-hints.md), decided 2026-12-21
+- [ ] Built; a cold player sees them during quarter 1 (built 2026-12-21; the cold-player check is part of Milestone 4)
+- [x] GDD and STATUS updated
 
 ### Milestone 4: timed playtest checkpoint
 After Milestones 2 and 3.

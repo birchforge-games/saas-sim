@@ -175,6 +175,14 @@
   .reset-points-btn:hover:not(:disabled) { border-color: var(--red); color: var(--red); }
   .reset-points-btn:disabled { opacity: .35; cursor: not-allowed; }
   .points-warning { color: var(--yellow); font-weight: 600; }
+  .hint { margin: 10px 0; padding: 9px 11px; border: 1px solid rgba(251, 191, 36, .45); border-left: 3px solid var(--yellow);
+    border-radius: 6px; background: rgba(251, 191, 36, .07); color: var(--text); font-size: 12.5px; line-height: 1.45; text-align: left; }
+  .hint-actions { display: flex; align-items: center; gap: 12px; margin-top: 7px; }
+  .hint-btn { background: var(--panel2); border: 1px solid var(--border); border-radius: 5px; color: var(--text);
+    font-size: 12px; padding: 3px 10px; cursor: pointer; }
+  .hint-btn:hover { border-color: var(--yellow); }
+  .hint-link { background: none; border: none; padding: 0; color: var(--dim); font-size: 11.5px; text-decoration: underline; cursor: pointer; }
+  .hint-link:hover { color: var(--text); }
   .sound-toggle {
     background: none; border: 1px solid var(--border); border-radius: 6px; color: var(--dim);
     font-size: 13px; padding: 3px 8px; margin-left: 10px; cursor: pointer; vertical-align: middle;
@@ -195,6 +203,7 @@
 <h1>SaaS Sim — Phase 0 Prototype</h1>
 <div class="sub">Founder mode &middot; Seed &rarr; Series A gate &middot; 6 quarters
   <button id="soundToggleBtn" class="sound-toggle" onclick="toggleSound()" title="Toggle sound">&#128266;</button>
+  <button id="tipsToggleBtn" class="sound-toggle" onclick="toggleTips()">Hide tips</button>
 </div>
 
 <div class="top-bar" id="topBar"></div>
@@ -222,6 +231,7 @@
       </div>
       <div class="vital-caption" id="arrCaption"></div>
       <div id="gateStatusChips"></div>
+      <div id="hintGoal"></div>
     </div>
   </div>
 </div>
@@ -240,8 +250,11 @@
   <div class="col-center">
     <div class="panel allocation-panel">
       <h2>Strategic Allocation — Quarter <span id="qNum"></span></h2>
+      <div id="hintTracks"></div>
       <div id="tracks"></div>
       <div class="points-left" id="pointsLeft"></div>
+      <div id="hintPoints"></div>
+      <div id="hintCommit"></div>
       <div class="allocation-btn-row">
         <button id="resetPointsBtn" class="reset-points-btn" onclick="resetPendingPoints()">Reset</button>
         <button id="advanceBtn">Commit &amp; Advance Quarter</button>
@@ -1066,6 +1079,8 @@ function render() {
     cs: ['Customer Success', 'Cuts churn, lifts NPS/word-of-mouth and expansion (NRR)'],
     ops: ['Ops / Efficiency', 'Cuts burn across R&D/S&M/G&A, steadily lifts investor confidence'],
   };
+  const hints = activeHints(s);
+  const firstSkipped = ['product', 'sales', 'cs', 'ops'].find(k => s.pending[k] === 0);
   let tracksHtml = '';
   for (const key of ['product', 'sales', 'cs', 'ops']) {
     const level = s.tracks[key] + s.pending[key];
@@ -1082,6 +1097,7 @@ function render() {
         <div class="level">${level}</div>
         <button ${s.pointsRemaining <= 0 ? 'disabled' : ''} onclick="adjustTrack('${key}', 1)">+</button>
       </div>`;
+    if (hints.neglect && key === firstSkipped) tracksHtml += hintBox('neglect', s);
   }
   document.getElementById('tracks').innerHTML = tracksHtml;
   document.getElementById('pointsLeft').innerHTML = (confirmSkipPoints && s.pointsRemaining > 0)
@@ -1092,6 +1108,8 @@ function render() {
   document.getElementById('log').innerHTML = s.log.slice(0, 30).map(e =>
     `<div class="entry ${e.cls}">${e.msg}</div>`
   ).join('') || '<div class="entry">No events yet.</div>';
+
+  renderHints(s, hints);
 }
 
 function metric(label, value, cls) {
@@ -1102,6 +1120,7 @@ window.adjustTrack = function(key, dir) {
   const s = state;
   confirmSkipPoints = false; // any allocation change cancels a pending "commit anyway" warning
   if (dir > 0 && s.pointsRemaining > 0) {
+    hintUi.plusClicked = true; // UI only: moves the first-quarter hints on
     s.pending[key] += 1; s.pointsRemaining -= 1;
     sfxAdd();
   } else if (dir < 0 && s.pending[key] > 0) {
@@ -1755,8 +1774,78 @@ window.toggleSound = function() {
 
 // seeds (optional): { execution, events }, either one may be left out. A normal game passes
 // nothing and gets fresh seeds; a harness or a bug replay passes the ones it wants.
+/* =========================================================
+   FIRST-QUARTER HINTS (Milestone 3; docs/plans/2026-12-21-first-quarter-hints.md)
+   Five short callouts during the player's first allocation, each shown when the player reaches
+   the moment it explains. UI only: they read state and never write it, and they gate no control,
+   so seeds, replays and the balance harness are unaffected. Shown in the player's first game; the
+   browser remembers once quarter 1 has been committed, and "Show tips" brings them back.
+   ========================================================= */
+const TIPS_DONE_KEY = 'saas-sim:first-quarter-tips-done';
+function readTipsDone() {
+  try { return localStorage.getItem(TIPS_DONE_KEY) === '1'; } catch (e) { return false; }
+}
+function writeTipsDone(done) {
+  try { if (done) localStorage.setItem(TIPS_DONE_KEY, '1'); else localStorage.removeItem(TIPS_DONE_KEY); } catch (e) {}
+}
+let tipsOn = !readTipsDone();
+let hintUi = { dismissed: {}, plusClicked: false }; // this game's hint progress; reset by resetGame()
+
+// Which hints show right now. One step at a time: the goal, then the tracks; the first + moves on
+// to the points hint; placing every point moves on to the neglect and firedrill hints together.
+function activeHints(s) {
+  if (!tipsOn || s.over || s.quarter !== 0) return {};
+  const d = hintUi.dismissed;
+  if (s.pointsRemaining === 0) return { neglect: !d.neglect, firedrills: !d.firedrills };
+  if (hintUi.plusClicked) return { sticky: !d.sticky };
+  if (!d.goal) return { goal: true };
+  return { tracks: !d.tracks };
+}
+function listNames(names) {
+  return names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+}
+function hintText(id, s) {
+  const gate = CONFIG.seriesAGate;
+  if (id === 'goal') return `Raise your Series A at the end of quarter ${CONFIG.maxQuarters}: ARR ${fmtMoney(gate.arr)}+, ${gate.growthPct}%+ growth, ${gate.nrr}%+ NRR and ${gate.investorConfidence}+ investor confidence, all four at once. Run out of cash first and it's over.`;
+  if (id === 'tracks') return 'Each track feeds different bars. Sales brings new bookings; Customer Success protects NRR; Product cuts tech debt and grows you organically; Ops cuts burn and steadies the board.';
+  if (id === 'sticky') return `Points stay where you put them, and so does their cost: each one adds to your burn every quarter for the rest of the game. You get ${CONFIG.pointsPerQuarter} new points a quarter.`;
+  if (id === 'neglect') {
+    const skipped = ['product', 'sales', 'cs', 'ops'].filter(k => s.pending[k] === 0).map(k => TRACK_NAMES[k]);
+    return `${listNames(skipped)} ${skipped.length > 1 ? 'get' : 'gets'} nothing this quarter. That's fine once; skip a track two quarters running and it loses a level. Any strategy works if you touch every track at least every other quarter.`;
+  }
+  if (id === 'firedrills') return 'When you commit, the quarter plays out. Expect surprises: about half of quarters bring a firedrill you\'ll answer on the spot, and your weak spots make the matching ones likelier.';
+  return '';
+}
+function hintBox(id, s) {
+  return `<div class="hint" role="note"><div>${hintText(id, s)}</div><div class="hint-actions">
+    <button class="hint-btn" onclick="dismissHint('${id}')">Got it</button>
+    <button class="hint-link" onclick="setTipsOn(false)">Hide tips</button></div></div>`;
+}
+function renderHints(s, hints) {
+  document.getElementById('hintGoal').innerHTML = hints.goal ? hintBox('goal', s) : '';
+  document.getElementById('hintTracks').innerHTML = hints.tracks ? hintBox('tracks', s) : '';
+  document.getElementById('hintPoints').innerHTML = hints.sticky ? hintBox('sticky', s) : '';
+  document.getElementById('hintCommit').innerHTML = hints.firedrills ? hintBox('firedrills', s) : '';
+  const btn = document.getElementById('tipsToggleBtn');
+  btn.textContent = readTipsDone() ? 'Show tips' : 'Hide tips';
+  btn.title = readTipsDone() ? 'Show the first-quarter tips again' : 'Turn the first-quarter tips off';
+}
+window.dismissHint = function(id) {
+  hintUi.dismissed[id] = true;
+  render();
+};
+window.setTipsOn = function(on) {
+  tipsOn = on;
+  writeTipsDone(!on);
+  if (on) hintUi = { dismissed: {}, plusClicked: hintUi.plusClicked };
+  render();
+};
+window.toggleTips = function() { setTipsOn(readTipsDone()); };
+
 window.resetGame = function(seeds) {
   state = freshState();
+  tipsOn = !readTipsDone();
+  hintUi = { dismissed: {}, plusClicked: false };
   state.seeds = {
     execution: (seeds && seeds.execution != null) ? seeds.execution >>> 0 : newSeed(),
     events: (seeds && seeds.events != null) ? seeds.events >>> 0 : newSeed(),
@@ -1774,6 +1863,7 @@ function handleAdvanceClick() {
     return;
   }
   confirmSkipPoints = false;
+  if (s.quarter === 0 && tipsOn) writeTipsDone(true); // the first-quarter tips have been seen
   sfxCommit();
   beginQuarterSequence();
 }
