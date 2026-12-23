@@ -44,9 +44,20 @@ After Milestones 2 and 3.
 
 **Done when:**
 - [ ] A cold-player session, timed, against the 20–30 minute target
-- [ ] The result decides the scope of what follows
+- [ ] The result decides the scope of what follows, including whether event tiering or Company Morale comes first (Brandon, 2026-12-23)
 
-## Later (order Open: see GDD §10)
+The playtest sheet: [plans/2026-12-23-resume-plan.md](plans/2026-12-23-resume-plan.md), Step 1.
+
+### Milestone 5: vision experiments in HTML
+Decided 2026-12-23 (Brandon): three of the simulation-game ideas are tried in today's single-file game before any port. One at a time, each with a scoping pass first, a full harness run, and a keep / change / drop call after a playtest. [Plan](plans/2026-12-23-resume-plan.md), Step 2.
+
+**Done when:**
+- [ ] **Software types:** a start-screen choice of about three company types; the default reproduces today's balance; each new type harness-tested
+- [ ] **One event minigame:** persuasion on `churn_risk_call`, feeding the event's existing outcomes; the harness runs it with a simulated result
+- [ ] **Growth timer:** scoped after Milestone 4's timing result; built, harness-tested
+- [ ] Keep / change / drop logged for each ([GDD.md](GDD.md) §11)
+
+## Later (event tiering or Company Morale first: Milestone 4 decides)
 
 - **Event tiering:** four tiers (Small / Medium / Large / XL) plus Black Swan; more than one firedrill in a heavier quarter; positive events that force a decision; the cheeky flavor text. A direct gameplay change: full harness re-test. Follows variability.
 - **Company Morale:** recorded as the next major phase after variability; prototyped in isolation (its own harness) before it's wired in.
@@ -54,14 +65,12 @@ After Milestones 2 and 3.
 - **Second playtest checkpoint:** a full cold-player session against the assembled slice, to choose between Company Morale, Black Swan and arc extension as the next investment.
 - **QBR review**, the **post-Series-A teaser**, and the rest of the backlog ([GDD.md](GDD.md) §9).
 
-## Future vision (revisit when the game comes off hold)
+## Future vision (after Milestone 5; not scheduled)
 
-Brandon's ideas, logged 2026-12-21: [plans/2026-12-21-simulation-vision.md](plans/2026-12-21-simulation-vision.md). Open, not scheduled; the first step on picking it up is deciding how these fit with the milestones above.
+Brandon's ideas, logged 2026-12-21: [plans/2026-12-21-simulation-vision.md](plans/2026-12-21-simulation-vision.md). Software types, a first minigame and the growth timer moved to Milestone 5 (2026-12-23). What stays here waits on the port decision ([plans/2026-12-23-resume-plan.md](plans/2026-12-23-resume-plan.md), Step 4):
 
 - **A simulation game:** a virtual office the player walks around, with cubicles and offices for each function, the simulation running around them.
-- **Leaving single-file HTML:** the engine is an open decision.
-- **Minigames on scripted events:** a persuasion minigame for customer escalations, a puzzle for product bugs, a reflex or timing challenge for security breaches.
-- **Software types to choose from,** each with pros and cons, for replayability.
+- **Leaving single-file HTML:** the engine is decided later (Brandon, 2026-12-23), with a short comparison of Unity, Godot and a web 3D library when the port comes up.
+- **More minigames,** if the first one is kept: a puzzle for product bugs, a reflex or timing challenge for security breaches.
 - **Upgradable offices,** from a garage to Series A, B, C, D and beyond.
-- **A growth timer:** move fast while balancing risk.
 - **Tagline** (Proposed): "Manage the business. Survive the shareholders."

@@ -32,7 +32,7 @@ Studio-wide split: [cloud and local sessions](https://github.com/birchforge-game
 - Needs Brandon's PC: playtests.
 
 ## Scope
-- **Allocation-outcome variability is the top priority, full stop** (Brandon, 2026-08-25): the engine for the whole game. Nothing else gets engineering time ahead of it ([docs/plans/2026-08-25-allocation-outcome-variability.md](docs/plans/2026-08-25-allocation-outcome-variability.md)).
+- **Work follows the sequence in [docs/plans/2026-12-23-resume-plan.md](docs/plans/2026-12-23-resume-plan.md)** (Brandon, 2026-12-23): the Milestone 4 playtest, then the vision experiments in HTML, one at a time, each with a scoping pass Brandon answers before any code. Allocation-outcome variability, the top priority from 2026-08-25, is merged and live; its constants still wait on his sign-off ([docs/plans/2026-08-25-allocation-outcome-variability.md](docs/plans/2026-08-25-allocation-outcome-variability.md)).
 - **Backlog items are not built without discussing them first** (GDD, "Backlog").
 - **Founder mode only.** VC and Outside Hire modes are parked until the vertical slice is proven: sequencing, not a cut.
 

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Owner** | Brandon (decides everything marked Open or Proposed) |
-| **Last updated** | 2026-12-21 (allocation-outcome variability and the first-quarter hints merged; the simulation-game ideas logged) |
+| **Last updated** | 2026-12-23 (the development sequence for coming off hold decided: §10, §11) |
 
 Status words: *Open* → *Proposed* → *Decided* → *Built* → *Played*.
 
@@ -161,10 +161,10 @@ Single file, `index.html`, live on GitHub Pages from `main`.
 ## 10. Open questions
 
 1. The variability design's constants: signed off as proposed, or harness-tuned from the start (the plan's "Sign-off needed").
-2. The order after variability: Company Morale is recorded as the next major phase, and event tiering as following variability ([ROADMAP.md](ROADMAP.md)).
+2. The order after variability, event tiering or Company Morale: the Milestone 4 playtest decides (§11, 2026-12-23).
 3. The pacing target for the vertical slice: 20–30 minutes for a full 6-quarter arc is the recommendation ([ROADMAP.md](ROADMAP.md)); not confirmed.
 4. Heads of Function's open questions: [plans/heads-of-function.md](plans/heads-of-function.md).
-5. The simulation-game vision: whether the game becomes a walkable-office simulation, which engine it moves to, and how the other ideas fit ([plans/2026-12-21-simulation-vision.md](plans/2026-12-21-simulation-vision.md)).
+5. The simulation-game vision: whether the game becomes a walkable-office simulation, and which engine it moves to (decided later, §11). Software types, one minigame and the growth timer are tried in the HTML game first ([plans/2026-12-23-resume-plan.md](plans/2026-12-23-resume-plan.md)); what each one changes is its scoping pass's question.
 
 ## 11. Decision log
 
@@ -184,5 +184,8 @@ Single file, `index.html`, live on GitHub Pages from `main`.
 | 2026-12-21 | Drop hypergrowth strain (built in the variability WIP commit, never merged) | Every strategy crossed its 30% growth threshold, so it acted as a flat cost on everyone rather than a price on growth at all costs; the code stays in commit `b01b70d` | Brandon |
 | 2026-12-21 | First-quarter hints: five (the goal, added to the four decided concepts), inline and never blocking, first game only with a Show tips toggle; no preview hint until a playtest shows the need; the drafted wording as is | The recommendation on each of the scoping pass's questions | Brandon |
 | 2026-12-21 | Accept the strategy spread for now: Sales-led and Balanced win about 65%, Product-led and CS-led about 30%; no base-formula pass yet | Per-track roll centers move every strategy together; the gap is in the base numbers, which would need its own design pass | Brandon |
+| 2026-12-23 | Try the cheap simulation-vision ideas (software types, one event minigame, a growth timer) in the single-file HTML game before any port, one at a time | Tests them cheaply and keeps the harness and the balance work | Brandon |
+| 2026-12-23 | The engine for a port is decided later, with a comparison when the port comes up | The experiments show first which ideas are worth carrying | Brandon |
+| 2026-12-23 | Event tiering or Company Morale first: the Milestone 4 playtest decides | The cold-player session shows what the game lacks most | Brandon |
 | 2026-12-20 | Variability uses a moderate width plus rolls that lean toward shortfall (centered below 1.0×), not width alone; the previews show the expected quarter | A width-only sweep couldn't reach the band without letting dice decide; rolls averaging 1.0× don't move the middle | Brandon (after the harness sweep) |
 | 2026-12-20 | The 30–50% win band stays the balance target for the decay-safe strategies, though today's harness puts them at about 100% | The band was measured before the softening pass (§7); since it, decay-safe play wins nearly always | Brandon |

@@ -2,6 +2,8 @@
 
 **Status: Open.** Brandon's ideas, logged 2026-12-21 while the game went on hold. Notes, not a plan: nothing here is decided or scheduled, and nothing gets built before it's discussed ([ROADMAP.md](../ROADMAP.md), "Future vision"). The questions under each idea are the ones to answer when this is picked up.
 
+**Picked up 2026-12-23:** software types (4), one minigame (3) and the growth timer (6) are tried in the HTML game first, each with its own scoping pass; the office (1), the engine (2) and the upgradable offices (5) wait on a later port decision. The sequence: [2026-12-23-resume-plan.md](2026-12-23-resume-plan.md).
+
 ## Tagline (Proposed)
 
 **"Manage the business. Survive the shareholders."** Wording not final.
