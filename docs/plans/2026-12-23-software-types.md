@@ -1,6 +1,6 @@
 # Software types: scoping pass
 
-**Status: Proposed, waiting on Brandon's answers** (the questions at the end). Drafted 2026-12-23 for Milestone 5's first experiment ([2026-12-23-resume-plan.md](2026-12-23-resume-plan.md), Step 2a; the idea: [2026-12-21-simulation-vision.md](2026-12-21-simulation-vision.md) §4). Nothing is built.
+**Status: Proposed, waiting on Brandon's answers** (the questions at the end; question 3 answered 2026-12-23). Drafted 2026-12-23 for Milestone 5's first experiment ([2026-12-23-resume-plan.md](2026-12-23-resume-plan.md), Step 2a; the idea: [2026-12-21-simulation-vision.md](2026-12-21-simulation-vision.md) §4). Nothing is built.
 
 ## What this has to do
 
@@ -92,7 +92,7 @@ Single file, no new game systems.
 
 1. **How many types, and which?** *Recommended: three, as above (Business software as the default, Developer tools, Industry software).* A security product and consumer SaaS were also on your list.
 2. **How deep does a type go?** Starting numbers only is a smaller build, but the sweep shows it only makes the game easier or harder. *Recommended: starting numbers plus track-return multipliers, so a type changes which strategy fits.*
-3. **The Sales rule.** AGENTS.md says not to nerf the Sales bookings term directly. Developer tools would give a Sales point a lower return, in that type only; the default is untouched. *Recommended: allowed for non-default types, and the rule reworded to say it protects the default.* This is your rule, so it's your call.
+3. **The Sales rule.** AGENTS.md says not to nerf the Sales bookings term directly. Developer tools would give a Sales point a lower return, in that type only; the default is untouched. *Recommended: allowed for non-default types, and the rule reworded to say it protects the default.* **Answered 2026-12-23 (Brandon): yes, a type may change what a Sales point returns.** The default type's Sales term stays as it is.
 4. **What is "balanced" for a type?** *Recommended: the type's natural strategy lands in the 30–50% win band, and no strategy sits above about 65% (where Sales-led and Balanced are today).* The alternative is to let a type be plainly harder and label it so.
 5. **One gate for every type?** *Recommended: yes, the same four bars.* It keeps the gate's grounding in real benchmarks and makes types comparable.
 6. **How much does the picker reveal?** *Recommended: pros and cons in words, no numbers, with the default preselected for a first game.* Numbers on the cards would invite picking by spreadsheet before the player knows what the numbers mean.
