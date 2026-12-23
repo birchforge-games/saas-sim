@@ -39,7 +39,7 @@ A start-screen choice of about three company types. Each is a small set of overr
 - **Worth watching:** a type whose natural track is Product or Customer Success is a way to look at the strategy spread (Sales-led and Balanced about 65%, Product-led and CS-led about 30%) without touching the Sales bookings term.
 
 **Done when:**
-- [ ] Scoping pass answered (how many types, what each changes, the names)
+- [ ] Scoping pass answered (drafted 2026-12-23: [2026-12-23-software-types.md](2026-12-23-software-types.md))
 - [ ] Built; the default type reproduces today's harness results
 - [ ] Each new type harness-tested at 200 trials per strategy
 - [ ] Played by Brandon; keep / change / drop logged

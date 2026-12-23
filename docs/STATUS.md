@@ -38,7 +38,7 @@ Last updated: **2026-12-23** (off hold, with the development sequence decided; b
 ## Next work
 In order ([plans/2026-12-23-resume-plan.md](plans/2026-12-23-resume-plan.md)):
 1. **Milestone 4, the timed playtest with a cold player** (needs Brandon's PC; the sheet is in the plan, Step 1). It also checks that the first-quarter hints land (Milestone 3's last box), whether a 15% shortfall on average reads as fair once the preview shows it, and which of event tiering and Company Morale the game needs first. Open decisions 1 and 3 are Brandon's to call after playing it.
-2. **Milestone 5, vision experiments in HTML,** one at a time, each starting with a scoping pass for Brandon: software types, then a persuasion minigame on `churn_risk_call`, then the growth timer (scoped after the playtest's timing). The software-types scoping pass is the next thing an agent can do without the playtest.
+2. **Milestone 5, vision experiments in HTML,** one at a time, each starting with a scoping pass for Brandon: software types, then a persuasion minigame on `churn_risk_call`, then the growth timer (scoped after the playtest's timing). The software-types scoping pass is drafted and waiting on Brandon's seven questions: [plans/2026-12-23-software-types.md](plans/2026-12-23-software-types.md). Its sweep found that no starting number changes which strategy wins, that starting cash is a cliff ($200K either way swings bankruptcies between 0% and 70–94%), and that ARPA affects no outcome today.
 3. **The system the playtest picked:** event tiering or Company Morale, with its own design pass.
 4. **The port decision** (not scheduled): an engine comparison, then an office prototype.
 
