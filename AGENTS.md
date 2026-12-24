@@ -45,5 +45,5 @@ Studio-wide split: [cloud and local sessions](https://github.com/birchforge-game
 - **Original only:** all names, places and copy are original.
 
 ## Don't touch without asking
-- The Series A gate's four bars and the starting numbers: they're tuned and grounded in real SaaS benchmarks (GDD, "The numbers grounding the design").
+- The Series A gate's four bars and the starting numbers: they're tuned and grounded in real SaaS benchmarks (GDD, "The numbers grounding the design"). That includes the default company type (`CONFIG.companyTypes.business`: every multiplier 1), which the harness pins to the cent.
 - Anything in the backlog.

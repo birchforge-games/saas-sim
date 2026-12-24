@@ -1,6 +1,6 @@
 # Software types: scoping pass
 
-**Status: Proposed, waiting on Brandon's answers** (the questions at the end; question 3 answered 2026-12-23). Drafted 2026-12-23 for Milestone 5's first experiment ([2026-12-23-resume-plan.md](2026-12-23-resume-plan.md), Step 2a; the idea: [2026-12-21-simulation-vision.md](2026-12-21-simulation-vision.md) §4). Nothing is built.
+**Status: Decided and built** (2026-12-24), on the `software-types` branch, waiting on Brandon's playtest and a keep / change / drop call. Brandon took the recommendation on every question at the end (2026-12-23). Drafted 2026-12-23 for Milestone 5's first experiment ([2026-12-23-resume-plan.md](2026-12-23-resume-plan.md), Step 2a; the idea: [2026-12-21-simulation-vision.md](2026-12-21-simulation-vision.md) §4). What was built and how it tested: "As built" below.
 
 ## What this has to do
 
@@ -72,6 +72,33 @@ Single file, no new game systems.
 - **Harness:** `playGame()` takes a company type; the runner gains `-Types`; the balance report gets one table per type. A new pass/fail check: the default type reproduces today's results to the dollar on a fixed seed. The preview check runs for every type.
 - Balance: 200 trials per strategy per type, `both` mode, before anything merges.
 
+## As built (2026-12-24)
+
+`CONFIG.companyTypes` in `index.html`; the picker is the new start screen; the harness gained `-Types` and an eighth check that pins the default type to the cent.
+
+| Type | Starting position | Track returns (× the default) | Events |
+|---|---|---|---|
+| **Business software** (`business`, default) | Today's | All 1× | Today's |
+| **Developer tools** (`devtools`) | Tech Debt 10 (not 20); hosting 12% of revenue (not 8%) | Sales bookings 0.65×, Product bookings 2.1×, word of mouth 1.75× | `outage` and `security_scare` 1.5× as likely |
+| **Industry software** (`industry`) | Starting MRR $16.5K (1.1×); base churn 12% a quarter (not 15%) | Sales bookings 0.6×, upsell 1.5×, referrals 2× | `churn_risk_call` twice as likely, and a lost account costs 6% of MRR (not 3%) |
+
+**Results** (harness, `both`, 200 trials per strategy, seed 1). Wins, with bankruptcies in brackets:
+
+| Type | Sales-led | Product-led | CS-led | Balanced | Random (bot) |
+|---|---|---|---|---|---|
+| Business software | 64% (17%) | 28% (38%) | 30% (28%) | 67% (14%) | 30% (8%) |
+| Developer tools | 27% (68%) | **47%** (32%) | 30% (36%) | 41% (38%) | 18% (20%) |
+| Industry software | 27% (66%) | 6% (59%) | **48%** (16%) | 29% (37%) | 14% (16%) |
+
+- **The default is unchanged:** its table is identical to before, and the pinned check matches four seeded games to the cent.
+- **Both new types meet the target** (question 4): the natural strategy is in the 30–50% band and is the best strategy; nothing is above 65%.
+- **They are harder than the default overall,** because the default's Sales-led and Balanced sit at about 65%. A Sales-led plan in either new type goes bankrupt about two times in three.
+- **Product-led in Industry software wins 6%.** Product has no edge there and the slower bookings leave it under the ARR bar or out of cash. Worth a look in the playtest: it may read as a trap rather than a trade-off.
+- **The random bot wins less** in the new types (18% and 14%, against 30%), so the choice of strategy matters more there than in the default.
+- The numbers were chosen from two sweeps of 13 candidates; the first pass (Product 2.5×, starting MRR 1.2×) put the natural strategies at 72–75%.
+
+Not built: the postmortem line naming a type's weak spot (left out; "only if cheap"). Not checked: the picker at a real phone width (the preview's phone emulation didn't narrow the page; the layout stacks and scrolls by design).
+
 ## Out of scope
 
 - New firedrills written for one type (they belong with event tiering).
@@ -81,14 +108,14 @@ Single file, no new game systems.
 
 ## Done when
 
-- [ ] Brandon answers the questions below
-- [ ] Built behind the picker; the default type reproduces today's harness table exactly
-- [ ] Each new type harness-tested at 200 trials per strategy, against the target from question 4
-- [ ] The preview check passes for every type
+- [x] Brandon answers the questions below (2026-12-23: the recommendation on each)
+- [x] Built behind the picker; the default type reproduces today's harness table exactly
+- [x] Each new type harness-tested at 200 trials per strategy, against the target from question 4
+- [x] The preview check passes for every type
 - [ ] Played by Brandon; keep / change / drop logged in the GDD decision log
 - [ ] GDD and STATUS updated
 
-## Questions for Brandon
+## Questions for Brandon (answered 2026-12-23: the recommendation on each)
 
 1. **How many types, and which?** *Recommended: three, as above (Business software as the default, Developer tools, Industry software).* A security product and consumer SaaS were also on your list.
 2. **How deep does a type go?** Starting numbers only is a smaller build, but the sweep shows it only makes the game easier or harder. *Recommended: starting numbers plus track-return multipliers, so a type changes which strategy fits.*
