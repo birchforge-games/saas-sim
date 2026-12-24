@@ -1,9 +1,9 @@
 # Status
 
-Last updated: **2026-12-21** (the variability branch reviewed; hypergrowth strain split out; seeded random streams added; the balance harness brought into the repo; the win-band target confirmed; the rolls tuned to a moderate width with a shortfall-leaning center; per-track centers tried; the remaining spread accepted for now; variability merged to `main` and live; the first-quarter hints built, merged and live; hypergrowth strain dropped). Read this first when resuming, then [AGENTS.md](../AGENTS.md) and [GDD.md](GDD.md).
+Last updated: **2026-12-23** (off hold, with the development sequence decided; before that, 2026-12-21: the variability branch reviewed; hypergrowth strain split out; seeded random streams added; the balance harness brought into the repo; the win-band target confirmed; the rolls tuned to a moderate width with a shortfall-leaning center; per-track centers tried; the remaining spread accepted for now; variability merged to `main` and live; the first-quarter hints built, merged and live; hypergrowth strain dropped). Read this first when resuming, then [AGENTS.md](../AGENTS.md) and [GDD.md](GDD.md).
 
 ## Where things stand
-- **On hold** since 2026-12-21 (Brandon: other projects first). Brandon's ideas for when it's picked up again: [plans/2026-12-21-simulation-vision.md](plans/2026-12-21-simulation-vision.md) ([ROADMAP.md](ROADMAP.md), "Future vision").
+- **Off hold, planning done** (2026-12-23; on hold 2026-12-21 to 2026-12-23). The sequence: [plans/2026-12-23-resume-plan.md](plans/2026-12-23-resume-plan.md). Brandon's calls: try the cheap simulation-vision ideas (software types, one event minigame, a growth timer) in today's HTML game before any port; decide the engine later; let the Milestone 4 playtest choose between event tiering and Company Morale. No game code has changed since #4.
 - **Phase 0 prototype, live on `main`**, with allocation-outcome variability merged 2026-12-21 (#2): feature-complete through seven rounds of playtesting. Core loop, four allocation tracks, firedrills, macro events, the Series A gate, the P&L and light balance sheet, Company Vitals with persistent gate chips, and the 5-page quarter review are built and balance-tested ([GDD.md](GDD.md), "As built").
 - **Live demo:** GitHub Pages, from `main` (`https://birchforge-games.github.io/saas-sim/`). Responds (checked 2026-12-20).
 - **Allocation-outcome variability, merged to `main` and live** (2026-12-21, #2; the plan: [plans/2026-08-25-allocation-outcome-variability.md](plans/2026-08-25-allocation-outcome-variability.md)). Merged before a playtest, at Brandon's call; open decisions 1 and 3 below are still the sign-off questions on it.
@@ -32,15 +32,18 @@ Last updated: **2026-12-21** (the variability branch reviewed; hypergrowth strai
 
 ## Open decisions (Brandon's)
 1. **Sign off the variability design's shape and constants** (the plan's "Sign-off needed"), including the `max()` width formula the branch uses instead of the plan's multiplied one, or treat them as harness-tuned starting values.
-2. **The order after variability** ([ROADMAP.md](ROADMAP.md), "Open"): Company Morale is recorded as the next major phase after variability, while event tiering is also recorded as following variability.
+2. **The order after variability:** event tiering or Company Morale. Brandon (2026-12-23): the Milestone 4 playtest decides, by what the session lacks most.
 3. **Luck versus skill:** the random bot now wins about as often as Product-led and CS-led (30%). Is that acceptable for now, or should the width come down once the gap is closed?
 
 ## Next work
-- A playtest of the live variability: whether a 15% shortfall on average reads as fair once the preview shows it (it can be part of Milestone 4).
-- Milestone 4, the timed playtest with a cold player: it also checks that the first-quarter hints land (Milestone 3's last box).
-- Then, per [ROADMAP.md](ROADMAP.md): event tiering or Company Morale (the order is open decision 2).
+In order ([plans/2026-12-23-resume-plan.md](plans/2026-12-23-resume-plan.md)):
+1. **Milestone 4, the timed playtest with a cold player** (needs Brandon's PC; the sheet is in the plan, Step 1). It also checks that the first-quarter hints land (Milestone 3's last box), whether a 15% shortfall on average reads as fair once the preview shows it, and which of event tiering and Company Morale the game needs first. Open decisions 1 and 3 are Brandon's to call after playing it.
+2. **Milestone 5, vision experiments in HTML,** one at a time, each starting with a scoping pass for Brandon: software types, then a persuasion minigame on `churn_risk_call`, then the growth timer (scoped after the playtest's timing). The software-types scoping pass is drafted and waiting on Brandon's seven questions: [plans/2026-12-23-software-types.md](plans/2026-12-23-software-types.md). Its sweep found that no starting number changes which strategy wins, that starting cash is a cliff ($200K either way swings bankruptcies between 0% and 70–94%), and that ARPA affects no outcome today.
+3. **The system the playtest picked:** event tiering or Company Morale, with its own design pass.
+4. **The port decision** (not scheduled): an engine comparison, then an office prototype.
 
 ## Done recently
+- 2026-12-23: the plans reviewed with Brandon and the development sequence decided (above); ROADMAP gained Milestone 5; AGENTS.md's scope updated now that variability is merged.
 - 2026-12-21: the game put on hold; Brandon's simulation-game ideas logged (a walkable office, an engine port, event minigames, software types, upgradable offices, a growth timer, the tagline).
 - 2026-12-21: hypergrowth strain dropped (Brandon); its branch deleted, along with the merged branches (`claude/repo-standard`, `variability-system`, `hints-scoping`, `fix/preview-clipped-mean`). `main` is the only branch.
 - 2026-12-21: #4 merged (from a review of #2, in another session): the previews use the clamped roll's true average instead of the bare center, which they had underpromised against by up to about 4% on new tracks; the harness pins rolls at that value. Game rules and balance unchanged.

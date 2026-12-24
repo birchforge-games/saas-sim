@@ -32,7 +32,7 @@ Studio-wide split: [cloud and local sessions](https://github.com/birchforge-game
 - Needs Brandon's PC: playtests.
 
 ## Scope
-- **Allocation-outcome variability is the top priority, full stop** (Brandon, 2026-08-25): the engine for the whole game. Nothing else gets engineering time ahead of it ([docs/plans/2026-08-25-allocation-outcome-variability.md](docs/plans/2026-08-25-allocation-outcome-variability.md)).
+- **Work follows the sequence in [docs/plans/2026-12-23-resume-plan.md](docs/plans/2026-12-23-resume-plan.md)** (Brandon, 2026-12-23): the Milestone 4 playtest, then the vision experiments in HTML, one at a time, each with a scoping pass Brandon answers before any code. Allocation-outcome variability, the top priority from 2026-08-25, is merged and live; its constants still wait on his sign-off ([docs/plans/2026-08-25-allocation-outcome-variability.md](docs/plans/2026-08-25-allocation-outcome-variability.md)).
 - **Backlog items are not built without discussing them first** (GDD, "Backlog").
 - **Founder mode only.** VC and Outside Hire modes are parked until the vertical slice is proven: sequencing, not a cut.
 
@@ -40,7 +40,7 @@ Studio-wide split: [cloud and local sessions](https://github.com/birchforge-game
 - **Keep it single-file.** No build step, no bundler, no framework. This constraint is deliberate: it makes rapid iteration and sharing a playtest link easy. Don't introduce a build pipeline without discussing it first.
 - **Prefer single, targeted edits** over multi-part batch edits: large diffs against a 1,600+ line single-file app are easy to get subtly wrong.
 - **Balance changes go behind harness testing, not gut feel.** The project has a documented history of "fix the obvious lever" backfiring until the cause was found with an automated multi-trial harness (GDD, "Balance history"). A stochastic system needs 50+ trials per strategy.
-- **Don't nerf the Sales bookings term directly** to fix early gate clearance. That's deferred to the variability system; revisit only if variability doesn't land or doesn't fully resolve it.
+- **Don't nerf the Sales bookings term directly** to fix early gate clearance. That's deferred to the variability system; revisit only if variability doesn't land or doesn't fully resolve it. This protects the default game: a non-default software type may give a Sales point a different return (Brandon, 2026-12-23; [docs/plans/2026-12-23-software-types.md](docs/plans/2026-12-23-software-types.md)).
 - **The live projections must mirror the real math:** `computeProjectedQuarter()` mirrors `finishQuarterMath()`. A formula change updates both.
 - **Original only:** all names, places and copy are original.
 
