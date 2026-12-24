@@ -52,7 +52,7 @@ Persuasion on `churn_risk_call`, the idea with the most detail behind it. It rep
 - **For the scoping pass:** can it be skipped for an average outcome; does a higher Customer Success level make it easier (the SWOT coupling, GDD §1); how long may it run against the 20–30 minute target; its own mechanic, played for laughs.
 
 **Done when:**
-- [ ] Scoping pass answered
+- [ ] Scoping pass answered (drafted 2026-12-24: [2026-12-24-persuasion-minigame.md](2026-12-24-persuasion-minigame.md))
 - [ ] Built for `churn_risk_call` only; the harness passes with a simulated result
 - [ ] Played by Brandon; keep / change / drop logged
 
