@@ -6,6 +6,8 @@
 #   ... -Set 'execVariance.maturityFloorBase=0.56;execVariance.sdMax=1'   (tuning experiments; the game file is untouched)
 #   ... -Types all                       (the balance report for every company type; default: business, the default type)
 #   ... -Types 'devtools,industry'
+#   ... -Call best                       (the founder always takes the churn-risk call and plays the persuasion
+#                                         minigame perfectly; also worst, random. Default: off)
 param(
   [int]$Trials = 50,
   [int]$Seed = 1,
@@ -13,7 +15,8 @@ param(
   [int]$Port = 8099,
   [string]$Browser = '',
   [string]$Set = '',
-  [string]$Types = 'business'
+  [string]$Types = 'business',
+  [string]$Call = ''
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -47,6 +50,7 @@ try {
   if (-not $up) { Write-Host "The local server didn't start on port $Port."; exit 1 }
 
   $url = "http://127.0.0.1:$Port/tools/harness.html?trials=$Trials&seed=$Seed&modes=$Modes&types=$Types"
+  if ($Call) { $url += "&call=$Call" }
   if ($Set) { $url += '&set=' + [uri]::EscapeDataString($Set) }
   $out = Join-Path $work 'harness.html'
   $browserArgs = @('--headless=new', '--disable-gpu', '--no-first-run', "--user-data-dir=$work\profile",
@@ -72,12 +76,15 @@ try {
     Write-Host ''
     Write-Host "$type / $mode ($Trials trials per strategy, seed $Seed)"
     Write-Host ('  {0,-28} {1,6} {2,9} {3,8} {4,8}' -f 'Strategy', 'Won', 'Bankrupt', 'Gate', 'By Q5')
+    $calls = @(0, 0, 0)
     foreach ($prop in $result.balance.$type.$mode.PSObject.Properties) {
       $r = $prop.Value
       Write-Host ('  {0,-28} {1,5}% {2,8}% {3,7}% {4,7}%' -f $prop.Name,
         [math]::Round(100 * $r.won / $r.trials), [math]::Round(100 * $r.bankrupt / $r.trials),
         [math]::Round(100 * $r.gateMiss / $r.trials), [math]::Round(100 * $r.clearedQ5 / $r.trials))
+      if ($Call) { $calls[0] += $r.calls[0]; $calls[1] += $r.calls[1]; $calls[2] += $r.calls[2] }
     }
+    if ($Call) { Write-Host ("  Persuasion calls played '{0}': {1} won clean, {2} saved with a concession, {3} lost" -f $Call, $calls[0], $calls[1], $calls[2]) }
   } }
   if ($status.Groups[1].Value -eq 'PASS') { exit 0 } else { exit 1 }
 }

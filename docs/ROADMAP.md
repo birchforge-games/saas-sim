@@ -53,7 +53,7 @@ Decided 2026-12-23 (Brandon): three of the simulation-game ideas are tried in to
 
 **Done when:**
 - [x] **Software types:** a start-screen choice of about three company types; the default reproduces today's balance; each new type harness-tested (built, harness-tested and merged 2026-12-24, #7: [plans/2026-12-23-software-types.md](plans/2026-12-23-software-types.md); kept by Brandon)
-- [ ] **One event minigame:** persuasion on `churn_risk_call`, feeding the event's existing outcomes; the harness runs it with a simulated result
+- [ ] **One event minigame:** persuasion on `churn_risk_call`, feeding the event's existing outcomes; the harness runs it with a simulated result (built 2026-12-24 on `persuasion-minigame`: [plans/2026-12-24-persuasion-minigame.md](plans/2026-12-24-persuasion-minigame.md); waiting on Brandon's playtest)
 - [ ] **Growth timer:** scoped after Milestone 4's timing result; built, harness-tested
 - [ ] Keep / change / drop logged for each ([GDD.md](GDD.md) §11)
 

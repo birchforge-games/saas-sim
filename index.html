@@ -183,6 +183,22 @@
   .hint-btn:hover { border-color: var(--yellow); }
   .hint-link { background: none; border: none; padding: 0; color: var(--dim); font-size: 11.5px; text-decoration: underline; cursor: pointer; }
   .hint-link:hover { color: var(--text); }
+  .call-brief { font-size: 12.5px; color: var(--yellow); margin: 0 0 12px; }
+  .call-meter { margin: 0 0 14px; }
+  .call-meter-label { display: flex; justify-content: space-between; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--dim); margin-bottom: 4px; }
+  .call-meter-track { position: relative; height: 12px; background: var(--panel2); border: 1px solid var(--border); border-radius: 6px; }
+  .call-meter-fill { height: 100%; border-radius: 6px 0 0 6px; background: var(--accent); transition: width .35s ease, background .35s ease; }
+  .call-meter-fill.low { background: var(--red); } .call-meter-fill.high { background: var(--green); }
+  .call-meter-mark { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--green); }
+  .call-line { background: var(--panel2); border-left: 3px solid var(--accent); border-radius: 6px; padding: 10px 12px; margin: 0 0 12px; font-size: 14px; line-height: 1.45; }
+  .call-line.reply { border-left-color: var(--dim); color: var(--dim); }
+  .call-line.reply.good { border-left-color: var(--green); } .call-line.reply.bad { border-left-color: var(--red); }
+  .call-line .who { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--dim); margin-bottom: 3px; }
+  .call-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .call-grid .choice { margin-bottom: 0; }
+  @media (max-width: 520px) { .call-grid { grid-template-columns: 1fr; } }
+  .call-result { font-weight: 700; margin: 4px 0 12px; }
+  .call-result.good { color: var(--green); } .call-result.mid { color: var(--yellow); } .call-result.bad { color: var(--red); }
   .type-modal { max-height: 92vh; overflow-y: auto; }
   .type-card { display: block; width: 100%; text-align: left; background: var(--panel2); color: var(--text);
     border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer; font: inherit; }
@@ -364,6 +380,19 @@ const CONFIG = {
   //   returns        x a track's term: sales and product (new bookings), wordOfMouth (the NPS bookings term),
   //                  upsell and referrals (Customer Success)
   //   eventWeights   x a firedrill's weight, by id (left out = 1)
+  // The persuasion minigame on the customer-escalation firedrill (docs/plans/2026-12-24-persuasion-minigame.md).
+  // Patience starts at startPatience and moves by how the customer takes each approach; repeating an approach
+  // counts one step worse each time. After `exchanges` answers: cleanAt or more wins the customer back with no
+  // concession, 0 or less (at any point) loses them, anything between saves them with the usual concession.
+  // Harness-tuned starting values, waiting on Brandon's playtest.
+  persuasion: {
+    exchanges: 3, startPatience: 3, cleanAt: 6,
+    love: 2, tolerate: 1, shrug: 0, hate: -2,
+    discountCost: 5000,     // each Discount costs this, whether or not it lands
+    concessionCost: 15000,  // the "saved with a concession" result: the same as the choice cost before the minigame
+    cleanNps: 3, concessionNps: 2, lostNps: -3,
+    csBriefLevel: 3,        // Customer Success at this level or more names the customer's temperament up front
+  },
   companyTypes: {
     business: {
       name: 'Business software',
@@ -458,6 +487,123 @@ function freshState(typeId) {
 const TRACK_NAMES = { product: 'Product', sales: 'Sales & Marketing', cs: 'Customer Success', ops: 'Ops / Efficiency' };
 
 /* =========================================================
+   THE PERSUASION MINIGAME: "Read the room" (docs/plans/2026-12-24-persuasion-minigame.md)
+   The founder takes the churn-risk call personally: three exchanges with a customer whose temperament is
+   hidden. Each line hints at what they care about; the player answers with one of four approaches.
+   The result is one of the three outcomes that firedrill already had, so there is no new balance surface.
+   All copy is original (Brandon approved the lines 2026-12-24).
+   ========================================================= */
+const PERSUASION_APPROACHES = {
+  apologize: { label: 'Apologize', did: 'You apologize', sub: 'Own it. No excuses.' },
+  promise:   { label: 'Promise',   did: 'You promise a fix', sub: 'Commit to a fix, with a date.' },
+  discount:  { label: 'Discount',  did: 'You offer a discount', sub: 'Take something off the bill. It costs you either way.' },
+  joke:      { label: 'Joke',      did: 'You crack a joke', sub: 'Lighten the mood. Risky.' },
+};
+const PERSUASION_STEPS = ['love', 'tolerate', 'shrug', 'hate']; // best to worst; a repeat slides one step right
+const PERSUASION_TEMPERAMENTS = {
+  beanCounter: {
+    name: 'the Bean Counter',
+    reacts: { discount: 'love', promise: 'tolerate', apologize: 'shrug', joke: 'hate' },
+    lines: [
+      'I\'ve got your invoice open in one tab and your competitor\'s in another. Guess which tab is smaller.',
+      'My CFO asked what your product does. I said \u201ccosts money.\u201d She didn\'t laugh either.',
+      'Renewal is in nine days. I have a spreadsheet, and you are row 14.',
+    ],
+    replies: {
+      discount: 'Now we\'re speaking my language. It\'s a small language. Mostly numbers.',
+      promise: 'A roadmap. Fine. Put a date on it and I\'ll put it in the spreadsheet.',
+      apologize: 'Noted. Apologies don\'t have a cell format.',
+      joke: 'Was that a joke? I\'ll file it under \u201cwaste.\u201d',
+    },
+    brief: 'It\'s price. It is only ever price.',
+  },
+  burnedEngineer: {
+    name: 'the Burned Engineer',
+    reacts: { promise: 'love', discount: 'tolerate', joke: 'shrug', apologize: 'hate' },
+    lines: [
+      'Your status page said \u201call systems operational.\u201d I read that on my phone, in the dark, at 3 a.m.',
+      'I wrote a script to work around your API. The script now has its own on-call rotation.',
+      'I don\'t want to switch vendors. I want to stop explaining you in standup.',
+    ],
+    replies: {
+      promise: 'A root cause and a date? ...Go on.',
+      discount: 'A service credit. Sure. Cheaper downtime is still downtime, but sure.',
+      joke: 'Ha. I\'d laugh, but the laugh would time out.',
+      apologize: '\u201cWe\'re sorry for any inconvenience.\u201d I have a mail filter for that sentence.',
+    },
+    brief: 'Don\'t say sorry. Say when it\'s fixed.',
+  },
+  ignoredVip: {
+    name: 'the Ignored VIP',
+    reacts: { apologize: 'love', promise: 'tolerate', joke: 'shrug', discount: 'hate' },
+    lines: [
+      'Do you know how long my last ticket sat? I do. I named it. Its name is Gerald.',
+      'We were your fourth customer. I still have the launch t-shirt. It no longer fits, emotionally.',
+      'Your competitor\'s CEO texted me happy birthday. My birthday is in March. Still.',
+    ],
+    replies: {
+      apologize: '...Thank you. That\'s all I wanted. That, and Gerald closed.',
+      promise: 'A named contact. All right. I\'ll believe it when they pick up.',
+      joke: 'Cute. Gerald isn\'t laughing.',
+      discount: 'You think this is about money? I\'m insulted. And now it\'s also slightly about money.',
+    },
+    brief: 'Nobody has said sorry to this person since launch.',
+  },
+  oldFriend: {
+    name: 'the Old Friend',
+    reacts: { joke: 'love', apologize: 'tolerate', discount: 'shrug', promise: 'hate' },
+    lines: [
+      'Remember when it was just you answering support at midnight, with typos? I miss the typos.',
+      'Every call now, somebody shares a slide that says \u201csynergy.\u201d You used to be fun.',
+      'I told my boss you were the scrappy ones. Yesterday your chatbot asked me to rate my \u201cjourney.\u201d',
+    ],
+    replies: {
+      joke: 'There you are. I was starting to think they\'d replaced you with a slide deck.',
+      apologize: 'It\'s fine. Just be a person about it.',
+      discount: 'I don\'t need a coupon. I need the old you. But okay.',
+      promise: 'You promised last time. I kept the email. It had a typo. I treasured it.',
+    },
+    brief: 'They liked us better when we were funny.',
+  },
+};
+const PERSUASION_ENDINGS = {
+  clean: { label: 'Won back clean', cls: 'good', line: 'They renewed. No concession, and a slightly better story to tell at the next board meeting.' },
+  concession: { label: 'Saved, with a concession', cls: 'mid', line: 'They\'re staying. It cost you a pricing concession and a little dignity.' },
+  lost: { label: 'Lost the account', cls: 'bad', line: 'They thanked you for your time. It was the bad kind of thank you.' },
+};
+
+// A fresh call with one temperament. Pure data: the UI and the harness both drive it through persuasionStep().
+function newPersuasionCall(temperamentKey) {
+  return { key: temperamentKey, round: 0, patience: CONFIG.persuasion.startPatience, uses: {}, discounts: 0,
+           lastApproach: null, lastStep: null, repeated: false, result: null };
+}
+// Apply one answer. Returns the call (mutated). Sets call.result to 'clean', 'concession' or 'lost' when it ends.
+function persuasionStep(call, approach) {
+  if (call.result || !PERSUASION_APPROACHES[approach]) return call;
+  const cfg = CONFIG.persuasion;
+  const used = call.uses[approach] || 0;
+  const base = PERSUASION_STEPS.indexOf(PERSUASION_TEMPERAMENTS[call.key].reacts[approach]);
+  const step = PERSUASION_STEPS[Math.min(PERSUASION_STEPS.length - 1, base + used)]; // a repeat lands one step worse
+  call.uses[approach] = used + 1;
+  if (approach === 'discount') call.discounts += 1;
+  call.patience += cfg[step];
+  call.round += 1;
+  call.lastApproach = approach; call.lastStep = step; call.repeated = used > 0;
+  if (call.patience <= 0) call.result = 'lost';
+  else if (call.round >= cfg.exchanges) call.result = call.patience >= cfg.cleanAt ? 'clean' : 'concession';
+  return call;
+}
+// What a finished call does to the company: the firedrill's three existing outcomes, plus the discounts given.
+function applyPersuasionResult(s, call) {
+  const cfg = CONFIG.persuasion;
+  s.cash -= call.discounts * cfg.discountCost;
+  if (call.result === 'clean') { s.nps += cfg.cleanNps; }
+  else if (call.result === 'concession') { s.cash -= cfg.concessionCost; s.nps += cfg.concessionNps; }
+  else { s.mrr *= companyType(s).lostLogoMrr; s.nps += cfg.lostNps; }
+  return PERSUASION_ENDINGS[call.result].line;
+}
+
+/* =========================================================
    FIREDRILL POOL
    ========================================================= */
 // Each option's effect() mutates state and RETURNS a short narrative string — it does not log
@@ -470,7 +616,10 @@ const FIREDRILLS = [
     desc: 'Your biggest logo just told support they are evaluating a competitor. They want an answer this week, not next quarter.',
     weight: s => 1 + (s.nps < 50 ? 1.5 : 0),
     options: [
-      { label: 'Founder jumps on the call personally', sub: 'Costs a one-time concession, but you can usually save it.',
+      // minigame: clicking this opens the persuasion minigame, whose result replaces effect(). effect() is
+      // still what resolveFiredrill(0) does when called directly (the balance harness), unchanged from before.
+      { label: 'Take the call yourself', sub: 'Read the customer and talk them round. It could cost nothing, a concession, or the account.',
+        minigame: 'persuasion',
         effect: s => { s.cash -= 15000; s.nps += 2; return 'You saved the account, but it cost a pricing concession.'; } },
       { label: 'Hand it to Customer Success', sub: 'Works if CS is staffed up; risky if not.',
         effect: s => {
@@ -689,10 +838,11 @@ function mulberry32(seed) {
   };
 }
 function newSeed() { return Math.floor(Math.random() * 4294967296); }
-const rng = { execution: null, events: null };
+const rng = { execution: null, events: null, minigame: null };
 function seedRng(seeds) {
   rng.execution = mulberry32(seeds.execution);
   rng.events = mulberry32(seeds.events);
+  rng.minigame = mulberry32(seeds.minigame); // a third stream, so a minigame never shifts the other two
 }
 
 // Standard normal sample via Box-Muller — a uniform roll alone is flat, and execution variance
@@ -1464,6 +1614,9 @@ function beginQuarterSequence() {
           if (rng.events() < CONFIG.firedrillBaseChance) {
             firedrillFired = pickWeighted(FIREDRILLS, s);
           }
+          // Playtest aid: ?firedrill=<id> in the URL forces that firedrill in quarter 1. It draws no random
+          // number, so everything else about the game plays out as its seeds say.
+          if (FORCED_FIREDRILL && s.quarter === 0) firedrillFired = FORCED_FIREDRILL;
           const closeOutQuarter = () => {
             setTimePhase('Closing the books…', 92);
             setTimeout(() => {
@@ -1800,7 +1953,7 @@ function showFiredrill(fd, onDone) {
     <h3>${fd.title}</h3>
     <p class="desc">${fd.desc}</p>
     ${fd.options.map((opt, i) => `
-      <button class="choice" onclick="resolveFiredrill(${i})">
+      <button class="choice" onclick="${opt.minigame === 'persuasion' ? `startPersuasion(${i})` : `resolveFiredrill(${i})`}">
         ${opt.label}
         <small>${opt.sub}</small>
       </button>
@@ -1811,20 +1964,87 @@ function showFiredrill(fd, onDone) {
   document.getElementById('firedrillOverlay').classList.add('show');
 }
 
-window.resolveFiredrill = function(i) {
+// played (optional): { apply(s) -> narrative, detail } from a minigame, used in place of the option's own effect.
+window.resolveFiredrill = function(i, played) {
   const fd = window._activeFiredrill;
   const s = state;
   const before = snapshotStats(s);
-  const note = fd.options[i].effect(s) || '';
+  const note = (played ? played.apply(s) : fd.options[i].effect(s)) || '';
   const delta = diffStats(before, snapshotStats(s));
   const deltaHtml = delta ? ` <span class="log-delta">(${delta})</span>` : '';
-  s.pendingEventLogs.push({ msg: `<b>${fd.title} &rarr; ${fd.options[i].label}.</b> ${note}${deltaHtml}`, cls: 'firedrill' });
+  const label = fd.options[i].label + (played && played.detail ? ` (${played.detail})` : '');
+  s.pendingEventLogs.push({ msg: `<b>${fd.title} &rarr; ${label}.</b> ${note}${deltaHtml}`, cls: 'firedrill' });
   document.getElementById('firedrillOverlay').classList.remove('show');
   const done = window._activeFiredrillDone;
   window._activeFiredrill = null;
   window._activeFiredrillDone = null;
   done();
 };
+
+/* ---- the persuasion minigame's screen: drawn in the firedrill modal ---- */
+let persuasionCall = null;   // the call in progress (see newPersuasionCall), or null
+let persuasionOption = 0;    // which firedrill option opened it
+window.startPersuasion = function(optionIndex) {
+  const keys = Object.keys(PERSUASION_TEMPERAMENTS);
+  persuasionOption = optionIndex;
+  persuasionCall = newPersuasionCall(keys[Math.floor(rng.minigame() * keys.length)]);
+  persuasionCall.briefed = state.tracks.cs >= CONFIG.persuasion.csBriefLevel;
+  renderPersuasion();
+};
+window.persuasionPick = function(approach) {
+  if (!persuasionCall || persuasionCall.result) return;
+  persuasionStep(persuasionCall, approach);
+  if (persuasionCall.lastStep === 'hate') sfxRemove(); else sfxAdd();
+  renderPersuasion();
+};
+window.finishPersuasion = function() {
+  const call = persuasionCall;
+  if (!call || !call.result) return;
+  persuasionCall = null;
+  resolveFiredrill(persuasionOption, {
+    apply: s => applyPersuasionResult(s, call),
+    detail: `${PERSUASION_TEMPERAMENTS[call.key].name}: ${PERSUASION_ENDINGS[call.result].label.toLowerCase()}`,
+  });
+};
+function renderPersuasion() {
+  const call = persuasionCall, cfg = CONFIG.persuasion, t = PERSUASION_TEMPERAMENTS[call.key];
+  const scaleMax = cfg.startPatience + cfg.love * cfg.exchanges;
+  const pct = clamp(call.patience / scaleMax, 0, 1) * 100;
+  const fillCls = call.patience >= cfg.cleanAt ? 'high' : (call.patience <= 1 ? 'low' : '');
+  const reply = call.lastApproach ? `
+    <div class="call-line reply ${call.lastStep === 'love' || call.lastStep === 'tolerate' ? 'good' : (call.lastStep === 'hate' ? 'bad' : '')}">
+      <span class="who">${PERSUASION_APPROACHES[call.lastApproach].did}${call.repeated ? ' again (it lands flatter the second time)' : ''}. They say:</span>
+      &ldquo;${t.replies[call.lastApproach]}&rdquo;
+    </div>` : '';
+  let body;
+  if (call.result) {
+    const end = PERSUASION_ENDINGS[call.result];
+    body = `${reply}
+      <div class="call-result ${end.cls}">${end.label}. It was ${t.name}.</div>
+      <p class="desc">${end.line}</p>
+      <button class="choice" onclick="finishPersuasion()">Hang up<small>Back to the quarter.</small></button>`;
+  } else {
+    body = `${reply}
+      <div class="call-line"><span class="who">Customer &middot; ${call.round + 1} of ${cfg.exchanges}</span>&ldquo;${t.lines[call.round]}&rdquo;</div>
+      <div class="call-grid">${Object.entries(PERSUASION_APPROACHES).map(([key, a]) => `
+        <button class="choice" onclick="persuasionPick('${key}')">${a.label}<small>${a.sub}</small></button>`).join('')}</div>`;
+  }
+  document.getElementById('firedrillModal').innerHTML = `
+    <div class="tag">Firedrill &middot; Customer &middot; On the call</div>
+    <h3>Read the room</h3>
+    ${call.briefed ? `<p class="call-brief">Your CS lead slides you a note: &ldquo;${t.brief}&rdquo;</p>` : ''}
+    <div class="call-meter">
+      <div class="call-meter-label"><span>Their patience</span><span>past the green line: no concession needed</span></div>
+      <div class="call-meter-track"><div class="call-meter-fill ${fillCls}" style="width:${pct}%"></div>
+        <div class="call-meter-mark" style="left:${(cfg.cleanAt / scaleMax) * 100}%"></div></div>
+    </div>
+    ${body}`;
+}
+
+// Playtest aid (see beginQuarterSequence): ?firedrill=<id> forces one firedrill in quarter 1.
+const FORCED_FIREDRILL = (() => {
+  try { const id = new URLSearchParams(location.search).get('firedrill'); return FIREDRILLS.find(f => f.id === id) || null; } catch (e) { return null; }
+})();
 
 /* =========================================================
    INIT
@@ -2000,6 +2220,7 @@ window.resetGame = function(seeds, typeId) {
   state.seeds = {
     execution: (seeds && seeds.execution != null) ? seeds.execution >>> 0 : newSeed(),
     events: (seeds && seeds.events != null) ? seeds.events >>> 0 : newSeed(),
+    minigame: (seeds && seeds.minigame != null) ? seeds.minigame >>> 0 : newSeed(),
   };
   seedRng(state.seeds);
   document.getElementById('endOverlay').classList.remove('show');

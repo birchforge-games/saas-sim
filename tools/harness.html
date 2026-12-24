@@ -18,7 +18,9 @@
   Needs the game served over http (an iframe can't be read from file://). How to run it, in a
   browser or headless: docs/SETUP.md. URL parameters: trials (default 50), seed (default 1),
   modes (comma list of baseline, variance, both; default all three), types (comma list of company types
-  for the balance report, or all; default business, the default type), set (CONFIG overrides for tuning
+  for the balance report, or all; default business, the default type), call (how the persuasion minigame
+  on the churn-risk firedrill is played in the balance report: best, worst or random; left out, that
+  firedrill is answered like any other, by a random choice with the choice's fixed result), set (CONFIG overrides for tuning
   experiments, without editing the game: semicolon-separated path=number pairs, for example
   set=execVariance.maturityFloorBase=0.56;execVariance.sdMax=1).
 -->
@@ -58,6 +60,7 @@ const BASE_SEED = (parseInt(params.get('seed') || '1', 10) >>> 0);
 const ALL_MODES = ['baseline', 'variance', 'both'];
 const MODES = (params.get('modes') || ALL_MODES.join(',')).split(',').map(m => m.trim()).filter(m => ALL_MODES.includes(m));
 const TYPES_PARAM = (params.get('types') || 'business').split(',').map(t => t.trim()).filter(Boolean);
+const CALL = ['best', 'worst', 'random'].includes(params.get('call')) ? params.get('call') : '';
 const OVERRIDES = (params.get('set') || '').split(';').map(x => x.trim()).filter(Boolean).map(x => {
   const i = x.lastIndexOf('=');
   return { path: x.slice(0, i).trim(), value: Number(x.slice(i + 1)) };
@@ -95,7 +98,7 @@ function mixSeed(base, trial, stream) {
   return (h ^ (h >>> 16)) >>> 0;
 }
 function trialSeeds(trial) {
-  return { execution: mixSeed(BASE_SEED, trial, 1), events: mixSeed(BASE_SEED, trial, 2), choices: mixSeed(BASE_SEED, trial, 3) };
+  return { execution: mixSeed(BASE_SEED, trial, 1), events: mixSeed(BASE_SEED, trial, 2), choices: mixSeed(BASE_SEED, trial, 3), minigame: mixSeed(BASE_SEED, trial, 4) };
 }
 
 /* ---------- the driver ----------
@@ -112,6 +115,33 @@ function harnessDriver() {
     for (const k of TRACKS) for (let i = 0; i < (alloc[k] || 0); i++) out.push(k);
     return out;
   }
+  // The persuasion minigame, played without its screen. Every sequence of answers for one temperament:
+  const APPROACHES = Object.keys(PERSUASION_APPROACHES);
+  const RANK = { lost: 0, concession: 1, clean: 2 };
+  function allCalls(key) {
+    const n = CONFIG.persuasion.exchanges, out = [];
+    for (let code = 0; code < Math.pow(APPROACHES.length, n); code++) {
+      const picks = []; for (let i = 0, c = code; i < n; i++, c = Math.floor(c / APPROACHES.length)) picks.push(APPROACHES[c % APPROACHES.length]);
+      const call = newPersuasionCall(key);
+      for (const a of picks) persuasionStep(call, a);
+      out.push({ picks, result: call.result, round: call.round, discounts: call.discounts });
+    }
+    return out;
+  }
+  // The answers a perfect player (or the worst possible one) gives this temperament; ties go to fewer (more) discounts.
+  function callPicks(key, worst) {
+    const score = c => RANK[c.result] * 10 - c.discounts;
+    return allCalls(key).reduce((a, b) => (worst ? score(b) < score(a) : score(b) > score(a)) ? b : a).picks;
+  }
+  function persuasionAudit() {
+    const out = {};
+    for (const key of Object.keys(PERSUASION_TEMPERAMENTS)) {
+      const calls = allCalls(key);
+      out[key] = { clean: 0, concession: 0, lost: 0, bad: calls.filter(c => !(c.result in RANK) || c.round > CONFIG.persuasion.exchanges).length };
+      for (const c of calls) if (c.result in RANK) out[key][c.result]++;
+    }
+    return out;
+  }
   function playGame(opts) {
     // opts: { seeds: {execution, events}, choiceSeed, cycle, eventsOn, pinExecution, atPlan, checkPreview, companyType }
     // companyType: a key of CONFIG.companyTypes; left out, the game starts its default type.
@@ -122,7 +152,7 @@ function harnessDriver() {
     const realRoll = rollExecutionVariance;
     const ev = CONFIG.execVariance;
     const savedCenter = ev.center, savedOffsets = { ...ev.centerOffset };
-    const result = { quarters: [], events: [], error: null, rangeErrors: [], execOutOfRange: 0, previewMaxDiff: 0 };
+    const result = { quarters: [], events: [], error: null, rangeErrors: [], execOutOfRange: 0, previewMaxDiff: 0, calls: { clean: 0, concession: 0, lost: 0 } };
     try {
       window.setTimeout = f => { f(); return 0; };   // animations play out instantly
       soundEnabled = false;
@@ -148,7 +178,16 @@ function harnessDriver() {
         const proj = opts.checkPreview ? computeProjectedQuarter(state) : null;
         beginQuarterSequence();
         for (let n = 0; document.getElementById('firedrillOverlay').classList.contains('show') && n < 5; n++) {
-          resolveFiredrill(Math.floor(choice() * window._activeFiredrill.options.length));
+          // opts.call (best, worst or random): the founder always takes the churn-risk call and plays the minigame that way.
+          if (opts.call && window._activeFiredrill.id === 'churn_risk_call') {
+            startPersuasion(0);
+            const picks = opts.call === 'random' ? null : callPicks(persuasionCall.key, opts.call === 'worst');
+            for (let k = 0; !persuasionCall.result && k < 10; k++) persuasionPick(picks ? picks[k] : APPROACHES[Math.floor(choice() * APPROACHES.length)]);
+            result.calls[persuasionCall.result]++;
+            finishPersuasion();
+          } else {
+            resolveFiredrill(Math.floor(choice() * window._activeFiredrill.options.length));
+          }
         }
         document.getElementById('quarterReviewOverlay').classList.remove('show');
         if (proj) for (const k of Object.keys(proj.pnl)) {
@@ -190,7 +229,7 @@ function harnessDriver() {
     if (!obj || typeof obj[last] !== 'number' || !Number.isFinite(value)) throw new Error(`Can't set CONFIG.${path} to ${value}`);
     obj[last] = value;
   }
-  return { playGame, setConfig, gate: CONFIG.seriesAGate, types: Object.keys(CONFIG.companyTypes || { business: 1 }) };
+  return { playGame, setConfig, persuasionAudit, gate: CONFIG.seriesAGate, types: Object.keys(CONFIG.companyTypes || { business: 1 }) };
 }
 
 /* ---------- helpers ---------- */
@@ -243,6 +282,13 @@ function runChecks(drv) {
     const last = r.quarters[r.quarters.length - 1] || {};
     return [r.quarters.length, Math.round(last.cash * 100), Math.round(last.mrr * 100)];
   }));
+  // The persuasion minigame: every sequence of answers ends within its exchanges in one of the three results,
+  // and every temperament can be both won back clean and lost.
+  const audit = drv.persuasionAudit();
+  const auditBad = Object.entries(audit).filter(([, a]) => a.bad || !a.clean || !a.lost).map(([k]) => k);
+  add('Every persuasion call ends in a valid result, and each customer can be won clean or lost', auditBad.length === 0,
+    Object.entries(audit).map(([k, a]) => `${k}: ${a.clean} clean, ${a.concession} concession, ${a.lost} lost`).join('; '));
+
   if (OVERRIDES.length) add('The default company type plays exactly as recorded', true, 'skipped: CONFIG overrides are in use');
   else add('The default company type plays exactly as recorded', got === GOLDEN, got === GOLDEN ? 'four seeded games match to the cent' : `got ${got}, recorded ${GOLDEN}`);
   return checks;
@@ -260,7 +306,7 @@ function runBalance(drv, types) {
       const rows = [];
       for (let t = 0; t < TRIALS; t++) {
         const s = trialSeeds(t);
-        rows.push(drv.playGame({ seeds: { execution: s.execution, events: s.events }, choiceSeed: s.choices, cycle: st.cycle, eventsOn: info.eventsOn, pinExecution: info.pinExecution, atPlan: info.atPlan, companyType: type }));
+        rows.push(drv.playGame({ seeds: { execution: s.execution, events: s.events, minigame: s.minigame }, call: CALL, choiceSeed: s.choices, cycle: st.cycle, eventsOn: info.eventsOn, pinExecution: info.pinExecution, atPlan: info.atPlan, companyType: type }));
       }
       const misses = {};
       for (const r of rows) for (const m of (r.gateMisses || [])) misses[m] = (misses[m] || 0) + 1;
@@ -274,6 +320,7 @@ function runBalance(drv, types) {
         minCashP10: quantile(rows.map(r => r.minCash), 0.1),
         minCashMedian: quantile(rows.map(r => r.minCash), 0.5),
         gateMissesByCriterion: misses,
+        calls: ['clean', 'concession', 'lost'].map(k => rows.reduce((n, r) => n + (r.calls ? r.calls[k] : 0), 0)), // persuasion calls: clean, concession, lost
         errors: rows.filter(r => r.error).map(r => r.error).slice(0, 3),
         rangeErrors: rows.flatMap(r => r.rangeErrors).slice(0, 5),
         execOutOfRange: rows.reduce((n, r) => n + r.execOutOfRange, 0),
@@ -347,16 +394,16 @@ function run() {
   renderChecks(checks);
   renderBalance(balance);
   const seconds = ((performance.now() - started) / 1000).toFixed(1);
-  document.getElementById('harness-json').textContent = JSON.stringify({ trials: TRIALS, seed: BASE_SEED, modes: MODES, types, overrides: OVERRIDES, seconds: +seconds, checks, balance }, null, 2);
+  document.getElementById('harness-json').textContent = JSON.stringify({ trials: TRIALS, seed: BASE_SEED, modes: MODES, types, call: CALL, overrides: OVERRIDES, seconds: +seconds, checks, balance }, null, 2);
   status.dataset.status = pass ? 'PASS' : 'FAIL';
   status.textContent = `HARNESS: ${pass ? 'PASS' : 'FAIL'} (${checks.filter(c => c.pass).length}/${checks.length} checks, ${seconds}s)`;
   document.title = `${pass ? 'PASS' : 'FAIL'} - SaaS Sim balance harness`;
 }
 
 document.getElementById('params').textContent =
-  `${TRIALS} trials per strategy per mode, base seed ${BASE_SEED}, modes: ${MODES.join(', ')}, company types: ${TYPES_PARAM.join(', ')}` +
+  `${TRIALS} trials per strategy per mode, base seed ${BASE_SEED}, modes: ${MODES.join(', ')}, company types: ${TYPES_PARAM.join(', ')}` + (CALL ? `, persuasion calls played: ${CALL}` : '') +
   (OVERRIDES.length ? `, CONFIG overrides: ${OVERRIDES.map(o => o.path + '=' + o.value).join(', ')}` : '') +
-  '. Change with ?trials=&seed=&modes=&types=&set= in the URL.';
+  '. Change with ?trials=&seed=&modes=&types=&call=&set= in the URL.';
 document.getElementById('game').addEventListener('load', () => setTimeout(run, 30));
 </script>
 </body>
