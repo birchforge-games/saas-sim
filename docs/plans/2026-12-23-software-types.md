@@ -1,6 +1,6 @@
 # Software types: scoping pass
 
-**Status: Decided and built** (2026-12-24), on the `software-types` branch, waiting on Brandon's playtest and a keep / change / drop call. Brandon took the recommendation on every question at the end (2026-12-23). Drafted 2026-12-23 for Milestone 5's first experiment ([2026-12-23-resume-plan.md](2026-12-23-resume-plan.md), Step 2a; the idea: [2026-12-21-simulation-vision.md](2026-12-21-simulation-vision.md) §4). What was built and how it tested: "As built" below.
+**Status: Decided and built** (2026-12-24), on the `software-types` branch. **Kept** (Brandon, 2026-12-24), with Industry software retuned so Product-led is less of a trap; not merged yet. Brandon took the recommendation on every question at the end (2026-12-23). Drafted 2026-12-23 for Milestone 5's first experiment ([2026-12-23-resume-plan.md](2026-12-23-resume-plan.md), Step 2a; the idea: [2026-12-21-simulation-vision.md](2026-12-21-simulation-vision.md) §4). What was built and how it tested: "As built" below.
 
 ## What this has to do
 
@@ -80,7 +80,7 @@ Single file, no new game systems.
 |---|---|---|---|
 | **Business software** (`business`, default) | Today's | All 1× | Today's |
 | **Developer tools** (`devtools`) | Tech Debt 10 (not 20); hosting 12% of revenue (not 8%) | Sales bookings 0.65×, Product bookings 2.1×, word of mouth 1.75× | `outage` and `security_scare` 1.5× as likely |
-| **Industry software** (`industry`) | Starting MRR $16.5K (1.1×); base churn 12% a quarter (not 15%) | Sales bookings 0.6×, upsell 1.5×, referrals 2× | `churn_risk_call` twice as likely, and a lost account costs 6% of MRR (not 3%) |
+| **Industry software** (`industry`) | Starting MRR $16.5K (1.1×); base churn 12% a quarter (not 15%) | Sales bookings 0.6×, Product bookings 1.5×, upsell 1.4×, referrals 1.5× | `churn_risk_call` twice as likely, and a lost account costs 6% of MRR (not 3%) |
 
 **Results** (harness, `both`, 200 trials per strategy, seed 1). Wins, with bankruptcies in brackets:
 
@@ -88,14 +88,14 @@ Single file, no new game systems.
 |---|---|---|---|---|---|
 | Business software | 64% (17%) | 28% (38%) | 30% (28%) | 67% (14%) | 30% (8%) |
 | Developer tools | 27% (68%) | **47%** (32%) | 30% (36%) | 41% (38%) | 18% (20%) |
-| Industry software | 27% (66%) | 6% (59%) | **48%** (16%) | 29% (37%) | 14% (16%) |
+| Industry software | 32% (61%) | 25% (38%) | **40%** (16%) | 35% (28%) | 16% (11%) |
 
 - **The default is unchanged:** its table is identical to before, and the pinned check matches four seeded games to the cent.
 - **Both new types meet the target** (question 4): the natural strategy is in the 30–50% band and is the best strategy; nothing is above 65%.
 - **They are harder than the default overall,** because the default's Sales-led and Balanced sit at about 65%. A Sales-led plan in either new type goes bankrupt about two times in three.
-- **Product-led in Industry software wins 6%.** Product has no edge there and the slower bookings leave it under the ARR bar or out of cash. Worth a look in the playtest: it may read as a trap rather than a trade-off.
-- **The random bot wins less** in the new types (18% and 14%, against 30%), so the choice of strategy matters more there than in the default.
-- The numbers were chosen from two sweeps of 13 candidates; the first pass (Product 2.5×, starting MRR 1.2×) put the natural strategies at 72–75%.
+- **Product-led in Industry software wins 25%,** close to its 28% in the default. The first build had it at 6%, with Product at 1× and CS-led at 48%; Brandon kept the types and asked for it to be less of a trap (2026-12-24). Raising Product's return alone lifted every strategy (CS-led to 66%), so upsell and referrals came down a step with it.
+- **The random bot wins less** in the new types (18% and 16%, against 30%), so the choice of strategy matters more there than in the default.
+- The numbers were chosen from four sweeps of 24 candidates; the first pass (Product 2.5×, starting MRR 1.2×) put the natural strategies at 72–75%.
 
 Not built: the postmortem line naming a type's weak spot (left out; "only if cheap"). Not checked: the picker at a real phone width (the preview's phone emulation didn't narrow the page; the layout stacks and scrolls by design).
 
@@ -112,7 +112,7 @@ Not built: the postmortem line naming a type's weak spot (left out; "only if che
 - [x] Built behind the picker; the default type reproduces today's harness table exactly
 - [x] Each new type harness-tested at 200 trials per strategy, against the target from question 4
 - [x] The preview check passes for every type
-- [ ] Played by Brandon; keep / change / drop logged in the GDD decision log
+- [x] Played by Brandon; keep / change / drop logged in the GDD decision log (keep, 2026-12-24)
 - [ ] GDD and STATUS updated
 
 ## Questions for Brandon (answered 2026-12-23: the recommendation on each)

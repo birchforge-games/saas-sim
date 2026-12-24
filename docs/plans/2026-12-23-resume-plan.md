@@ -42,7 +42,7 @@ A start-screen choice of about three company types. Each is a small set of overr
 - [x] Scoping pass answered (2026-12-23: [2026-12-23-software-types.md](2026-12-23-software-types.md))
 - [x] Built; the default type reproduces today's harness results (2026-12-24)
 - [x] Each new type harness-tested at 200 trials per strategy
-- [ ] Played by Brandon; keep / change / drop logged
+- [x] Played by Brandon; keep / change / drop logged (keep, 2026-12-24)
 
 ### 2b. One event minigame (vision §3)
 
