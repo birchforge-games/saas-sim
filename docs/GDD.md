@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Owner** | Brandon (decides everything marked Open or Proposed) |
-| **Last updated** | 2026-12-24 (software types built, not yet merged: §6, §11) |
+| **Last updated** | 2026-12-24 (software types merged: §6, §11) |
 
 Status words: *Open* → *Proposed* → *Decided* → *Built* → *Played*.
 
@@ -81,8 +81,8 @@ Mapped to real fundraising stages, using the benchmarks above as literal in-game
 
 Single file, `index.html`, live on GitHub Pages from `main`.
 
-- **Company types** (built 2026-12-24 on `software-types`, not merged; kept by Brandon 2026-12-24): the player picks one on a start screen, for the whole game. Business software is the default and is the game described below, unchanged. Developer tools leans toward Product, Industry software toward Customer Success; each changes a few starting numbers, what a point in a track returns, and which firedrills come up more often ([plans/2026-12-23-software-types.md](plans/2026-12-23-software-types.md), "As built").
-- **Starting state:** $1.6M cash, $15K MRR (~$180K ARR), tech debt 20/100, NPS 50/100, investor confidence 60/100, 30 customers at $500/mo ARPA.
+- **Company types** (merged 2026-12-24, #7; kept by Brandon): the player picks one on a start screen, for the whole game. Business software is the default and is the game described below, unchanged. Developer tools leans toward Product, Industry software toward Customer Success; each changes a few starting numbers, what a point in a track returns, and which firedrills come up more often ([plans/2026-12-23-software-types.md](plans/2026-12-23-software-types.md), "As built").
+- **Starting state** (the default type)**:** $1.6M cash, $15K MRR (~$180K ARR), tech debt 20/100, NPS 50/100, investor confidence 60/100, 30 customers at $500/mo ARPA.
 - **Four allocation tracks,** 3 points a quarter, cumulative and sticky: Product, Sales & Marketing, Customer Success, Ops/Efficiency.
 - **Neglect decay:** a track with no new investment for 2 consecutive quarters erodes 1 level (floored at 1); any investment resets the streak. The allocation panel warns before the cost lands. The real rule, validated through playtesting: **any strategic emphasis is viable as long as every track is touched at least every other quarter.** Not "well-rounded only", and not "specialists get a narrow path".
 - **Series A gate at quarter 6:** $1.2M+ ARR, 15%+ QoQ growth, 100%+ NRR, 50+ investor confidence, all four at once. Compressed from the real ~2.2-year seed-to-Series-A gap into 6 quarters for playability.

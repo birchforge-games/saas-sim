@@ -52,7 +52,7 @@ The playtest sheet: [plans/2026-12-23-resume-plan.md](plans/2026-12-23-resume-pl
 Decided 2026-12-23 (Brandon): three of the simulation-game ideas are tried in today's single-file game before any port. One at a time, each with a scoping pass first, a full harness run, and a keep / change / drop call after a playtest. [Plan](plans/2026-12-23-resume-plan.md), Step 2.
 
 **Done when:**
-- [x] **Software types:** a start-screen choice of about three company types; the default reproduces today's balance; each new type harness-tested (built and harness-tested 2026-12-24 on `software-types`: [plans/2026-12-23-software-types.md](plans/2026-12-23-software-types.md); kept by Brandon 2026-12-24, not merged yet)
+- [x] **Software types:** a start-screen choice of about three company types; the default reproduces today's balance; each new type harness-tested (built, harness-tested and merged 2026-12-24, #7: [plans/2026-12-23-software-types.md](plans/2026-12-23-software-types.md); kept by Brandon)
 - [ ] **One event minigame:** persuasion on `churn_risk_call`, feeding the event's existing outcomes; the harness runs it with a simulated result
 - [ ] **Growth timer:** scoped after Milestone 4's timing result; built, harness-tested
 - [ ] Keep / change / drop logged for each ([GDD.md](GDD.md) §11)

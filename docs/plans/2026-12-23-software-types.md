@@ -1,6 +1,6 @@
 # Software types: scoping pass
 
-**Status: Decided and built** (2026-12-24), on the `software-types` branch. **Kept** (Brandon, 2026-12-24), with Industry software retuned so Product-led is less of a trap; not merged yet. Brandon took the recommendation on every question at the end (2026-12-23). Drafted 2026-12-23 for Milestone 5's first experiment ([2026-12-23-resume-plan.md](2026-12-23-resume-plan.md), Step 2a; the idea: [2026-12-21-simulation-vision.md](2026-12-21-simulation-vision.md) §4). What was built and how it tested: "As built" below.
+**Status: Decided and built** (2026-12-24). **Kept** (Brandon, 2026-12-24), with Industry software retuned so Product-led is less of a trap, and merged to `main` (#7). Brandon took the recommendation on every question at the end (2026-12-23). Drafted 2026-12-23 for Milestone 5's first experiment ([2026-12-23-resume-plan.md](2026-12-23-resume-plan.md), Step 2a; the idea: [2026-12-21-simulation-vision.md](2026-12-21-simulation-vision.md) §4). What was built and how it tested: "As built" below.
 
 ## What this has to do
 
