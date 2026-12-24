@@ -1,6 +1,6 @@
 # The persuasion minigame: scoping pass
 
-**Status: Proposed, waiting on Brandon's answers** (the questions at the end). Drafted 2026-12-24 for Milestone 5's second experiment ([2026-12-23-resume-plan.md](2026-12-23-resume-plan.md), Step 2b; the idea: [2026-12-21-simulation-vision.md](2026-12-21-simulation-vision.md) §3). Nothing is built.
+**Status: Decided; the lines are drafted and waiting on Brandon's edit** ("The lines" below). Brandon took the recommendation on every question at the end (2026-12-24), which includes writing the lines before building. Drafted 2026-12-24 for Milestone 5's second experiment ([2026-12-23-resume-plan.md](2026-12-23-resume-plan.md), Step 2b; the idea: [2026-12-21-simulation-vision.md](2026-12-21-simulation-vision.md) §3). Nothing is built.
 
 ## What this has to do
 
@@ -66,6 +66,101 @@ A Discount always costs a small concession even when it works, so "discount ever
 
 **Why this mechanic.** It is deduction from tells, not timing: it works on a phone, it has no real-time pressure to clash with the planned reflex game, and it is the same skill the game is about (reading a situation and choosing). It borrows the idea of reading a face and choosing an approach, and nothing else, from the game that inspired it.
 
+## The lines (draft for Brandon's edit)
+
+Question 7's answer: lines first. Everything in this section is copy to edit freely; the build waits on it. One change from the sketch above: the fourth temperament is the **Old Friend** instead of the Shopper, so that each approach is loved by exactly one customer and hated by exactly one.
+
+### How the scoring works
+
+- Patience starts at 3. An approach the customer **loves** is +2, **tolerates** +1, **shrugs at** 0, **hates** −2.
+- **Repeating an approach** counts one step worse each time (loves, then tolerates, then shrugs), so finding the right one isn't the whole game.
+- **Discount** costs $5K each time it's used, whether or not it lands.
+- After three exchanges: 7 or more is **won back clean**; 1 to 6 is **saved with a concession**; 0 or less at any point is **lost**, and the call ends there.
+- So a clean win needs no hated approach and at least one loved one. One hated approach can still be saved; two lose the account.
+
+These numbers are a starting point for the harness, like every other constant in the game.
+
+### The four approaches (the buttons)
+
+| Approach | Line under the button |
+|---|---|
+| **Apologize** | Own it. No excuses. |
+| **Promise** | Commit to a fix, with a date. |
+| **Discount** | Take something off the bill. It costs you either way. |
+| **Joke** | Lighten the mood. Risky. |
+
+### The Bean Counter
+Loves Discount · tolerates Promise · shrugs at Apologize · hates Joke
+
+What they say (one per exchange):
+1. "I've got your invoice open in one tab and your competitor's in another. Guess which tab is smaller."
+2. "My CFO asked what your product does. I said 'costs money.' She didn't laugh either."
+3. "Renewal is in nine days. I have a spreadsheet, and you are row 14."
+
+What they answer:
+- Discount: "Now we're speaking my language. It's a small language. Mostly numbers."
+- Promise: "A roadmap. Fine. Put a date on it and I'll put it in the spreadsheet."
+- Apologize: "Noted. Apologies don't have a cell format."
+- Joke: "Was that a joke? I'll file it under 'waste.'"
+
+Customer Success briefing (level 3+): "Your CS lead slides you a note: 'It's price. It is only ever price.'"
+
+### The Burned Engineer
+Loves Promise · tolerates Discount · shrugs at Joke · hates Apologize
+
+What they say:
+1. "Your status page said 'all systems operational.' I read that on my phone, in the dark, at 3 a.m."
+2. "I wrote a script to work around your API. The script now has its own on-call rotation."
+3. "I don't want to switch vendors. I want to stop explaining you in standup."
+
+What they answer:
+- Promise: "A root cause and a date? ...Go on."
+- Discount: "A service credit. Sure. Cheaper downtime is still downtime, but sure."
+- Joke: "Ha. I'd laugh, but the laugh would time out."
+- Apologize: "'We're sorry for any inconvenience.' I have a mail filter for that sentence."
+
+Customer Success briefing: "Your CS lead slides you a note: 'Don't say sorry. Say when it's fixed.'"
+
+### The Ignored VIP
+Loves Apologize · tolerates Promise · shrugs at Joke · hates Discount
+
+What they say:
+1. "Do you know how long my last ticket sat? I do. I named it. Its name is Gerald."
+2. "We were your fourth customer. I still have the launch t-shirt. It no longer fits, emotionally."
+3. "Your competitor's CEO texted me happy birthday. My birthday is in March. Still."
+
+What they answer:
+- Apologize: "...Thank you. That's all I wanted. That, and Gerald closed."
+- Promise: "A named contact. All right. I'll believe it when they pick up."
+- Joke: "Cute. Gerald isn't laughing."
+- Discount: "You think this is about money? I'm insulted. And now it's also slightly about money."
+
+Customer Success briefing: "Your CS lead slides you a note: 'Nobody has said sorry to this person since launch.'"
+
+### The Old Friend
+Loves Joke · tolerates Apologize · shrugs at Discount · hates Promise
+
+What they say:
+1. "Remember when it was just you answering support at midnight, with typos? I miss the typos."
+2. "Every call now, somebody shares a slide that says 'synergy.' You used to be fun."
+3. "I told my boss you were the scrappy ones. Yesterday your chatbot asked me to rate my 'journey.'"
+
+What they answer:
+- Joke: "There you are. I was starting to think they'd replaced you with a slide deck."
+- Apologize: "It's fine. Just be a person about it."
+- Discount: "I don't need a coupon. I need the old you. But okay."
+- Promise: "You promised last time. I kept the email. It had a typo. I treasured it."
+
+Customer Success briefing: "Your CS lead slides you a note: 'They liked us better when we were funny.'"
+
+### The endings
+
+| Result | Line |
+|---|---|
+| Won back clean | "They renewed. No concession, and a slightly better story to tell at the next board meeting." |
+| Saved with a concession | "They're staying. It cost you a pricing concession and a little dignity." |
+| Lost | "They thanked you for your time. It was the bad kind of thank you." |
+
 ## How it fits the event
 
 - **It replaces one choice, not the event.** "Founder jumps on the call" becomes "Take the call yourself" and opens the minigame. "Hand it to Customer Success" and "Let it go" stay exactly as they are. Skipping the minigame is therefore built in: pick another option.
@@ -92,13 +187,14 @@ Single file, plain HTML/CSS/JS, in the firedrill modal.
 
 ## Done when
 
-- [ ] Brandon answers the questions below
+- [x] Brandon answers the questions below (2026-12-24: the recommendation on each)
+- [ ] Brandon edits or approves the lines
 - [ ] Built for `churn_risk_call` only; the harness passes with the default game still pinned
 - [ ] The harness reports win rates at best, worst and random play for each company type
 - [ ] Played by Brandon (forced with the URL flag); keep / change / drop logged in the GDD decision log
 - [ ] GDD and STATUS updated
 
-## Questions for Brandon
+## Questions for Brandon (answered 2026-12-24: the recommendation on each)
 
 1. **The mechanic.** *Recommended: "Read the room" as above: three exchanges, four approaches, a hidden temperament with tells, no timer.* The alternative closest to your reference is a rotating wheel with timing; I'd keep timing for the security-breach game so the three minigames feel different.
 2. **Replace one choice or the whole event?** *Recommended: one choice ("Take the call yourself"), so the other two are the skip.* Replacing the whole event would make every player play it every time it fires.
