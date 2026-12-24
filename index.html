@@ -183,6 +183,21 @@
   .hint-btn:hover { border-color: var(--yellow); }
   .hint-link { background: none; border: none; padding: 0; color: var(--dim); font-size: 11.5px; text-decoration: underline; cursor: pointer; }
   .hint-link:hover { color: var(--text); }
+  .type-modal { max-height: 92vh; overflow-y: auto; }
+  .type-card { display: block; width: 100%; text-align: left; background: var(--panel2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer; font: inherit; }
+  .type-card:hover { border-color: var(--accent); }
+  .type-card.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: rgba(96,165,250,0.08); }
+  .type-card .type-name { font-weight: 700; font-size: 15px; }
+  .type-card .type-note { font-size: 11px; color: var(--yellow); margin-left: 8px; font-weight: 600; }
+  .type-card .type-pitch { color: var(--dim); font-size: 13px; margin: 3px 0 7px; }
+  .type-card .type-leans { font-size: 12px; color: var(--dim); margin-bottom: 5px; }
+  .type-card .type-leans b { color: var(--text); }
+  .type-card ul { margin: 0; padding: 0; list-style: none; font-size: 12.5px; line-height: 1.5; }
+  .type-card li.pro::before { content: '+ '; color: var(--green); font-weight: 700; }
+  .type-card li.con::before { content: '\2212  '; color: var(--red); font-weight: 700; }
+  .type-start-btn { width: 100%; padding: 11px; border-radius: 8px; border: none; background: var(--accent); color: #0b1220;
+    font-weight: 700; font-size: 15px; cursor: pointer; margin-top: 4px; }
   .sound-toggle {
     background: none; border: 1px solid var(--border); border-radius: 6px; color: var(--dim);
     font-size: 13px; padding: 3px 8px; margin-left: 10px; cursor: pointer; vertical-align: middle;
@@ -201,7 +216,7 @@
 <body>
 
 <h1>SaaS Sim — Phase 0 Prototype</h1>
-<div class="sub">Founder mode &middot; Seed &rarr; Series A gate &middot; 6 quarters
+<div class="sub">Founder mode &middot; <span id="companyTypeLabel"></span> &middot; Seed &rarr; Series A gate &middot; 6 quarters
   <button id="soundToggleBtn" class="sound-toggle" onclick="toggleSound()" title="Toggle sound">&#128266;</button>
   <button id="tipsToggleBtn" class="sound-toggle" onclick="toggleTips()">Hide tips</button>
 </div>
@@ -294,6 +309,10 @@
   <div class="modal end-modal" id="endModal"></div>
 </div>
 
+<div class="overlay" id="startOverlay">
+  <div class="modal wide type-modal" id="startModal"></div>
+</div>
+
 <div class="overlay" id="quarterReviewOverlay">
   <div class="modal wide" id="quarterReviewModal"></div>
 </div>
@@ -334,7 +353,56 @@ const CONFIG = {
     multMin: 0,                // clamp on the sampled execution multiplier itself: at worst a track delivers
     multMax: 2,                // nothing in a quarter, at best double
   },
+  // Company types (docs/plans/2026-12-23-software-types.md): what kind of SaaS company the player builds,
+  // picked on the start screen for the whole game. A type is a starting position, a multiplier on what a
+  // point in a track returns, and a multiplier on how often a firedrill comes up.
+  // "business" is the default and IS the tuned game: every multiplier 1, every add 0. Don't change its
+  // numbers without asking (AGENTS.md); the harness pins it to the cent. The other types' numbers are
+  // harness-tuned (200 trials per strategy) and waiting on Brandon's playtest.
+  //   startMrrMult   x CONFIG.startMRR            baseChurnAdd    + CONFIG.baseChurnQuarterly
+  //   hostingCostAdd + CONFIG.hostingCostPct      lostLogoMrr     share of MRR kept when churn_risk_call is lost
+  //   returns        x a track's term: sales and product (new bookings), wordOfMouth (the NPS bookings term),
+  //                  upsell and referrals (Customer Success)
+  //   eventWeights   x a firedrill's weight, by id (left out = 1)
+  companyTypes: {
+    business: {
+      name: 'Business software',
+      pitch: 'A general-purpose tool sold to other companies.',
+      leans: 'No lean: any strategy can work',
+      note: 'Recommended for a first game',
+      pros: ['The standard game: nothing is tilted for or against you', 'The best place to learn the four tracks'],
+      cons: ['No track returns more than usual', 'No head start'],
+      startMrrMult: 1, baseChurnAdd: 0, hostingCostAdd: 0, startTechDebt: 20, startNps: 50, lostLogoMrr: 0.97,
+      returns: { sales: 1, product: 1, wordOfMouth: 1, upsell: 1, referrals: 1 },
+      eventWeights: {},
+    },
+    devtools: {
+      name: 'Developer tools',
+      pitch: 'Engineers find it, try it and tell each other.',
+      leans: 'Leans toward <b>Product</b>',
+      note: '',
+      pros: ['Product points bring in more new bookings', 'Word of mouth counts for more, and you start with less tech debt'],
+      cons: ['A Sales point returns less: developers don\'t take sales calls', 'Hosting costs more, and outages and security scares come up more often'],
+      startMrrMult: 1, baseChurnAdd: 0, hostingCostAdd: 0.04, startTechDebt: 10, startNps: 50, lostLogoMrr: 0.97,
+      returns: { sales: 0.65, product: 2.1, wordOfMouth: 1.75, upsell: 1, referrals: 1 },
+      eventWeights: { outage: 1.5, security_scare: 1.5 },
+    },
+    industry: {
+      name: 'Industry software',
+      pitch: 'Software for one trade: a few large customers who stay for years if they\'re looked after.',
+      leans: 'Leans toward <b>Customer Success</b>',
+      note: '',
+      pros: ['Customers churn less, and you start with more revenue', 'Customer Success points bring more upsell and more referrals'],
+      cons: ['A Sales point returns less: a small market and long sales cycles', 'A customer threatening to leave comes up more often, and losing one costs more'],
+      startMrrMult: 1.1, baseChurnAdd: -0.03, hostingCostAdd: 0, startTechDebt: 20, startNps: 50, lostLogoMrr: 0.94,
+      returns: { sales: 0.6, product: 1.5, wordOfMouth: 1, upsell: 1.4, referrals: 1.5 },
+      eventWeights: { churn_risk_call: 2 },
+    },
+  },
 };
+const DEFAULT_COMPANY_TYPE = 'business';
+// The company type of a game in play (the default if a state somehow has none).
+function companyType(s) { return CONFIG.companyTypes[s.companyType] || CONFIG.companyTypes[DEFAULT_COMPANY_TYPE]; }
 
 /* =========================================================
    STATE
@@ -344,13 +412,17 @@ let confirmSkipPoints = false; // UI-only transient flag (not game state) — se
                                 // clicks Commit with points unallocated, cleared by any allocation
                                 // change or once they confirm by clicking again
 
-function freshState() {
+function freshState(typeId) {
+  const typeKey = CONFIG.companyTypes[typeId] ? typeId : DEFAULT_COMPANY_TYPE;
+  const ty = CONFIG.companyTypes[typeKey];
+  const startMRR = CONFIG.startMRR * ty.startMrrMult;
   return {
+    companyType: typeKey, // a key of CONFIG.companyTypes, fixed for the whole game
     quarter: 0,
     cash: CONFIG.startCash,
-    mrr: CONFIG.startMRR,
-    techDebt: 20,
-    nps: 50,
+    mrr: startMRR,
+    techDebt: ty.startTechDebt,
+    nps: ty.startNps,
     investorConfidence: 60,
     tracks: { product: 1, sales: 1, cs: 1, ops: 1 },
     pending: { product: 0, sales: 0, cs: 0, ops: 0 },
@@ -362,14 +434,14 @@ function freshState() {
     log: [],
     over: false,
     // GTM / P&L state
-    customers: Math.round(CONFIG.startMRR / CONFIG.startARPA),
+    customers: Math.round(startMRR / CONFIG.startARPA),
     lastARPA: CONFIG.startARPA,
     lastCAC: null,
     lastLTV: null,
     lastLTVCAC: null,
     lastCACPayback: null,
     lastGRR: 100,
-    lastChurn: CONFIG.baseChurnQuarterly,
+    lastChurn: CONFIG.baseChurnQuarterly + ty.baseChurnAdd,
     lastPnL: null,
     prevQuarterSnapshot: null, // set at the top of finishQuarterMath(); powers QoQ deltas in the review slideshow
     maxCashSeen: CONFIG.startCash, // rendering aid only (cash tank scale) — never read by game math
@@ -403,10 +475,10 @@ const FIREDRILLS = [
       { label: 'Hand it to Customer Success', sub: 'Works if CS is staffed up; risky if not.',
         effect: s => {
           if (s.tracks.cs >= 3) { s.nps += 3; return 'CS handled it cleanly — the account renewed.'; }
-          s.mrr *= 0.97; s.nps -= 5; return 'CS was stretched thin. The account churned.';
+          s.mrr *= companyType(s).lostLogoMrr; s.nps -= 5; return 'CS was stretched thin. The account churned.';
         } },
       { label: 'Let it go — not worth the distraction', sub: 'Saves time, costs revenue and morale.',
-        effect: s => { s.mrr *= 0.97; s.nps -= 3; return 'You let the account walk.'; } },
+        effect: s => { s.mrr *= companyType(s).lostLogoMrr; s.nps -= 3; return 'You let the account walk.'; } },
     ],
   },
   {
@@ -759,19 +831,20 @@ function computeProjectedQuarter(s) {
   };
   const te = expectedEffectiveTracks(t, s.techDebt);
   const mrrStart = s.mrr;
+  const ty = companyType(s); // the company type's multipliers; all 1 (and adds 0) for the default type
   const overExtended = t.sales > (t.product + t.cs + 2);
 
-  let churn = CONFIG.baseChurnQuarterly
+  let churn = (CONFIG.baseChurnQuarterly + ty.baseChurnAdd)
     - te.cs * 0.04
     - te.product * 0.015
     + (s.techDebt > 50 ? (s.techDebt - 50) / 100 * 0.5 : 0)
     + (overExtended ? 0.005 : 0);
   churn = clamp(churn, 0.01, 0.5);
 
-  const upsell = mrrStart * (te.cs * 0.012);
-  const wordOfMouth = (s.nps - 50) * 40;
-  const referrals = te.cs * 300;
-  let newBookings = (te.sales * 3000 + te.product * 650 + wordOfMouth + referrals);
+  const upsell = mrrStart * (te.cs * 0.012 * ty.returns.upsell);
+  const wordOfMouth = (s.nps - 50) * 40 * ty.returns.wordOfMouth;
+  const referrals = te.cs * 300 * ty.returns.referrals;
+  let newBookings = (te.sales * 3000 * ty.returns.sales + te.product * 650 * ty.returns.product + wordOfMouth + referrals);
   if (overExtended) newBookings *= 0.8;
   newBookings = Math.max(0, newBookings);
 
@@ -787,7 +860,7 @@ function computeProjectedQuarter(s) {
   const customersEnd = Math.max(1, customersStart * (1 - churn) + newCustomers);
 
   const revenue = ((mrrStart + mrrEnd) / 2) * 3;
-  const hostingCost = revenue * CONFIG.hostingCostPct;
+  const hostingCost = revenue * (CONFIG.hostingCostPct + ty.hostingCostAdd);
   const csCost = t.cs * CONFIG.trackCostMonthly.cs * 3;
   const cogs = hostingCost + csCost;
   const grossProfit = revenue - cogs;
@@ -1171,7 +1244,8 @@ window.resetPendingPoints = function() {
    QUARTER RESOLUTION
    ========================================================= */
 function pickWeighted(items, s) {
-  const weighted = items.map(i => ({ item: i, w: i.weight(s) }));
+  const typeWeights = companyType(s).eventWeights; // a company type's weak spots come up more often
+  const weighted = items.map(i => ({ item: i, w: i.weight(s) * (typeWeights[i.id] || 1) }));
   const total = weighted.reduce((a, b) => a + b.w, 0);
   let r = rng.events() * total;
   for (const w of weighted) { r -= w.w; if (r <= 0) return w.item; }
@@ -1442,6 +1516,7 @@ function finishQuarterMath() {
   const s = state;
   const t = s.tracks;
   const mrrStart = s.mrr;
+  const ty = companyType(s); // the company type's multipliers; all 1 (and adds 0) for the default type
 
   // Snapshot every metric the review slideshow displays, BEFORE this quarter mutates them —
   // this becomes "last quarter's value" for the QoQ deltas shown throughout the review.
@@ -1485,7 +1560,7 @@ function finishQuarterMath() {
   };
 
   // churn
-  let churn = CONFIG.baseChurnQuarterly
+  let churn = (CONFIG.baseChurnQuarterly + ty.baseChurnAdd)
     - te.cs * 0.04
     - te.product * 0.015
     + (s.techDebt > 50 ? (s.techDebt - 50) / 100 * 0.5 : 0)
@@ -1495,7 +1570,7 @@ function finishQuarterMath() {
   s.churnHistory.push(churn);
 
   // upsell / expansion — land-and-expand motion; strong enough that a CS-heavy specialist can grow through it
-  const upsell = mrrStart * (te.cs * 0.012);
+  const upsell = mrrStart * (te.cs * 0.012 * ty.returns.upsell);
 
   // NRR (existing-customer revenue retention, excludes new bookings)
   const nrr = mrrStart > 1 ? ((mrrStart - mrrStart * churn + upsell) / mrrStart) * 100 : 0;
@@ -1504,9 +1579,9 @@ function finishQuarterMath() {
   // new bookings — sales is the direct engine, but word-of-mouth (product-led/PLG motion) and customer
   // referrals (CS-led/advocacy motion) are real secondary channels, giving specialists outside Sales
   // something to actually grow through instead of a hard ARR ceiling no matter how much they invest
-  const wordOfMouth = (s.nps - 50) * 40;
-  const referrals = te.cs * 300;
-  let newBookings = (te.sales * 3000 + te.product * 650 + wordOfMouth + referrals) * s.macro.growthMult;
+  const wordOfMouth = (s.nps - 50) * 40 * ty.returns.wordOfMouth;
+  const referrals = te.cs * 300 * ty.returns.referrals;
+  let newBookings = (te.sales * 3000 * ty.returns.sales + te.product * 650 * ty.returns.product + wordOfMouth + referrals) * s.macro.growthMult;
   if (overExtended) newBookings *= 0.8;
   newBookings = Math.max(0, newBookings);
 
@@ -1524,7 +1599,7 @@ function finishQuarterMath() {
   const customersEnd = Math.max(1, customersStart * (1 - churn) + newCustomers);
 
   const revenue = ((mrrStart + s.mrr) / 2) * 3; // avg MRR over the quarter x 3 months
-  const hostingCost = revenue * CONFIG.hostingCostPct;
+  const hostingCost = revenue * (CONFIG.hostingCostPct + ty.hostingCostAdd);
   const csCost = t.cs * CONFIG.trackCostMonthly.cs * 3;
   const cogs = hostingCost + csCost;
   const grossProfit = revenue - cogs;
@@ -1684,26 +1759,29 @@ function endGame(won, reason) {
   const modal = document.getElementById('endModal');
   if (won) {
     modal.innerHTML = `
+      <div class="tag">${companyType(s).name}</div>
       <h2 class="good">Series A Raised</h2>
       <div class="verdict">You cleared the gate at ${fmtMoney(arr)} ARR, ${fmtPct(s.lastGrowthPct)} QoQ growth, ${s._lastNRR.toFixed(0)}% NRR, and ${s.investorConfidence.toFixed(0)}/100 investor confidence.</div>
       <div class="postmortem">Real-world context: only about 1 in 10 venture-funded startups reach $10M ARR at all. You cleared the hardest gate.</div>
-      <button id="resetBtn" onclick="resetGame()">Play Again</button>
+      <button id="resetBtn" onclick="showTypePicker()">Play Again</button>
     `;
   } else if (reason === 'cash') {
     modal.innerHTML = `
+      <div class="tag">${companyType(s).name}</div>
       <h2 class="bad">Out of Cash — Quarter ${s.quarter}</h2>
       <div class="verdict">The proximate cause is always the same: the bank account hit zero. Here's where the Series A criteria stood at the time:</div>
       ${gateChecklistHtml(s)}
       <div class="postmortem">${postmortem(s, reason)}</div>
-      <button id="resetBtn" onclick="resetGame()">Play Again</button>
+      <button id="resetBtn" onclick="showTypePicker()">Play Again</button>
     `;
   } else {
     modal.innerHTML = `
+      <div class="tag">${companyType(s).name}</div>
       <h2 class="bad">Failed to Raise Series A</h2>
       <div class="verdict">At quarter ${CONFIG.maxQuarters}, here's exactly where the gate wasn't cleared:</div>
       ${gateChecklistHtml(s)}
       <div class="postmortem">${postmortem(s, reason)}</div>
-      <button id="resetBtn" onclick="resetGame()">Play Again</button>
+      <button id="resetBtn" onclick="showTypePicker()">Play Again</button>
     `;
   }
   // Deliberately not shown here — the quarter review modal (which now always runs first, see
@@ -1871,8 +1949,52 @@ window.setTipsOn = function(on) {
 };
 window.toggleTips = function() { setTipsOn(readTipsDone()); };
 
-window.resetGame = function(seeds) {
-  state = freshState();
+/* =========================================================
+   COMPANY TYPE PICKER (docs/plans/2026-12-23-software-types.md)
+   The start screen: shown on load and by Play Again. Picking a type starts a new game with it.
+   UI only; the type itself lives in state.companyType. resetGame(seeds, typeId) starts a game
+   directly, without the picker, which is what the balance harness does.
+   ========================================================= */
+const LAST_TYPE_KEY = 'saas-sim:company-type';
+let pickedType = DEFAULT_COMPANY_TYPE;
+function readLastType() {
+  try { const k = localStorage.getItem(LAST_TYPE_KEY); return CONFIG.companyTypes[k] ? k : DEFAULT_COMPANY_TYPE; } catch (e) { return DEFAULT_COMPANY_TYPE; }
+}
+function renderTypePicker() {
+  const cards = Object.entries(CONFIG.companyTypes).map(([key, ty]) => `
+    <button class="type-card${key === pickedType ? ' selected' : ''}" aria-pressed="${key === pickedType}" onclick="pickType('${key}')">
+      <span class="type-name">${ty.name}</span>${ty.note ? `<span class="type-note">${ty.note}</span>` : ''}
+      <div class="type-pitch">${ty.pitch}</div>
+      <div class="type-leans">${ty.leans}</div>
+      <ul>${ty.pros.map(x => `<li class="pro">${x}</li>`).join('')}${ty.cons.map(x => `<li class="con">${x}</li>`).join('')}</ul>
+    </button>`).join('');
+  document.getElementById('startModal').innerHTML = `
+    <div class="tag">New game</div>
+    <h3>What kind of company are you building?</h3>
+    <p class="desc">Your choice lasts the whole game. The goal is the same for every company: raise your Series A by the end of quarter ${CONFIG.maxQuarters}.</p>
+    ${cards}
+    <button class="type-start-btn" onclick="startGame()">Start with ${CONFIG.companyTypes[pickedType].name}</button>`;
+}
+window.showTypePicker = function() {
+  pickedType = readLastType();
+  renderTypePicker();
+  document.getElementById('endOverlay').classList.remove('show');
+  document.getElementById('startOverlay').classList.add('show');
+};
+window.pickType = function(key) {
+  if (!CONFIG.companyTypes[key]) return;
+  pickedType = key;
+  sfxAdd();
+  renderTypePicker();
+};
+window.startGame = function() {
+  try { localStorage.setItem(LAST_TYPE_KEY, pickedType); } catch (e) {}
+  resetGame(undefined, pickedType);
+};
+
+// typeId (optional): a key of CONFIG.companyTypes; left out, the default type.
+window.resetGame = function(seeds, typeId) {
+  state = freshState(typeId);
   tipsOn = !readTipsDone();
   hintUi = { dismissed: {}, plusClicked: false };
   state.seeds = {
@@ -1881,6 +2003,8 @@ window.resetGame = function(seeds) {
   };
   seedRng(state.seeds);
   document.getElementById('endOverlay').classList.remove('show');
+  document.getElementById('startOverlay').classList.remove('show');
+  document.getElementById('companyTypeLabel').textContent = companyType(state).name;
   render();
 };
 
@@ -1897,7 +2021,8 @@ function handleAdvanceClick() {
   beginQuarterSequence();
 }
 document.getElementById('advanceBtn').addEventListener('click', handleAdvanceClick);
-resetGame();
+resetGame();      // a default game sits behind the picker, so the page is never empty
+showTypePicker(); // the player picks a company type, which starts their game
 </script>
 </body>
 </html>

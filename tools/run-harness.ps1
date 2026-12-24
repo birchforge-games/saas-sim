@@ -4,13 +4,16 @@
 #   powershell -ExecutionPolicy Bypass -File tools\run-harness.ps1
 #   powershell -ExecutionPolicy Bypass -File tools\run-harness.ps1 -Trials 200 -Seed 7 -Modes both
 #   ... -Set 'execVariance.maturityFloorBase=0.56;execVariance.sdMax=1'   (tuning experiments; the game file is untouched)
+#   ... -Types all                       (the balance report for every company type; default: business, the default type)
+#   ... -Types 'devtools,industry'
 param(
   [int]$Trials = 50,
   [int]$Seed = 1,
   [string]$Modes = 'baseline,variance,both',
   [int]$Port = 8099,
   [string]$Browser = '',
-  [string]$Set = ''
+  [string]$Set = '',
+  [string]$Types = 'business'
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -43,7 +46,7 @@ try {
   }
   if (-not $up) { Write-Host "The local server didn't start on port $Port."; exit 1 }
 
-  $url = "http://127.0.0.1:$Port/tools/harness.html?trials=$Trials&seed=$Seed&modes=$Modes"
+  $url = "http://127.0.0.1:$Port/tools/harness.html?trials=$Trials&seed=$Seed&modes=$Modes&types=$Types"
   if ($Set) { $url += '&set=' + [uri]::EscapeDataString($Set) }
   $out = Join-Path $work 'harness.html'
   $browserArgs = @('--headless=new', '--disable-gpu', '--no-first-run', "--user-data-dir=$work\profile",
@@ -65,17 +68,17 @@ try {
     $mark = if ($c.pass) { 'PASS' } else { 'FAIL' }
     Write-Host ("  {0}  {1}{2}" -f $mark, $c.name, $(if ($c.pass) { '' } else { ": $($c.detail)" }))
   }
-  foreach ($mode in $result.modes) {
+  foreach ($type in $result.types) { foreach ($mode in $result.modes) {
     Write-Host ''
-    Write-Host "$mode ($Trials trials per strategy, seed $Seed)"
+    Write-Host "$type / $mode ($Trials trials per strategy, seed $Seed)"
     Write-Host ('  {0,-28} {1,6} {2,9} {3,8} {4,8}' -f 'Strategy', 'Won', 'Bankrupt', 'Gate', 'By Q5')
-    foreach ($prop in $result.balance.$mode.PSObject.Properties) {
+    foreach ($prop in $result.balance.$type.$mode.PSObject.Properties) {
       $r = $prop.Value
       Write-Host ('  {0,-28} {1,5}% {2,8}% {3,7}% {4,7}%' -f $prop.Name,
         [math]::Round(100 * $r.won / $r.trials), [math]::Round(100 * $r.bankrupt / $r.trials),
         [math]::Round(100 * $r.gateMiss / $r.trials), [math]::Round(100 * $r.clearedQ5 / $r.trials))
     }
-  }
+  } }
   if ($status.Groups[1].Value -eq 'PASS') { exit 0 } else { exit 1 }
 }
 finally {
