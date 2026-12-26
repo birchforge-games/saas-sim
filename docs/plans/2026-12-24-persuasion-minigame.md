@@ -1,6 +1,6 @@
 # The persuasion minigame: scoping pass
 
-**Status: Decided and built** (2026-12-24), on the `persuasion-minigame` branch, waiting on Brandon's playtest and a keep / change / drop call. Brandon took the recommendation on every question at the end and approved the lines as drafted (2026-12-24). What was built and how it tested: "As built" below. Drafted 2026-12-24 for Milestone 5's second experiment ([2026-12-23-resume-plan.md](2026-12-23-resume-plan.md), Step 2b; the idea: [2026-12-21-simulation-vision.md](2026-12-21-simulation-vision.md) §3). Nothing is built.
+**Status: Decided and built** (2026-12-24). **Kept** (Brandon, 2026-12-26) and merged to `main` (#9). Brandon's feedback on it: he had hoped for more of a minigame format of interaction than a set of menu choices, and the whole game needs an art design pass (how it looks as well as plays, with the popular Simulator games as a baseline, in the tongue-in-cheek direction); the next minigames wait on that session. Brandon took the recommendation on every question at the end and approved the lines as drafted (2026-12-24). What was built and how it tested: "As built" below. Drafted 2026-12-24 for Milestone 5's second experiment ([2026-12-23-resume-plan.md](2026-12-23-resume-plan.md), Step 2b; the idea: [2026-12-21-simulation-vision.md](2026-12-21-simulation-vision.md) §3). Nothing is built.
 
 ## What this has to do
 
@@ -214,7 +214,7 @@ Single file, plain HTML/CSS/JS, in the firedrill modal.
 - [x] Brandon edits or approves the lines (approved as drafted, 2026-12-24)
 - [x] Built for `churn_risk_call` only; the harness passes with the default game still pinned
 - [x] The harness reports win rates at best, worst and random play for each company type
-- [ ] Played by Brandon (forced with the URL flag); keep / change / drop logged in the GDD decision log
+- [x] Played by Brandon (forced with the URL flag); keep / change / drop logged in the GDD decision log (keep, 2026-12-26)
 - [ ] GDD and STATUS updated
 
 ## Questions for Brandon (answered 2026-12-24: the recommendation on each)
