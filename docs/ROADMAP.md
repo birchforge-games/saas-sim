@@ -71,7 +71,7 @@ Decided 2026-12-23 (Brandon): three of the simulation-game ideas are tried in to
 Brandon's ideas, logged 2026-12-21: [plans/2026-12-21-simulation-vision.md](plans/2026-12-21-simulation-vision.md). Software types, a first minigame and the growth timer moved to Milestone 5 (2026-12-23). What stays here waits on the port decision ([plans/2026-12-23-resume-plan.md](plans/2026-12-23-resume-plan.md), Step 4):
 
 - **A simulation game:** a virtual office the player walks around, with cubicles and offices for each function, the simulation running around them.
-- **Leaving single-file HTML:** the engine is decided later (Brandon, 2026-12-23), with a short comparison of Unity, Godot and a web 3D library when the port comes up. Brought forward 2026-12-26: Brandon wants 3D and named Unreal as a candidate.
+- **Leaving single-file HTML:** the engine is decided later (Brandon, 2026-12-23), with a short comparison of Unity, Godot and a web 3D library when the port comes up. Brought forward 2026-12-26: Brandon wants 3D, does not need a browser build, and named Unreal as a candidate: [plans/2026-12-26-engine-comparison.md](plans/2026-12-26-engine-comparison.md).
 - **More minigames,** if the first one is kept: a puzzle for product bugs, a reflex or timing challenge for security breaches.
 - **Upgradable offices,** from a garage to Series A, B, C, D and beyond.
 - **Tagline** (Proposed): "Manage the business. Survive the shareholders."
