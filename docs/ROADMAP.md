@@ -54,7 +54,7 @@ Decided 2026-12-23 (Brandon): three of the simulation-game ideas are tried in to
 **Done when:**
 - [x] **Software types:** a start-screen choice of about three company types; the default reproduces today's balance; each new type harness-tested (built, harness-tested and merged 2026-12-24, #7: [plans/2026-12-23-software-types.md](plans/2026-12-23-software-types.md); kept by Brandon)
 - [x] **One event minigame:** persuasion on `churn_risk_call`, feeding the event's existing outcomes; the harness runs it with a simulated result (built 2026-12-24, kept and merged 2026-12-26, #9: [plans/2026-12-24-persuasion-minigame.md](plans/2026-12-24-persuasion-minigame.md))
-- [ ] **Art direction session** (added 2026-12-26, Brandon): how the game should look as well as play, with the popular Simulator games as a baseline and the tongue-in-cheek tone; plan, propose and draft visual options. Comes before the growth timer and any further minigame
+- [ ] **Art direction session** (added 2026-12-26, Brandon): how the game should look as well as play, with the popular Simulator games as a baseline and the tongue-in-cheek tone; plan, propose and draft visual options. Comes before the growth timer and any further minigame. Drafted 2026-12-26: three directions as pictures (The Cutaway, The Founder's Desk, Night Shift), with a recommendation and a first slice; it waits on Brandon's choice: [plans/2026-12-26-art-direction.md](plans/2026-12-26-art-direction.md)
 - [ ] **Growth timer:** scoped after Milestone 4's timing result; built, harness-tested
 - [ ] Keep / change / drop logged for each ([GDD.md](GDD.md) §11)
 
