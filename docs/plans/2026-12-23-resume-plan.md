@@ -53,8 +53,8 @@ Persuasion on `churn_risk_call`, the idea with the most detail behind it. It rep
 
 **Done when:**
 - [x] Scoping pass answered (2026-12-24; the lines wait on Brandon's edit: [2026-12-24-persuasion-minigame.md](2026-12-24-persuasion-minigame.md))
-- [ ] Built for `churn_risk_call` only; the harness passes with a simulated result
-- [ ] Played by Brandon; keep / change / drop logged
+- [x] Built for `churn_risk_call` only; the harness passes with a simulated result (2026-12-24)
+- [x] Played by Brandon; keep / change / drop logged (keep, 2026-12-26; he wants a more game-like interaction, which goes to an art direction session first)
 
 ### 2c. Growth timer (vision §6)
 

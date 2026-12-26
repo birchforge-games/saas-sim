@@ -1,6 +1,6 @@
 # The persuasion minigame: scoping pass
 
-**Status: Decided; the lines are drafted and waiting on Brandon's edit** ("The lines" below). Brandon took the recommendation on every question at the end (2026-12-24), which includes writing the lines before building. Drafted 2026-12-24 for Milestone 5's second experiment ([2026-12-23-resume-plan.md](2026-12-23-resume-plan.md), Step 2b; the idea: [2026-12-21-simulation-vision.md](2026-12-21-simulation-vision.md) §3). Nothing is built.
+**Status: Decided and built** (2026-12-24). **Kept** (Brandon, 2026-12-26) and merged to `main` (#9). Brandon's feedback on it: he had hoped for more of a minigame format of interaction than a set of menu choices, and the whole game needs an art design pass (how it looks as well as plays, with the popular Simulator games as a baseline, in the tongue-in-cheek direction); the next minigames wait on that session. Brandon took the recommendation on every question at the end and approved the lines as drafted (2026-12-24). What was built and how it tested: "As built" below. Drafted 2026-12-24 for Milestone 5's second experiment ([2026-12-23-resume-plan.md](2026-12-23-resume-plan.md), Step 2b; the idea: [2026-12-21-simulation-vision.md](2026-12-21-simulation-vision.md) §3). Nothing is built.
 
 ## What this has to do
 
@@ -75,7 +75,7 @@ Question 7's answer: lines first. Everything in this section is copy to edit fre
 - Patience starts at 3. An approach the customer **loves** is +2, **tolerates** +1, **shrugs at** 0, **hates** −2.
 - **Repeating an approach** counts one step worse each time (loves, then tolerates, then shrugs), so finding the right one isn't the whole game.
 - **Discount** costs $5K each time it's used, whether or not it lands.
-- After three exchanges: 7 or more is **won back clean**; 1 to 6 is **saved with a concession**; 0 or less at any point is **lost**, and the call ends there.
+- After three exchanges: 6 or more is **won back clean** (7 in the first draft, which no answer without a repeat could reach); 1 to 6 is **saved with a concession**; 0 or less at any point is **lost**, and the call ends there.
 - So a clean win needs no hated approach and at least one loved one. One hated approach can still be saved; two lose the account.
 
 These numbers are a starting point for the harness, like every other constant in the game.
@@ -161,6 +161,29 @@ Customer Success briefing: "Your CS lead slides you a note: 'They liked us bette
 | Saved with a concession | "They're staying. It cost you a pricing concession and a little dignity." |
 | Lost | "They thanked you for your time. It was the bad kind of thank you." |
 
+## As built (2026-12-24)
+
+In `index.html`: `CONFIG.persuasion` (the scoring), the copy tables (`PERSUASION_APPROACHES`, `PERSUASION_TEMPERAMENTS`, `PERSUASION_ENDINGS`), and the screen, drawn in the firedrill modal. The first choice on the churn-risk firedrill is now "Take the call yourself"; the other two are untouched.
+
+- **Play it on demand:** open the game with `?firedrill=churn_risk_call` in the URL and the event fires in quarter 1.
+- **A third random stream** (`rng.minigame`) picks the customer, so the other two streams and every replay are unchanged.
+- **One change to the scoring:** a clean win is at 6 patience, not 7. At 7, the only way to win clean was loved, loved again, tolerated; at 6, loved + tolerated + shrugged-at also does it, which matches the rule "no hated approach and at least one loved one".
+- **Small copy added in the build:** the label over each reply ("You apologize. They say:"), the "Hang up" button, the patience bar's caption, and the note when an approach is repeated.
+- **Harness:** called directly, the choice keeps its old fixed result, so the pinned default game is unchanged. `-Call best|worst|random` makes the founder always take the call and play it that way. A ninth check plays every one of the 64 answer sequences for each customer: all end validly, and each customer can be both won clean and lost.
+
+**Results** (`both`, 200 trials per strategy, seed 1; wins for Sales-led / Product-led / CS-led / Balanced):
+
+| Company type | Minigame off (as before) | Every call played perfectly | Random answers | Every call played as badly as possible |
+|---|---|---|---|---|
+| Business software | 64 / 28 / 30 / 67% | 65 / 28 / 31 / 68% | 65 / 29 / 30 / 68% | 64 / 26 / 30 / 66% |
+| Industry software | 32 / 25 / 40 / 35% | 36 / 28 / 42 / 36% | 33 / 27 / 41 / 36% | 29 / 20 / 36 / 30% |
+
+- **The balance holds:** at most 2 points either way in the default game, and 4 to 8 points between perfect and worst play in Industry software, as the measurement predicted.
+- **Random answers** win clean 28% of the time, save with a concession 55% and lose 17% (1,263 calls across both types). Button-mashing is roughly as good as the old fixed choice; reading the customer is better.
+- For each customer, of the 64 possible answer sequences, 16 win clean, 36 save with a concession and 12 lose.
+
+Checked in a browser: a full call against the Ignored VIP (Apologize, Promise, Joke) won clean, logged as "Take the call yourself (the Ignored VIP: won back clean)", NPS +3, and the quarter carried on; no console errors. Not checked: a real phone width.
+
 ## How it fits the event
 
 - **It replaces one choice, not the event.** "Founder jumps on the call" becomes "Take the call yourself" and opens the minigame. "Hand it to Customer Success" and "Let it go" stay exactly as they are. Skipping the minigame is therefore built in: pick another option.
@@ -188,10 +211,10 @@ Single file, plain HTML/CSS/JS, in the firedrill modal.
 ## Done when
 
 - [x] Brandon answers the questions below (2026-12-24: the recommendation on each)
-- [ ] Brandon edits or approves the lines
-- [ ] Built for `churn_risk_call` only; the harness passes with the default game still pinned
-- [ ] The harness reports win rates at best, worst and random play for each company type
-- [ ] Played by Brandon (forced with the URL flag); keep / change / drop logged in the GDD decision log
+- [x] Brandon edits or approves the lines (approved as drafted, 2026-12-24)
+- [x] Built for `churn_risk_call` only; the harness passes with the default game still pinned
+- [x] The harness reports win rates at best, worst and random play for each company type
+- [x] Played by Brandon (forced with the URL flag); keep / change / drop logged in the GDD decision log (keep, 2026-12-26)
 - [ ] GDD and STATUS updated
 
 ## Questions for Brandon (answered 2026-12-24: the recommendation on each)
