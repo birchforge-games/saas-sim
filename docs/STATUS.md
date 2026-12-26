@@ -34,7 +34,7 @@ Last updated: **2026-12-26** (the art direction session drafted: three visual di
 1. **Sign off the variability design's shape and constants** (the plan's "Sign-off needed"), including the `max()` width formula the branch uses instead of the plan's multiplied one, or treat them as harness-tuned starting values.
 2. **The order after variability:** event tiering or Company Morale. Brandon (2026-12-23): the Milestone 4 playtest decides, by what the session lacks most.
 3. **Luck versus skill:** the random bot now wins about as often as Product-led and CS-led (30%). Is that acceptable for now, or should the width come down once the gap is closed?
-4. **The engine:** Unity, Unreal or Godot, and three smaller questions, in [plans/2026-12-26-engine-comparison.md](plans/2026-12-26-engine-comparison.md) (recommended: Unity). Brandon (2026-12-26): 3D, a download is fine, Unreal is a candidate. Also to confirm: the reading of "hand skill in minigames only", and questions 2 and 4 to 7 in [plans/2026-12-26-art-direction.md](plans/2026-12-26-art-direction.md). Decided the same day: the direction is a mix (the Cutaway first, the Founder's Desk and a walk-around office as the company grows).
+4. **The engine:** Unity, Unreal or Godot, and three smaller questions, in [plans/2026-12-26-engine-comparison.md](plans/2026-12-26-engine-comparison.md) (recommended: Unity). Brandon (2026-12-26): 3D, a download is fine, Unreal is a candidate. Still open: whether hand skill changes a minigame's result (Brandon is not settled; it does not block the first build), and questions 2 and 4 to 7 in [plans/2026-12-26-art-direction.md](plans/2026-12-26-art-direction.md). Decided the same day: the direction is a mix (the Cutaway first, the Founder's Desk and a walk-around office as the company grows).
 
 ## Next work
 In order ([plans/2026-12-23-resume-plan.md](plans/2026-12-23-resume-plan.md)):
@@ -45,7 +45,7 @@ In order ([plans/2026-12-23-resume-plan.md](plans/2026-12-23-resume-plan.md)):
 4. **The port decision** (not scheduled): an engine comparison, then an office prototype.
 
 ## Done recently
-- 2026-12-26: Brandon's art direction calls recorded: a mix led by the Cutaway, hand skill in minigames only, the playtest after a first build, 3D with Unreal as a candidate.
+- 2026-12-26: Brandon's art direction calls recorded: a mix led by the Cutaway, hand skill left open, the playtest after a first build, 3D with Unreal as a candidate.
 - 2026-12-26: the art direction session drafted on `docs/art-direction`: the scoping doc, six mockups and four pages under `docs/art/2026-12-26/`. No game file changed; the harness passes.
 - 2026-12-26: #8 and #9 merged to `main` at Brandon's call (the persuasion minigame: keep); art direction named as the next session.
 - 2026-12-24: the persuasion minigame scoped, its lines approved (Brandon) and built on `persuasion-minigame`; the harness gained `-Call` and a ninth check.
