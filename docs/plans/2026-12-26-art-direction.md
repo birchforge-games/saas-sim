@@ -179,3 +179,11 @@ The harness is the test: no formula, constant or outcome changes, so every numbe
 6. **Light or dark?** The game is dark today; the Cutaway is daylight. *Recommended: go light.* It is the clearest sign that this is a place and not a dashboard.
 7. **Build order: the office and drag allocation first, then the call close-up?** *Recommended: yes.* The main screen is where a player's time goes.
 8. **Does the cold-player playtest (Milestone 4) run before or after the first slice?** *Recommended: after.* The playtest then judges the game a player will see, and its question about what the session lacks most gets a fairer answer. It does push the playtest back by one build.
+
+## Brandon's answers (2026-12-26)
+
+- **Direction: a mix.** A, The Cutaway, is the primary view. B, The Founder's Desk, becomes the founder's own laptop, desk and office as the company expands; actions only the founder or CEO can take live there. C, Night Shift's walk-around office with departments, is for when the company has grown enough to have them.
+- **Hand skill: in minigames only.** Recorded as: skill with your hands may change a minigame's result, and nothing outside a minigame. To confirm with Brandon, since the other reading is "the choice only". If hand skill changes a result, the harness needs a simulated skill level for that minigame before it merges.
+- **Playtest timing:** the cold-player playtest (Milestone 4) runs after a first build of the new look, not before.
+- **3D, and Unreal as a candidate.** Brandon would rather the game be 3D and is interested in an Unreal Engine build. This brings the engine decision (resume plan, Step 4) forward. The first slice above was written for HTML and is on hold until the engine is chosen. The question the choice turns on: must the game stay playable in a browser from a link, as it is today? Unreal has no supported browser export.
+- Questions 2 and 4 to 7 are not answered yet; several depend on the engine.

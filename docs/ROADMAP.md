@@ -54,7 +54,7 @@ Decided 2026-12-23 (Brandon): three of the simulation-game ideas are tried in to
 **Done when:**
 - [x] **Software types:** a start-screen choice of about three company types; the default reproduces today's balance; each new type harness-tested (built, harness-tested and merged 2026-12-24, #7: [plans/2026-12-23-software-types.md](plans/2026-12-23-software-types.md); kept by Brandon)
 - [x] **One event minigame:** persuasion on `churn_risk_call`, feeding the event's existing outcomes; the harness runs it with a simulated result (built 2026-12-24, kept and merged 2026-12-26, #9: [plans/2026-12-24-persuasion-minigame.md](plans/2026-12-24-persuasion-minigame.md))
-- [ ] **Art direction session** (added 2026-12-26, Brandon): how the game should look as well as play, with the popular Simulator games as a baseline and the tongue-in-cheek tone; plan, propose and draft visual options. Comes before the growth timer and any further minigame. Drafted 2026-12-26: three directions as pictures (The Cutaway, The Founder's Desk, Night Shift), with a recommendation and a first slice; it waits on Brandon's choice: [plans/2026-12-26-art-direction.md](plans/2026-12-26-art-direction.md)
+- [ ] **Art direction session** (added 2026-12-26, Brandon): how the game should look as well as play, with the popular Simulator games as a baseline and the tongue-in-cheek tone; plan, propose and draft visual options. Comes before the growth timer and any further minigame. Drafted 2026-12-26: three directions as pictures (The Cutaway, The Founder's Desk, Night Shift), with a recommendation and a first slice; Brandon chose a mix led by the Cutaway (2026-12-26) and wants it in 3D, so the engine decision comes next: [plans/2026-12-26-art-direction.md](plans/2026-12-26-art-direction.md)
 - [ ] **Growth timer:** scoped after Milestone 4's timing result; built, harness-tested
 - [ ] Keep / change / drop logged for each ([GDD.md](GDD.md) §11)
 
@@ -71,7 +71,7 @@ Decided 2026-12-23 (Brandon): three of the simulation-game ideas are tried in to
 Brandon's ideas, logged 2026-12-21: [plans/2026-12-21-simulation-vision.md](plans/2026-12-21-simulation-vision.md). Software types, a first minigame and the growth timer moved to Milestone 5 (2026-12-23). What stays here waits on the port decision ([plans/2026-12-23-resume-plan.md](plans/2026-12-23-resume-plan.md), Step 4):
 
 - **A simulation game:** a virtual office the player walks around, with cubicles and offices for each function, the simulation running around them.
-- **Leaving single-file HTML:** the engine is decided later (Brandon, 2026-12-23), with a short comparison of Unity, Godot and a web 3D library when the port comes up.
+- **Leaving single-file HTML:** the engine is decided later (Brandon, 2026-12-23), with a short comparison of Unity, Godot and a web 3D library when the port comes up. Brought forward 2026-12-26: Brandon wants 3D and named Unreal as a candidate.
 - **More minigames,** if the first one is kept: a puzzle for product bugs, a reflex or timing challenge for security breaches.
 - **Upgradable offices,** from a garage to Series A, B, C, D and beyond.
 - **Tagline** (Proposed): "Manage the business. Survive the shareholders."
