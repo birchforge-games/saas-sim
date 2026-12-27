@@ -1,0 +1,386 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" font-family="Georgia,&#x27;Times New Roman&#x27;,serif" role="img">
+<title>The Founder&#x27;s Desk: main play screen mockup</title>
+<defs><radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFD98A" stop-opacity="0.55"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>
+<rect x="0.0" y="0.0" width="1280.0" height="800.0" rx="0" fill="#3A302D"/>
+<line x1="0.0" y1="0.0" x2="0.0" y2="440.0" fill="none" stroke="#000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<line x1="64.0" y1="0.0" x2="64.0" y2="440.0" fill="none" stroke="#000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<line x1="128.0" y1="0.0" x2="128.0" y2="440.0" fill="none" stroke="#000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<line x1="192.0" y1="0.0" x2="192.0" y2="440.0" fill="none" stroke="#000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<line x1="256.0" y1="0.0" x2="256.0" y2="440.0" fill="none" stroke="#000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<line x1="320.0" y1="0.0" x2="320.0" y2="440.0" fill="none" stroke="#000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<line x1="384.0" y1="0.0" x2="384.0" y2="440.0" fill="none" stroke="#000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<line x1="448.0" y1="0.0" x2="448.0" y2="440.0" fill="none" stroke="#000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<line x1="512.0" y1="0.0" x2="512.0" y2="440.0" fill="none" stroke="#000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<line x1="576.0" y1="0.0" x2="576.0" y2="440.0" fill="none" stroke="#000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<line x1="640.0" y1="0.0" x2="640.0" y2="440.0" fill="none" stroke="#000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<line x1="704.0" y1="0.0" x2="704.0" y2="440.0" fill="none" stroke="#000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<line x1="768.0" y1="0.0" x2="768.0" y2="440.0" fill="none" stroke="#000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<line x1="832.0" y1="0.0" x2="832.0" y2="440.0" fill="none" stroke="#000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<line x1="896.0" y1="0.0" x2="896.0" y2="440.0" fill="none" stroke="#000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<line x1="960.0" y1="0.0" x2="960.0" y2="440.0" fill="none" stroke="#000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<line x1="1024.0" y1="0.0" x2="1024.0" y2="440.0" fill="none" stroke="#000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<line x1="1088.0" y1="0.0" x2="1088.0" y2="440.0" fill="none" stroke="#000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<line x1="1152.0" y1="0.0" x2="1152.0" y2="440.0" fill="none" stroke="#000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<line x1="1216.0" y1="0.0" x2="1216.0" y2="440.0" fill="none" stroke="#000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<rect x="0.0" y="440.0" width="1280.0" height="360.0" rx="0" fill="#7A5236"/>
+<path d="M0 462 C 300 454, 700 471, 1280 459" fill="none" stroke="#5F3E28" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.55"/>
+<path d="M0 496 C 300 493, 700 498, 1280 493" fill="none" stroke="#5F3E28" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.55"/>
+<path d="M0 530 C 300 532, 700 539, 1280 527" fill="none" stroke="#5F3E28" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.55"/>
+<path d="M0 564 C 300 556, 700 566, 1280 561" fill="none" stroke="#5F3E28" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.55"/>
+<path d="M0 598 C 300 595, 700 607, 1280 595" fill="none" stroke="#5F3E28" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.55"/>
+<path d="M0 632 C 300 634, 700 634, 1280 629" fill="none" stroke="#5F3E28" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.55"/>
+<path d="M0 666 C 300 658, 700 675, 1280 663" fill="none" stroke="#5F3E28" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.55"/>
+<path d="M0 700 C 300 697, 700 702, 1280 697" fill="none" stroke="#5F3E28" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.55"/>
+<path d="M0 734 C 300 736, 700 743, 1280 731" fill="none" stroke="#5F3E28" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.55"/>
+<path d="M0 768 C 300 760, 700 770, 1280 765" fill="none" stroke="#5F3E28" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.55"/>
+<rect x="0.0" y="440.0" width="1280.0" height="10.0" rx="0" fill="#44291A" opacity="0.8"/>
+<rect x="0.0" y="776.0" width="1280.0" height="24.0" rx="0" fill="#44291A"/>
+<rect x="44.0" y="34.0" width="572.0" height="312.0" rx="4" fill="#44291A"/>
+<rect x="56.0" y="46.0" width="548.0" height="288.0" rx="0" fill="#B98A5A"/>
+<g transform="rotate(-1.5 185 190)">
+<rect x="80.0" y="62.0" width="216.0" height="256.0" rx="1" fill="#F3EAD3" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="188.0" y="92.0" font-size="19" fill="#2A2420" text-anchor="middle" font-weight="700" letter-spacing="2">TERM SHEET</text>
+<text x="188.0" y="110.0" font-size="12.5" fill="#2A2420" text-anchor="middle" font-weight="400" font-style="italic">Series A · conditions</text>
+<line x1="96.0" y1="120.0" x2="280.0" y2="120.0" fill="none" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="96.0" y="137.0" width="15.0" height="15.0" rx="0" fill="none" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="120.0" y="150.0" font-size="13.5" fill="#2A2420" text-anchor="start" font-weight="400">ARR $1.2M or more</text>
+<text x="120.0" y="166.0" font-size="12" fill="#B5332B" text-anchor="start" font-weight="700" font-family="&#x27;Segoe Print&#x27;,&#x27;Bradley Hand&#x27;,&#x27;Comic Sans MS&#x27;,cursive">today: $310K</text>
+<rect x="96.0" y="175.0" width="15.0" height="15.0" rx="0" fill="none" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M97 182 l5 7 l11 -16" fill="none" stroke="#2F7D4E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="120.0" y="188.0" font-size="13.5" fill="#2A2420" text-anchor="start" font-weight="400">Growth 15% or more</text>
+<text x="120.0" y="204.0" font-size="12" fill="#2F7D4E" text-anchor="start" font-weight="700" font-family="&#x27;Segoe Print&#x27;,&#x27;Bradley Hand&#x27;,&#x27;Comic Sans MS&#x27;,cursive">today: 22%</text>
+<rect x="96.0" y="213.0" width="15.0" height="15.0" rx="0" fill="none" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="120.0" y="226.0" font-size="13.5" fill="#2A2420" text-anchor="start" font-weight="400">NRR 100% or more</text>
+<text x="120.0" y="242.0" font-size="12" fill="#B5332B" text-anchor="start" font-weight="700" font-family="&#x27;Segoe Print&#x27;,&#x27;Bradley Hand&#x27;,&#x27;Comic Sans MS&#x27;,cursive">today: 96%</text>
+<rect x="96.0" y="251.0" width="15.0" height="15.0" rx="0" fill="none" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M97 258 l5 7 l11 -16" fill="none" stroke="#2F7D4E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="120.0" y="264.0" font-size="13.5" fill="#2A2420" text-anchor="start" font-weight="400">Confidence 50 or more</text>
+<text x="120.0" y="280.0" font-size="12" fill="#2F7D4E" text-anchor="start" font-weight="700" font-family="&#x27;Segoe Print&#x27;,&#x27;Bradley Hand&#x27;,&#x27;Comic Sans MS&#x27;,cursive">today: 63</text>
+<text x="188.0" y="306.0" font-size="11" fill="#2A2420" text-anchor="middle" font-weight="400" font-style="italic">All four at once, end of quarter 6.</text>
+</g>
+<circle cx="189.5" cy="68.0" r="6.0" fill="#000" opacity="0.3"/>
+<circle cx="188.0" cy="66.0" r="6.0" fill="#B5332B" stroke="#2A2420" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="186.0" cy="64.0" r="1.8" fill="#FFFFFF" opacity="0.7"/>
+<rect x="326.0" y="62.0" width="132.0" height="176.0" rx="1" fill="#DDD0B0" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="322.0" y="58.0" width="132.0" height="176.0" rx="1" fill="#F3EAD3" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="322.0" y="58.0" width="132.0" height="30.0" rx="1" fill="#B5332B" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="388.0" y="79.0" font-size="13" fill="#F3EAD3" text-anchor="middle" font-weight="700" letter-spacing="3">QUARTER</text>
+<text x="388.0" y="176.0" font-size="96" fill="#2A2420" text-anchor="middle" font-weight="700">2</text>
+<text x="388.0" y="214.0" font-size="17" fill="#2A2420" text-anchor="middle" font-weight="400">of 6</text>
+<polygon points="454.0,234.0 428.0,234.0 454.0,208.0" fill="#DDD0B0" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="rotate(-3 393.0 268.0)">
+<rect x="318.0" y="253.0" width="150.0" height="22.0" rx="1" fill="#E9DDB8" opacity="0.95"/>
+<text x="393.0" y="269.0" font-size="12.5" fill="#2A2420" text-anchor="middle" font-weight="700" font-family="&#x27;Segoe Print&#x27;,&#x27;Bradley Hand&#x27;,&#x27;Comic Sans MS&#x27;,cursive">tear off to run it</text>
+</g>
+<g transform="rotate(3 536 110)">
+<rect x="476.0" y="62.0" width="120.0" height="96.0" rx="1" fill="#FFFFFF" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="476.0" y1="96.0" x2="596.0" y2="96.0" fill="none" stroke="#9FC3E0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="476.0" y1="112.0" x2="596.0" y2="112.0" fill="none" stroke="#9FC3E0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="476.0" y1="128.0" x2="596.0" y2="128.0" fill="none" stroke="#9FC3E0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="476.0" y1="144.0" x2="596.0" y2="144.0" fill="none" stroke="#9FC3E0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="476.0" y1="80.0" x2="596.0" y2="80.0" fill="none" stroke="#E88" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="536.0" y="76.0" font-size="11.5" fill="#2A2420" text-anchor="middle" font-weight="700" font-family="&#x27;Courier New&#x27;,Courier,monospace">92% of startups</text>
+<text x="536.0" y="92.0" font-size="11.5" fill="#2A2420" text-anchor="middle" font-weight="700" font-family="&#x27;Courier New&#x27;,Courier,monospace">like this one</text>
+<text x="536.0" y="108.0" font-size="11.5" fill="#2A2420" text-anchor="middle" font-weight="700" font-family="&#x27;Courier New&#x27;,Courier,monospace">fail in 3 years.</text>
+<text x="536.0" y="148.0" font-size="13" fill="#B5332B" text-anchor="middle" font-weight="700" font-family="&#x27;Segoe Print&#x27;,&#x27;Bradley Hand&#x27;,&#x27;Comic Sans MS&#x27;,cursive">hang in there</text>
+</g>
+<circle cx="539.5" cy="68.0" r="6.0" fill="#000" opacity="0.3"/>
+<circle cx="538.0" cy="66.0" r="6.0" fill="#3F6C9E" stroke="#2A2420" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="536.0" cy="64.0" r="1.8" fill="#FFFFFF" opacity="0.7"/>
+<g transform="rotate(-4 536 250)">
+<rect x="482.0" y="196.0" width="108.0" height="104.0" rx="1" fill="#FFE06B"/>
+<text x="536.0" y="224.0" font-size="12.5" fill="#2A2420" text-anchor="middle" font-weight="700" font-family="&#x27;Segoe Print&#x27;,&#x27;Bradley Hand&#x27;,&#x27;Comic Sans MS&#x27;,cursive">Ops got</text>
+<text x="536.0" y="242.0" font-size="12.5" fill="#2A2420" text-anchor="middle" font-weight="700" font-family="&#x27;Segoe Print&#x27;,&#x27;Bradley Hand&#x27;,&#x27;Comic Sans MS&#x27;,cursive">nothing last</text>
+<text x="536.0" y="260.0" font-size="12.5" fill="#2A2420" text-anchor="middle" font-weight="700" font-family="&#x27;Segoe Print&#x27;,&#x27;Bradley Hand&#x27;,&#x27;Comic Sans MS&#x27;,cursive">quarter. One</text>
+<text x="536.0" y="278.0" font-size="12.5" fill="#2A2420" text-anchor="middle" font-weight="700" font-family="&#x27;Segoe Print&#x27;,&#x27;Bradley Hand&#x27;,&#x27;Comic Sans MS&#x27;,cursive">more = -1 level</text>
+</g>
+<g transform="rotate(1.5 780 150)">
+<rect x="650.0" y="48.0" width="260.0" height="196.0" rx="1" fill="#F3EAD3" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="666.0" y="74.0" font-size="17" fill="#2A2420" text-anchor="start" font-weight="700" letter-spacing="2">ARR</text>
+<text x="894.0" y="74.0" font-size="17" fill="#2A2420" text-anchor="end" font-weight="700" font-family="&#x27;Courier New&#x27;,Courier,monospace">$310K</text>
+<line x1="672.0" y1="220.0" x2="894.0" y2="220.0" fill="none" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="672.0" y1="92.0" x2="672.0" y2="220.0" fill="none" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="672.0" y1="104.0" x2="894.0" y2="104.0" fill="none" stroke="#B5332B" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<text x="890.0" y="99.0" font-size="11" fill="#B5332B" text-anchor="end" font-weight="700" font-family="&#x27;Segoe Print&#x27;,&#x27;Bradley Hand&#x27;,&#x27;Comic Sans MS&#x27;,cursive">the bar: $1.2M</text>
+<path d="M672 204 L 709 198 L 746 189" fill="none" stroke="#2A2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="746.0" cy="189.0" r="4.5" fill="#2A2420"/>
+<path d="M746 189 L 783 172 L 820 150 L 857 124 L 894 100" fill="none" stroke="#2A2420" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.5" stroke-dasharray="3 5"/>
+<text x="672.0" y="236.0" font-size="10" fill="#2A2420" text-anchor="middle" font-weight="400" font-family="&#x27;Courier New&#x27;,Courier,monospace">Q0</text>
+<text x="709.0" y="236.0" font-size="10" fill="#2A2420" text-anchor="middle" font-weight="400" font-family="&#x27;Courier New&#x27;,Courier,monospace">Q1</text>
+<text x="746.0" y="236.0" font-size="10" fill="#2A2420" text-anchor="middle" font-weight="400" font-family="&#x27;Courier New&#x27;,Courier,monospace">Q2</text>
+<text x="783.0" y="236.0" font-size="10" fill="#2A2420" text-anchor="middle" font-weight="400" font-family="&#x27;Courier New&#x27;,Courier,monospace">Q3</text>
+<text x="820.0" y="236.0" font-size="10" fill="#2A2420" text-anchor="middle" font-weight="400" font-family="&#x27;Courier New&#x27;,Courier,monospace">Q4</text>
+<text x="857.0" y="236.0" font-size="10" fill="#2A2420" text-anchor="middle" font-weight="400" font-family="&#x27;Courier New&#x27;,Courier,monospace">Q5</text>
+<text x="894.0" y="236.0" font-size="10" fill="#2A2420" text-anchor="middle" font-weight="400" font-family="&#x27;Courier New&#x27;,Courier,monospace">Q6</text>
+</g>
+<circle cx="781.5" cy="56.0" r="6.0" fill="#000" opacity="0.3"/>
+<circle cx="780.0" cy="54.0" r="6.0" fill="#3F7D5C" stroke="#2A2420" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="778.0" cy="52.0" r="1.8" fill="#FFFFFF" opacity="0.7"/>
+<rect x="952.0" y="44.0" width="150.0" height="170.0" rx="3" fill="#8A6A1E" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="964.0" y="56.0" width="126.0" height="118.0" rx="0" fill="#DCCFB0" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="974.0" y="118.0" width="30.0" height="56.0" rx="10" fill="#4A4658" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="989.0" cy="100.0" r="14.0" fill="#E0B48E" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="983.0" y1="106.0" x2="995.0" y2="106.0" fill="none" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1012.0" y="118.0" width="30.0" height="56.0" rx="10" fill="#5A3F43" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1027.0" cy="100.0" r="14.0" fill="#E0B48E" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1021.0" y1="106.0" x2="1033.0" y2="106.0" fill="none" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1050.0" y="118.0" width="30.0" height="56.0" rx="10" fill="#3F5348" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1065.0" cy="100.0" r="14.0" fill="#E0B48E" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1059.0" y1="106.0" x2="1071.0" y2="106.0" fill="none" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="972.0" y="182.0" width="110.0" height="24.0" rx="2" fill="#D4AF37" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1027.0" y="192.0" font-size="9" fill="#2A2420" text-anchor="middle" font-weight="700" letter-spacing="1.5">THE BOARD</text>
+<text x="1027.0" y="203.0" font-size="8.5" fill="#2A2420" text-anchor="middle" font-weight="400">confidence: 63 of 100</text>
+<circle cx="745.0" cy="470.0" r="430.0" fill="url(#glow)"/>
+<ellipse cx="124.0" cy="506.0" rx="62.0" ry="12.0" fill="#000" opacity="0.35"/>
+<clipPath id="jar"><rect x="72" y="376" width="104" height="130" rx="16"/></clipPath>
+<rect x="72.0" y="376.0" width="104.0" height="130.0" rx="16" fill="#DCEBE6" opacity="0.35"/>
+<g clip-path="url(#jar)">
+<rect x="72.0" y="404.0" width="104.0" height="110.0" rx="0" fill="#D4AF37"/>
+<ellipse cx="84.0" cy="410.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="105.0" cy="410.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="126.0" cy="410.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="147.0" cy="410.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="168.0" cy="410.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="93.0" cy="423.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="114.0" cy="423.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="135.0" cy="423.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="156.0" cy="423.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="177.0" cy="423.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="84.0" cy="436.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="105.0" cy="436.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="126.0" cy="436.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="147.0" cy="436.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="168.0" cy="436.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="93.0" cy="449.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="114.0" cy="449.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="135.0" cy="449.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="156.0" cy="449.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="177.0" cy="449.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="84.0" cy="462.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="105.0" cy="462.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="126.0" cy="462.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="147.0" cy="462.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="168.0" cy="462.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="93.0" cy="475.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="114.0" cy="475.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="135.0" cy="475.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="156.0" cy="475.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="177.0" cy="475.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="84.0" cy="488.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="105.0" cy="488.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="126.0" cy="488.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="147.0" cy="488.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="168.0" cy="488.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="93.0" cy="501.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="114.0" cy="501.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="135.0" cy="501.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="156.0" cy="501.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="177.0" cy="501.0" rx="12.0" ry="5.0" fill="#D4AF37" stroke="#9C7A1E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<rect x="72.0" y="376.0" width="104.0" height="130.0" rx="16" fill="none" stroke="#E9F3F0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="82.0" y="362.0" width="84.0" height="16.0" rx="3" fill="#9C7A1E" stroke="#2A2420" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="72.0" y1="468.0" x2="100.0" y2="468.0" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<text x="104.0" y="472.0" font-size="10" fill="#FFFFFF" text-anchor="start" font-weight="700" font-family="&#x27;Courier New&#x27;,Courier,monospace">6 mo</text>
+<line x1="72.0" y1="487.0" x2="100.0" y2="487.0" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<text x="104.0" y="491.0" font-size="10" fill="#FFFFFF" text-anchor="start" font-weight="700" font-family="&#x27;Courier New&#x27;,Courier,monospace">3 mo</text>
+<g transform="rotate(-2 124.0 540.0)">
+<rect x="60.0" y="525.0" width="128.0" height="22.0" rx="1" fill="#E9DDB8" opacity="0.95"/>
+<text x="124.0" y="541.0" font-size="12.5" fill="#2A2420" text-anchor="middle" font-weight="700" font-family="&#x27;Segoe Print&#x27;,&#x27;Bradley Hand&#x27;,&#x27;Comic Sans MS&#x27;,cursive">cash $1,420,000</text>
+</g>
+<ellipse cx="232.0" cy="508.0" rx="32.0" ry="8.0" fill="#000" opacity="0.35"/>
+<ellipse cx="232.0" cy="504.0" rx="30.0" ry="8.0" fill="#D4AF37" stroke="#2A2420" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="217.0" y="398.0" width="30.0" height="106.0" rx="3" fill="#F1E7CE" stroke="#2A2420" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="217.0" y1="410.0" x2="227.0" y2="410.0" fill="none" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="217.0" y1="422.0" x2="227.0" y2="422.0" fill="none" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="217.0" y1="434.0" x2="227.0" y2="434.0" fill="none" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="217.0" y1="446.0" x2="227.0" y2="446.0" fill="none" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="217.0" y1="458.0" x2="227.0" y2="458.0" fill="none" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="217.0" y1="470.0" x2="227.0" y2="470.0" fill="none" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="217.0" y1="482.0" x2="227.0" y2="482.0" fill="none" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="217.0" y1="494.0" x2="227.0" y2="494.0" fill="none" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M232 398 q-12 -16 0 -34 q12 18 0 34 z" fill="#FFB23F" stroke="#E0661F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="232.0" cy="372.0" r="40.0" fill="url(#glow)"/>
+<g transform="rotate(2 251.0 566.0)">
+<rect x="196.0" y="551.0" width="110.0" height="22.0" rx="1" fill="#E9DDB8" opacity="0.95"/>
+<text x="251.0" y="567.0" font-size="12.5" fill="#2A2420" text-anchor="middle" font-weight="700" font-family="&#x27;Segoe Print&#x27;,&#x27;Bradley Hand&#x27;,&#x27;Comic Sans MS&#x27;,cursive">runway 26 mo</text>
+</g>
+<text x="232.0" y="590.0" font-size="10.5" fill="#F3EAD3" text-anchor="middle" font-weight="400" font-family="&#x27;Segoe Print&#x27;,&#x27;Bradley Hand&#x27;,&#x27;Comic Sans MS&#x27;,cursive" opacity="0.85">(it burns $58K a month)</text>
+<rect x="308.0" y="356.0" width="336.0" height="158.0" rx="8" fill="#1E1B1A" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="318.0" y="365.0" width="316.0" height="138.0" rx="0" fill="#152028"/>
+<text x="332.0" y="388.0" font-size="10" fill="#8FB4C4" text-anchor="start" font-weight="700" font-family="&#x27;Courier New&#x27;,Courier,monospace">MRR</text>
+<text x="332.0" y="410.0" font-size="19" fill="#EAF4F8" text-anchor="start" font-weight="700" font-family="&#x27;Courier New&#x27;,Courier,monospace">$25,833</text>
+<text x="332.0" y="434.0" font-size="10" fill="#8FB4C4" text-anchor="start" font-weight="700" font-family="&#x27;Courier New&#x27;,Courier,monospace">CUSTOMERS</text>
+<text x="332.0" y="456.0" font-size="19" fill="#EAF4F8" text-anchor="start" font-weight="700" font-family="&#x27;Courier New&#x27;,Courier,monospace">47  (+9)</text>
+<text x="332.0" y="480.0" font-size="11" fill="#8FB4C4" text-anchor="start" font-weight="700" font-family="&#x27;Courier New&#x27;,Courier,monospace">CHURN 11%   NPS 50</text>
+<rect x="470.0" y="376.0" width="152.0" height="114.0" rx="3" fill="#1D2D38"/>
+<rect x="480.0" y="468.0" width="16.0" height="14.0" rx="0" fill="#6BC6A0"/>
+<rect x="503.0" y="460.0" width="16.0" height="22.0" rx="0" fill="#6BC6A0"/>
+<rect x="526.0" y="448.0" width="16.0" height="34.0" rx="0" fill="#35505E"/>
+<rect x="549.0" y="436.0" width="16.0" height="46.0" rx="0" fill="#35505E"/>
+<rect x="572.0" y="420.0" width="16.0" height="62.0" rx="0" fill="#35505E"/>
+<rect x="595.0" y="398.0" width="16.0" height="84.0" rx="0" fill="#35505E"/>
+<text x="546.0" y="392.0" font-size="9.5" fill="#8FB4C4" text-anchor="middle" font-weight="400" font-family="&#x27;Courier New&#x27;,Courier,monospace">bookings, plan</text>
+<polygon points="308.0,514.0 644.0,514.0 676.0,544.0 276.0,544.0" fill="#2B2725" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="420.0" y="522.0" width="112.0" height="12.0" rx="2" fill="#3A3533"/>
+<ellipse cx="746.0" cy="540.0" rx="44.0" ry="9.0" fill="#000" opacity="0.4"/>
+<ellipse cx="746.0" cy="536.0" rx="40.0" ry="9.0" fill="#9C7A1E" stroke="#2A2420" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="741.0" y="330.0" width="10.0" height="206.0" rx="0" fill="#D4AF37" stroke="#2A2420" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M682 330 q64 -52 128 0 z" fill="#2E6B55" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="682.0" y="326.0" width="128.0" height="10.0" rx="4" fill="#F6E7B0" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="852.0" y="280.0" width="122.0" height="190.0" rx="1" fill="#F3EAD3" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M852 280 q61 -34 122 0" fill="#DDD0B0" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="913.0" y="304.0" font-size="10.5" fill="#2A2420" text-anchor="middle" font-weight="700" font-family="&#x27;Courier New&#x27;,Courier,monospace">Q2 P&amp;L, PLAN</text>
+<text x="862.0" y="326.0" font-size="11.5" fill="#2A2420" text-anchor="start" font-weight="700" font-family="&#x27;Courier New&#x27;,Courier,monospace">REVENUE</text>
+<text x="966.0" y="326.0" font-size="11.5" fill="#2A2420" text-anchor="end" font-weight="700" font-family="&#x27;Courier New&#x27;,Courier,monospace">54,548</text>
+<text x="862.0" y="348.0" font-size="11.5" fill="#2A2420" text-anchor="start" font-weight="700" font-family="&#x27;Courier New&#x27;,Courier,monospace">COGS</text>
+<text x="966.0" y="348.0" font-size="11.5" fill="#2A2420" text-anchor="end" font-weight="700" font-family="&#x27;Courier New&#x27;,Courier,monospace">(46,364)</text>
+<text x="862.0" y="370.0" font-size="11.5" fill="#2A2420" text-anchor="start" font-weight="700" font-family="&#x27;Courier New&#x27;,Courier,monospace">GROSS</text>
+<text x="966.0" y="370.0" font-size="11.5" fill="#2A2420" text-anchor="end" font-weight="700" font-family="&#x27;Courier New&#x27;,Courier,monospace">8,184</text>
+<text x="862.0" y="392.0" font-size="11.5" fill="#2A2420" text-anchor="start" font-weight="700" font-family="&#x27;Courier New&#x27;,Courier,monospace">OPEX</text>
+<text x="966.0" y="392.0" font-size="11.5" fill="#2A2420" text-anchor="end" font-weight="700" font-family="&#x27;Courier New&#x27;,Courier,monospace">(123,272)</text>
+<text x="862.0" y="414.0" font-size="11.5" fill="#B5332B" text-anchor="start" font-weight="700" font-family="&#x27;Courier New&#x27;,Courier,monospace">EBIT</text>
+<text x="966.0" y="414.0" font-size="11.5" fill="#B5332B" text-anchor="end" font-weight="700" font-family="&#x27;Courier New&#x27;,Courier,monospace">(115,088)</text>
+<line x1="862.0" y1="398.0" x2="966.0" y2="398.0" fill="none" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 3"/>
+<ellipse cx="913.0" cy="552.0" rx="92.0" ry="10.0" fill="#000" opacity="0.35"/>
+<rect x="828.0" y="462.0" width="170.0" height="88.0" rx="10" fill="#CFC4A6" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="840.0" y="470.0" width="146.0" height="16.0" rx="3" fill="#3A3533"/>
+<rect x="842.0" y="494.0" width="18.0" height="12.0" rx="3" fill="#8E8571" stroke="#2A2420" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="866.0" y="494.0" width="18.0" height="12.0" rx="3" fill="#8E8571" stroke="#2A2420" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="890.0" y="494.0" width="18.0" height="12.0" rx="3" fill="#8E8571" stroke="#2A2420" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="914.0" y="494.0" width="18.0" height="12.0" rx="3" fill="#8E8571" stroke="#2A2420" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="938.0" y="494.0" width="18.0" height="12.0" rx="3" fill="#8E8571" stroke="#2A2420" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="962.0" y="494.0" width="18.0" height="12.0" rx="3" fill="#B5332B" stroke="#2A2420" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="842.0" y="511.0" width="18.0" height="12.0" rx="3" fill="#8E8571" stroke="#2A2420" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="866.0" y="511.0" width="18.0" height="12.0" rx="3" fill="#8E8571" stroke="#2A2420" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="890.0" y="511.0" width="18.0" height="12.0" rx="3" fill="#8E8571" stroke="#2A2420" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="914.0" y="511.0" width="18.0" height="12.0" rx="3" fill="#8E8571" stroke="#2A2420" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="938.0" y="511.0" width="18.0" height="12.0" rx="3" fill="#8E8571" stroke="#2A2420" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="962.0" y="511.0" width="18.0" height="12.0" rx="3" fill="#B5332B" stroke="#2A2420" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="842.0" y="528.0" width="18.0" height="12.0" rx="3" fill="#8E8571" stroke="#2A2420" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="866.0" y="528.0" width="18.0" height="12.0" rx="3" fill="#8E8571" stroke="#2A2420" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="890.0" y="528.0" width="18.0" height="12.0" rx="3" fill="#8E8571" stroke="#2A2420" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="914.0" y="528.0" width="18.0" height="12.0" rx="3" fill="#8E8571" stroke="#2A2420" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="938.0" y="528.0" width="18.0" height="12.0" rx="3" fill="#8E8571" stroke="#2A2420" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="962.0" y="528.0" width="18.0" height="12.0" rx="3" fill="#B5332B" stroke="#2A2420" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="1136.0" cy="552.0" rx="104.0" ry="10.0" fill="#000" opacity="0.35"/>
+<rect x="1040.0" y="468.0" width="192.0" height="82.0" rx="14" fill="#27332F" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1028.0" y="440.0" width="216.0" height="34.0" rx="17" fill="#1B2420" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1076.0" cy="492.0" r="5.5" fill="#3E4E48" stroke="#2A2420" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1076.0" cy="509.0" r="5.5" fill="#3E4E48" stroke="#2A2420" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1076.0" cy="526.0" r="5.5" fill="#3E4E48" stroke="#2A2420" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1098.0" cy="492.0" r="5.5" fill="#3E4E48" stroke="#2A2420" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1098.0" cy="509.0" r="5.5" fill="#3E4E48" stroke="#2A2420" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1098.0" cy="526.0" r="5.5" fill="#3E4E48" stroke="#2A2420" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1120.0" cy="492.0" r="5.5" fill="#3E4E48" stroke="#2A2420" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1120.0" cy="509.0" r="5.5" fill="#3E4E48" stroke="#2A2420" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1120.0" cy="526.0" r="5.5" fill="#3E4E48" stroke="#2A2420" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1196.0" cy="498.0" r="9.0" fill="#5C2A26" stroke="#2A2420" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="rotate(2 1140.0 586.0)">
+<rect x="1066.0" y="571.0" width="148.0" height="22.0" rx="1" fill="#E9DDB8" opacity="0.95"/>
+<text x="1140.0" y="587.0" font-size="12" fill="#2A2420" text-anchor="middle" font-weight="700" font-family="&#x27;Segoe Print&#x27;,&#x27;Bradley Hand&#x27;,&#x27;Comic Sans MS&#x27;,cursive">firedrills ring here</text>
+</g>
+<ellipse cx="140.0" cy="752.0" rx="100.0" ry="10.0" fill="#000" opacity="0.35"/>
+<polygon points="68.0,618.0 212.0,618.0 228.0,700.0 52.0,700.0" fill="#3F6C9E" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="68.0,618.0 212.0,618.0 215.0,634.0 65.0,634.0" fill="#000" opacity="0.25"/>
+<ellipse cx="108.0" cy="681.0" rx="23.0" ry="9.7" fill="#000" opacity="0.35"/>
+<ellipse cx="106.0" cy="677.0" rx="23.0" ry="9.7" fill="#9C7A1E" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="83.0" y="672.0" width="46.0" height="5.0" rx="0" fill="#9C7A1E"/>
+<ellipse cx="106.0" cy="672.0" rx="23.0" ry="9.7" fill="#D4AF37" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="106.0" cy="672.0" rx="16.1" ry="6.4" fill="none" stroke="#9C7A1E" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="170.0" cy="681.0" rx="23.0" ry="9.7" fill="#000" opacity="0.35"/>
+<ellipse cx="168.0" cy="677.0" rx="23.0" ry="9.7" fill="#9C7A1E" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="145.0" y="672.0" width="46.0" height="5.0" rx="0" fill="#9C7A1E"/>
+<ellipse cx="168.0" cy="672.0" rx="23.0" ry="9.7" fill="#D4AF37" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="168.0" cy="672.0" rx="16.1" ry="6.4" fill="none" stroke="#9C7A1E" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="52.0" y="700.0" width="176.0" height="50.0" rx="3" fill="#44291A" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="66.0" y="709.0" width="148.0" height="20.0" rx="2" fill="#D4AF37" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="140.0" y="723.0" font-size="10.5" fill="#2A2420" text-anchor="middle" font-weight="700" letter-spacing="1.2">PRODUCT</text>
+<text x="140.0" y="743.0" font-size="10.5" fill="#F3EAD3" text-anchor="middle" font-weight="700" font-family="&#x27;Segoe Print&#x27;,&#x27;Bradley Hand&#x27;,&#x27;Comic Sans MS&#x27;,cursive">level 2 · tech debt 20</text>
+<ellipse cx="330.0" cy="752.0" rx="100.0" ry="10.0" fill="#000" opacity="0.35"/>
+<polygon points="258.0,618.0 402.0,618.0 418.0,700.0 242.0,700.0" fill="#A8483C" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="258.0,618.0 402.0,618.0 405.0,634.0 255.0,634.0" fill="#000" opacity="0.25"/>
+<ellipse cx="298.0" cy="681.0" rx="23.0" ry="9.7" fill="#000" opacity="0.35"/>
+<ellipse cx="296.0" cy="677.0" rx="23.0" ry="9.7" fill="#9C7A1E" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="273.0" y="672.0" width="46.0" height="5.0" rx="0" fill="#9C7A1E"/>
+<ellipse cx="296.0" cy="672.0" rx="23.0" ry="9.7" fill="#D4AF37" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="296.0" cy="672.0" rx="16.1" ry="6.4" fill="none" stroke="#9C7A1E" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="360.0" cy="681.0" rx="23.0" ry="9.7" fill="#000" opacity="0.35"/>
+<ellipse cx="358.0" cy="677.0" rx="23.0" ry="9.7" fill="#9C7A1E" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="335.0" y="672.0" width="46.0" height="5.0" rx="0" fill="#9C7A1E"/>
+<ellipse cx="358.0" cy="672.0" rx="23.0" ry="9.7" fill="#D4AF37" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="358.0" cy="672.0" rx="16.1" ry="6.4" fill="none" stroke="#9C7A1E" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="288.0" cy="665.0" rx="23.0" ry="9.7" fill="#000" opacity="0.35"/>
+<ellipse cx="286.0" cy="661.0" rx="23.0" ry="9.7" fill="#9C7A1E" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="263.0" y="656.0" width="46.0" height="5.0" rx="0" fill="#9C7A1E"/>
+<ellipse cx="286.0" cy="656.0" rx="23.0" ry="9.7" fill="#D4AF37" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="286.0" cy="656.0" rx="16.1" ry="6.4" fill="none" stroke="#9C7A1E" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="242.0" y="700.0" width="176.0" height="50.0" rx="3" fill="#44291A" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="256.0" y="709.0" width="148.0" height="20.0" rx="2" fill="#D4AF37" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="330.0" y="723.0" font-size="10.5" fill="#2A2420" text-anchor="middle" font-weight="700" letter-spacing="1.2">SALES &amp; MARKETING</text>
+<text x="330.0" y="743.0" font-size="10.5" fill="#F3EAD3" text-anchor="middle" font-weight="700" font-family="&#x27;Segoe Print&#x27;,&#x27;Bradley Hand&#x27;,&#x27;Comic Sans MS&#x27;,cursive">level 3</text>
+<ellipse cx="520.0" cy="752.0" rx="100.0" ry="10.0" fill="#000" opacity="0.35"/>
+<polygon points="448.0,618.0 592.0,618.0 608.0,700.0 432.0,700.0" fill="#3F7D5C" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="448.0,618.0 592.0,618.0 595.0,634.0 445.0,634.0" fill="#000" opacity="0.25"/>
+<ellipse cx="488.0" cy="681.0" rx="23.0" ry="9.7" fill="#000" opacity="0.35"/>
+<ellipse cx="486.0" cy="677.0" rx="23.0" ry="9.7" fill="#9C7A1E" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="463.0" y="672.0" width="46.0" height="5.0" rx="0" fill="#9C7A1E"/>
+<ellipse cx="486.0" cy="672.0" rx="23.0" ry="9.7" fill="#D4AF37" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="486.0" cy="672.0" rx="16.1" ry="6.4" fill="none" stroke="#9C7A1E" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="550.0" cy="681.0" rx="23.0" ry="9.7" fill="#000" opacity="0.35"/>
+<ellipse cx="548.0" cy="677.0" rx="23.0" ry="9.7" fill="#9C7A1E" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="525.0" y="672.0" width="46.0" height="5.0" rx="0" fill="#9C7A1E"/>
+<ellipse cx="548.0" cy="672.0" rx="23.0" ry="9.7" fill="#D4AF37" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="548.0" cy="672.0" rx="16.1" ry="6.4" fill="none" stroke="#9C7A1E" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="432.0" y="700.0" width="176.0" height="50.0" rx="3" fill="#44291A" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="446.0" y="709.0" width="148.0" height="20.0" rx="2" fill="#D4AF37" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="520.0" y="723.0" font-size="10.5" fill="#2A2420" text-anchor="middle" font-weight="700" letter-spacing="1.2">CUSTOMER SUCCESS</text>
+<text x="520.0" y="743.0" font-size="10.5" fill="#F3EAD3" text-anchor="middle" font-weight="700" font-family="&#x27;Segoe Print&#x27;,&#x27;Bradley Hand&#x27;,&#x27;Comic Sans MS&#x27;,cursive">level 2 · NPS 50</text>
+<ellipse cx="710.0" cy="752.0" rx="100.0" ry="10.0" fill="#000" opacity="0.35"/>
+<polygon points="638.0,618.0 782.0,618.0 798.0,700.0 622.0,700.0" fill="#B38B2C" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="638.0,618.0 782.0,618.0 785.0,634.0 635.0,634.0" fill="#000" opacity="0.25"/>
+<ellipse cx="678.0" cy="681.0" rx="23.0" ry="9.7" fill="#000" opacity="0.35"/>
+<ellipse cx="676.0" cy="677.0" rx="23.0" ry="9.7" fill="#9C7A1E" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="653.0" y="672.0" width="46.0" height="5.0" rx="0" fill="#9C7A1E"/>
+<ellipse cx="676.0" cy="672.0" rx="23.0" ry="9.7" fill="#D4AF37" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="676.0" cy="672.0" rx="16.1" ry="6.4" fill="none" stroke="#9C7A1E" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="622.0" y="700.0" width="176.0" height="50.0" rx="3" fill="#44291A" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="636.0" y="709.0" width="148.0" height="20.0" rx="2" fill="#D4AF37" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="710.0" y="723.0" font-size="10.5" fill="#2A2420" text-anchor="middle" font-weight="700" letter-spacing="1.2">OPS</text>
+<text x="710.0" y="743.0" font-size="10.5" fill="#B5332B" text-anchor="middle" font-weight="700" font-family="&#x27;Segoe Print&#x27;,&#x27;Bradley Hand&#x27;,&#x27;Comic Sans MS&#x27;,cursive">level 1 · skipped 1 qtr</text>
+<rect x="826.0" y="626.0" width="420.0" height="136.0" rx="6" fill="#1F4034" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="838.0" y="638.0" width="396.0" height="112.0" rx="3" fill="#2F5D4E"/>
+<rect x="852.0" y="648.0" width="196.0" height="44.0" rx="1" fill="#F3EAD3" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="950.0" y="666.0" font-size="11.5" fill="#2A2420" text-anchor="middle" font-weight="700" letter-spacing="1.5">FOUNDER&#x27;S ATTENTION</text>
+<text x="950.0" y="683.0" font-size="10.5" fill="#2A2420" text-anchor="middle" font-weight="400" font-style="italic">three a quarter. spend all three.</text>
+<ellipse cx="892.0" cy="731.0" rx="24.0" ry="10.1" fill="#000" opacity="0.35"/>
+<ellipse cx="890.0" cy="727.0" rx="24.0" ry="10.1" fill="#9C7A1E" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="866.0" y="722.0" width="48.0" height="5.0" rx="0" fill="#9C7A1E"/>
+<ellipse cx="890.0" cy="722.0" rx="24.0" ry="10.1" fill="#D4AF37" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="890.0" cy="722.0" rx="16.8" ry="6.7" fill="none" stroke="#9C7A1E" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="954.0" cy="731.0" rx="24.0" ry="10.1" fill="#000" opacity="0.35"/>
+<ellipse cx="952.0" cy="727.0" rx="24.0" ry="10.1" fill="#9C7A1E" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="928.0" y="722.0" width="48.0" height="5.0" rx="0" fill="#9C7A1E"/>
+<ellipse cx="952.0" cy="722.0" rx="24.0" ry="10.1" fill="#D4AF37" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="952.0" cy="722.0" rx="16.8" ry="6.7" fill="none" stroke="#9C7A1E" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="1014.0" cy="724.0" rx="24.0" ry="10.0" fill="none" stroke="#F3EAD3" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.6" stroke-dasharray="4 4"/>
+<ellipse cx="1166.0" cy="734.0" rx="44.0" ry="9.0" fill="#000" opacity="0.35"/>
+<rect x="1128.0" y="652.0" width="76.0" height="80.0" rx="8" fill="#EDE6D6" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1204 668 q28 4 22 26 q-4 14 -22 16" fill="none" stroke="#2A2420" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1204 668 q28 4 22 26 q-4 14 -22 16" fill="none" stroke="#EDE6D6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="1166.0" cy="654.0" rx="38.0" ry="8.0" fill="#4A2E1C" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1166.0" y="684.0" font-size="9.5" fill="#2A2420" text-anchor="middle" font-weight="700" letter-spacing="0.8">ASK ME</text>
+<text x="1166.0" y="696.5" font-size="9.5" fill="#2A2420" text-anchor="middle" font-weight="700" letter-spacing="0.8">ABOUT MY</text>
+<text x="1166.0" y="709.0" font-size="9.5" fill="#2A2420" text-anchor="middle" font-weight="700" letter-spacing="0.8">BURN RATE</text>
+<path d="M1010 716 C 860 540, 420 540, 190 600" fill="none" stroke="#F3EAD3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.75" stroke-dasharray="3 9"/>
+<ellipse cx="152.0" cy="609.0" rx="25.0" ry="10.5" fill="#000" opacity="0.35"/>
+<ellipse cx="150.0" cy="605.0" rx="25.0" ry="10.5" fill="#9C7A1E" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="125.0" y="600.0" width="50.0" height="5.0" rx="0" fill="#9C7A1E"/>
+<ellipse cx="150.0" cy="600.0" rx="25.0" ry="10.5" fill="#D4AF37" stroke="#2A2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="150.0" cy="600.0" rx="17.5" ry="7.0" fill="none" stroke="#9C7A1E" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(158.0 606.0) scale(1.2) rotate(14)">
+<path d="M0 0 q-4 -16 4 -18 q7 -1 8 8 l1 -12 q1 -7 7 -6 q5 1 5 7 l0 10 q2 -8 8 -6 q4 2 4 8 l-1 10 q4 -5 8 -2 q3 3 1 9 l-6 20 q-4 12 -18 12 q-14 0 -18 -12 z" fill="#E8B98F" stroke="#2A2420" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="4.0" y="44.0" width="34.0" height="38.0" rx="4" fill="#E9E4DA" stroke="#2A2420" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<rect x="430.0" y="584.0" width="264.0" height="22.0" rx="1" fill="#F3EAD3" stroke="#2A2420" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="562.0" y="599.0" font-size="10.5" fill="#2A2420" text-anchor="middle" font-weight="700" font-family="&#x27;Courier New&#x27;,Courier,monospace">Product 2 → 3: tech debt -3 a quarter</text>
+</svg>

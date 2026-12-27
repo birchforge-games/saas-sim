@@ -1,0 +1,337 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" font-family="&#x27;Trebuchet MS&#x27;,&#x27;Segoe UI&#x27;,Verdana,sans-serif" role="img">
+<title>The Cutaway: main play screen mockup</title>
+<rect x="0.0" y="0.0" width="1280.0" height="800.0" rx="0" fill="#E4EDF1"/>
+<polygon points="468.0,262.0 108.0,442.0 108.0,298.0 468.0,118.0" fill="#BFE0D6" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="468.0,262.0 828.0,442.0 828.0,298.0 468.0,118.0" fill="#D5EDE5" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="468.0,262.0 828.0,442.0 468.0,622.0 108.0,442.0" fill="#EBD3A8" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="504.0" y1="280.0" x2="144.0" y2="460.0" fill="none" stroke="#D9BD8B" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="540.0" y1="298.0" x2="180.0" y2="478.0" fill="none" stroke="#D9BD8B" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="576.0" y1="316.0" x2="216.0" y2="496.0" fill="none" stroke="#D9BD8B" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="612.0" y1="334.0" x2="252.0" y2="514.0" fill="none" stroke="#D9BD8B" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="648.0" y1="352.0" x2="288.0" y2="532.0" fill="none" stroke="#D9BD8B" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="684.0" y1="370.0" x2="324.0" y2="550.0" fill="none" stroke="#D9BD8B" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="720.0" y1="388.0" x2="360.0" y2="568.0" fill="none" stroke="#D9BD8B" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="756.0" y1="406.0" x2="396.0" y2="586.0" fill="none" stroke="#D9BD8B" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="792.0" y1="424.0" x2="432.0" y2="604.0" fill="none" stroke="#D9BD8B" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="108.0,442.0 468.0,622.0 468.0,634.6 108.0,454.6" fill="#BCA886" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="828.0,442.0 468.0,622.0 468.0,634.6 828.0,454.6" fill="#9B8B6E" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="475.2,388.0 583.2,442.0 482.4,492.4 374.4,438.4" fill="#F6E7C8" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="475.2,398.8 561.6,442.0 482.4,481.6 396.0,438.4" fill="none" stroke="#F0553A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<g transform="matrix(1 -0.5 0 1 108.0 298.0)">
+<rect x="196.0" y="26.0" width="120.0" height="70.0" rx="4" fill="#FFFFFF" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="204.0" y="42.0" font-size="10" fill="#22304A" text-anchor="start" font-weight="700">ROADMAP</text>
+<rect x="204.0" y="50.0" width="28.0" height="16.0" rx="1" fill="#FFE06B" stroke="#22304A" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="240.0" y="50.0" width="28.0" height="16.0" rx="1" fill="#FFE06B" stroke="#22304A" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="276.0" y="50.0" width="28.0" height="16.0" rx="1" fill="#9AD0FF" stroke="#22304A" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="204.0" y="71.0" width="28.0" height="16.0" rx="1" fill="#FFB3A6" stroke="#22304A" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="240.0" y="71.0" width="28.0" height="16.0" rx="1" fill="#9AD0FF" stroke="#22304A" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="276.0" y="71.0" width="28.0" height="16.0" rx="1" fill="#B8E6A8" stroke="#22304A" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="128.0" y="30.0" width="46.0" height="54.0" rx="3" fill="#FFFFFF" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="128.0" y="30.0" width="46.0" height="15.0" rx="3" fill="#F0553A" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="151.0" y="71.0" font-size="22" fill="#22304A" text-anchor="middle" font-weight="700">Q2</text>
+<text x="151.0" y="98.0" font-size="11" fill="#22304A" text-anchor="middle" font-weight="700">of 6</text>
+<rect x="24.0" y="44.0" width="74.0" height="100.0" rx="4" fill="#7A5A3C" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="32.0" y="52.0" width="58.0" height="40.0" rx="2" fill="#8E6B48" stroke="#22304A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="32.0" y="98.0" width="58.0" height="40.0" rx="2" fill="#8E6B48" stroke="#22304A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="88.0" cy="96.0" r="3.5" fill="#FFD76A" stroke="#22304A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="10.0" y="8.0" width="102.0" height="30.0" rx="6" fill="#22304A"/>
+<text x="61.0" y="21.0" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="700" letter-spacing="1.5">SERIES A</text>
+<circle cx="28.0" cy="30.0" r="4.5" fill="#D8432E" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="50.0" cy="30.0" r="4.5" fill="#1E9E6A" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="72.0" cy="30.0" r="4.5" fill="#D8432E" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="94.0" cy="30.0" r="4.5" fill="#1E9E6A" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="matrix(1 0.5 0 1 468.0 118.0)">
+<rect x="96.0" y="22.0" width="74.0" height="74.0" rx="3" fill="#FFFFFF" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="106.0,34.0 160.0,34.0 144.0,54.0 122.0,54.0" fill="#F0553A" stroke="#22304A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="122.0,57.0 144.0,57.0 138.0,72.0 128.0,72.0" fill="#F88D78" stroke="#22304A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="128.0" y="75.0" width="10.0" height="12.0" rx="0" fill="#FCC2B6" stroke="#22304A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="214.0" y="16.0" width="84.0" height="88.0" rx="3" fill="#C9A227" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="222.0" y="24.0" width="68.0" height="62.0" rx="0" fill="#EFE7D6" stroke="#22304A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="228.0" y="56.0" width="16.0" height="30.0" rx="6" fill="#55607A" stroke="#22304A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="236.0" cy="48.0" r="7.0" fill="#EBC3A0" stroke="#22304A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="233.0" y1="51.0" x2="239.0" y2="51.0" fill="none" stroke="#22304A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="248.0" y="56.0" width="16.0" height="30.0" rx="6" fill="#7A5560" stroke="#22304A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="256.0" cy="48.0" r="7.0" fill="#EBC3A0" stroke="#22304A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="253.0" y1="51.0" x2="259.0" y2="51.0" fill="none" stroke="#22304A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="268.0" y="56.0" width="16.0" height="30.0" rx="6" fill="#557A66" stroke="#22304A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="276.0" cy="48.0" r="7.0" fill="#EBC3A0" stroke="#22304A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="273.0" y1="51.0" x2="279.0" y2="51.0" fill="none" stroke="#22304A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="256.0" y="99.0" font-size="9.5" fill="#22304A" text-anchor="middle" font-weight="700" letter-spacing="1">THE BOARD</text>
+<rect x="312.0" y="30.0" width="40.0" height="60.0" rx="3" fill="#BDE3F5" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="332.0" y1="30.0" x2="332.0" y2="90.0" fill="none" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<polygon points="435.6,254.8 468.0,271.0 468.0,310.6 435.6,294.4" fill="#BFC3C6" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="500.4,254.8 468.0,271.0 468.0,310.6 500.4,294.4" fill="#999D9F" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="468.0,238.6 500.4,254.8 468.0,271.0 435.6,254.8" fill="#E9EEF2" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="451.0" y="192.8" width="34.0" height="60.0" rx="12" fill="#DDF2FB" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="451.0" y="210.8" width="34.0" height="42.0" rx="0" fill="#5BB8E8" clip-path="inset(0 round 0 0 12px 12px)"/>
+<rect x="451.0" y="192.8" width="34.0" height="60.0" rx="12" fill="none" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="451.0" y1="224.8" x2="460.0" y2="224.8" fill="none" stroke="#22304A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 2"/>
+<line x1="451.0" y1="238.8" x2="460.0" y2="238.8" fill="none" stroke="#22304A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 2"/>
+<polygon points="478.8,289.0 608.4,353.8 608.4,389.8 478.8,325.0" fill="#B18353" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="651.6,332.2 608.4,353.8 608.4,389.8 651.6,368.2" fill="#8F6943" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="522.0,267.4 651.6,332.2 608.4,353.8 478.8,289.0" fill="#D9A066" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="516.6,278.0 532.8,286.1 532.8,292.6 516.6,284.5" fill="#C4452F" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="545.4,279.8 532.8,286.1 532.8,292.6 545.4,286.3" fill="#9E3826" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="529.2,271.7 545.4,279.8 532.8,286.1 516.6,278.0" fill="#F0553A" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="559.8,299.6 576.0,307.7 576.0,314.2 559.8,306.1" fill="#C4452F" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="588.6,301.4 576.0,307.7 576.0,314.2 588.6,307.9" fill="#9E3826" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="572.4,293.3 588.6,301.4 576.0,307.7 559.8,299.6" fill="#F0553A" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="599.4,319.4 615.6,327.5 615.6,334.0 599.4,325.9" fill="#C4452F" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="628.2,321.2 615.6,327.5 615.6,334.0 628.2,327.7" fill="#9E3826" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="612.0,313.1 628.2,321.2 615.6,327.5 599.4,319.4" fill="#F0553A" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="482.4" cy="344.8" rx="13.0" ry="6.0" fill="#22304A" opacity="0.25"/>
+<rect x="472.4" y="308.8" width="20.0" height="34.0" rx="10" fill="#F0553A" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="482.4" cy="299.8" r="10.5" fill="#8D5B3A" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="478.9" cy="298.8" r="1.5" fill="#22304A"/>
+<circle cx="485.9" cy="298.8" r="1.5" fill="#22304A"/>
+<ellipse cx="525.6" cy="366.4" rx="13.0" ry="6.0" fill="#22304A" opacity="0.25"/>
+<rect x="515.6" y="330.4" width="20.0" height="34.0" rx="10" fill="#F0553A" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="525.6" cy="321.4" r="10.5" fill="#F2C9A0" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="522.1" cy="320.4" r="1.5" fill="#22304A"/>
+<circle cx="529.1" cy="320.4" r="1.5" fill="#22304A"/>
+<ellipse cx="565.2" cy="386.2" rx="13.0" ry="6.0" fill="#22304A" opacity="0.25"/>
+<rect x="555.2" y="350.2" width="20.0" height="34.0" rx="10" fill="#F0553A" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="565.2" cy="341.2" r="10.5" fill="#EBC3A0" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="561.7" cy="340.2" r="1.5" fill="#22304A"/>
+<circle cx="568.7" cy="340.2" r="1.5" fill="#22304A"/>
+<polygon points="626.4,341.2 644.4,350.2 644.4,386.2 626.4,377.2" fill="#9F764A" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="662.4,341.2 644.4,350.2 644.4,386.2 662.4,377.2" fill="#805F3C" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="644.4,332.2 662.4,341.2 644.4,350.2 626.4,341.2" fill="#C3905B" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M630.4 333.4 a12 12 0 0 1 24 0 z" fill="#FFD76A" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="642.4" cy="319.4" r="3.0" fill="#FFD76A" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="302.4,323.2 349.2,346.6 349.2,382.6 302.4,359.2" fill="#B18353" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="471.6,285.4 349.2,346.6 349.2,382.6 471.6,321.4" fill="#8F6943" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="424.8,262.0 471.6,285.4 349.2,346.6 302.4,323.2" fill="#D9A066" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="381.6,262.0 387.0,264.7 387.0,289.9 381.6,287.2" fill="#232F45" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="419.4,248.5 387.0,264.7 387.0,289.9 419.4,273.7" fill="#1C2638" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="414.0,245.8 419.4,248.5 387.0,264.7 381.6,262.0" fill="#2B3A55" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="327.6,289.0 333.0,291.7 333.0,316.9 327.6,314.2" fill="#232F45" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="365.4,275.5 333.0,291.7 333.0,316.9 365.4,300.7" fill="#1C2638" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="360.0,272.8 365.4,275.5 333.0,291.7 327.6,289.0" fill="#2B3A55" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="262.8,361.0 291.6,375.4 291.6,397.0 262.8,382.6" fill="#A48864" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="320.4,361.0 291.6,375.4 291.6,397.0 320.4,382.6" fill="#846E50" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="291.6,346.6 320.4,361.0 291.6,375.4 262.8,361.0" fill="#C9A77A" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="275.4,343.9 293.4,352.9 293.4,369.1 275.4,360.1" fill="#967856" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="311.4,343.9 293.4,352.9 293.4,369.1 311.4,360.1" fill="#796145" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="293.4,334.9 311.4,343.9 293.4,352.9 275.4,343.9" fill="#B8936A" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M275.2 398.4 q12 -22 26 -6 q10 12 22 -4" fill="none" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="453.6" cy="348.4" rx="13.0" ry="6.0" fill="#22304A" opacity="0.25"/>
+<rect x="443.6" y="312.4" width="20.0" height="34.0" rx="10" fill="#3D7DD8" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="453.6" cy="303.4" r="10.5" fill="#F2C9A0" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="450.1" cy="302.4" r="1.5" fill="#22304A"/>
+<circle cx="457.1" cy="302.4" r="1.5" fill="#22304A"/>
+<ellipse cx="399.6" cy="375.4" rx="13.0" ry="6.0" fill="#22304A" opacity="0.25"/>
+<rect x="389.6" y="339.4" width="20.0" height="34.0" rx="10" fill="#3D7DD8" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="399.6" cy="330.4" r="10.5" fill="#C68E5E" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="396.1" cy="329.4" r="1.5" fill="#22304A"/>
+<circle cx="403.1" cy="329.4" r="1.5" fill="#22304A"/>
+<polygon points="651.6,364.6 716.4,397.0 716.4,433.0 651.6,400.6" fill="#BFC3C6" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="748.8,380.8 716.4,397.0 716.4,433.0 748.8,416.8" fill="#999D9F" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="684.0,348.4 748.8,380.8 716.4,397.0 651.6,364.6" fill="#E9EEF2" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="671.4,336.7 693.0,347.5 693.0,376.3 671.4,365.5" fill="#303950" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="712.8,337.6 693.0,347.5 693.0,376.3 712.8,366.4" fill="#262E40" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="691.2,326.8 712.8,337.6 693.0,347.5 671.4,336.7" fill="#3B4662" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="727.2,362.8 759.6,379.0 759.6,454.6 727.2,438.4" fill="#C69018" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="792.0,362.8 759.6,379.0 759.6,454.6 792.0,438.4" fill="#9F7413" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="759.6,346.6 792.0,362.8 759.6,379.0 727.2,362.8" fill="#F2B01E" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="788.4" y1="427.6" x2="763.2" y2="440.2" fill="none" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="788.4" y1="402.4" x2="763.2" y2="415.0" fill="none" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="788.4" y1="377.2" x2="763.2" y2="389.8" fill="none" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="594.0,422.2 662.4,456.4 662.4,492.4 594.0,458.2" fill="#B18353" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="702.0,436.6 662.4,456.4 662.4,492.4 702.0,472.6" fill="#8F6943" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="633.6,402.4 702.0,436.6 662.4,456.4 594.0,422.2" fill="#D9A066" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="619.2,416.1 644.4,428.7 644.4,433.0 619.2,420.4" fill="#D1D1D1" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="662.4,419.7 644.4,428.7 644.4,433.0 662.4,424.0" fill="#A8A8A8" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="637.2,407.1 662.4,419.7 644.4,428.7 619.2,416.1" fill="#FFFFFF" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="615.6" cy="483.4" rx="13.0" ry="6.0" fill="#22304A" opacity="0.25"/>
+<rect x="605.6" y="447.4" width="20.0" height="34.0" rx="10" fill="#F2B01E" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="615.6" cy="438.4" r="10.5" fill="#C68E5E" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="612.1" cy="437.4" r="1.5" fill="#22304A"/>
+<circle cx="619.1" cy="437.4" r="1.5" fill="#22304A"/>
+<polygon points="262.8,397.0 356.4,443.8 356.4,479.8 262.8,433.0" fill="#B18353" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="396.0,424.0 356.4,443.8 356.4,479.8 396.0,460.0" fill="#8F6943" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="302.4,377.2 396.0,424.0 356.4,443.8 262.8,397.0" fill="#D9A066" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="304.2,369.1 336.6,385.3 336.6,406.9 304.2,390.7" fill="#232F45" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="342.0,382.6 336.6,385.3 336.6,406.9 342.0,404.2" fill="#1C2638" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="309.6,366.4 342.0,382.6 336.6,385.3 304.2,369.1" fill="#2B3A55" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="343.8,388.9 376.2,405.1 376.2,426.7 343.8,410.5" fill="#232F45" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="381.6,402.4 376.2,405.1 376.2,426.7 381.6,424.0" fill="#1C2638" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="349.2,386.2 381.6,402.4 376.2,405.1 343.8,388.9" fill="#2B3A55" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="280.8" cy="456.4" rx="13.0" ry="6.0" fill="#22304A" opacity="0.25"/>
+<rect x="270.8" y="420.4" width="20.0" height="34.0" rx="10" fill="#2BB58A" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="280.8" cy="411.4" r="10.5" fill="#F2C9A0" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="277.3" cy="410.4" r="1.5" fill="#22304A"/>
+<circle cx="284.3" cy="410.4" r="1.5" fill="#22304A"/>
+<path d="M269.8 410.4 a11 11 0 0 1 22 0" fill="none" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="266.8" y="408.4" width="5.0" height="8.0" rx="2" fill="#22304A"/>
+<ellipse cx="320.4" cy="476.2" rx="13.0" ry="6.0" fill="#22304A" opacity="0.25"/>
+<rect x="310.4" y="440.2" width="20.0" height="34.0" rx="10" fill="#2BB58A" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="320.4" cy="431.2" r="10.5" fill="#8D5B3A" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="316.9" cy="430.2" r="1.5" fill="#22304A"/>
+<circle cx="323.9" cy="430.2" r="1.5" fill="#22304A"/>
+<path d="M309.4 430.2 a11 11 0 0 1 22 0" fill="none" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="306.4" y="428.2" width="5.0" height="8.0" rx="2" fill="#22304A"/>
+<polygon points="363.6,474.4 385.2,485.2 385.2,505.0 363.6,494.2" fill="#A4513C" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="406.8,474.4 385.2,485.2 385.2,505.0 406.8,494.2" fill="#844130" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="385.2,463.6 406.8,474.4 385.2,485.2 363.6,474.4" fill="#C8634A" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="375.2" cy="456.4" rx="9.0" ry="16.0" fill="#3FA963" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="394.2" cy="454.4" rx="9.0" ry="18.0" fill="#3FA963" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="385.2" cy="444.4" rx="8.0" ry="18.0" fill="#3FA963" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="468.0" cy="528.4" rx="13.0" ry="6.0" fill="#22304A" opacity="0.25"/>
+<rect x="458.0" y="492.4" width="20.0" height="34.0" rx="10" fill="#6B4FA8" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="468.0" cy="483.4" r="10.5" fill="#F2C9A0" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="464.5" cy="482.4" r="1.5" fill="#22304A"/>
+<circle cx="471.5" cy="482.4" r="1.5" fill="#22304A"/>
+<text x="468.0" y="548.4" font-size="12" fill="#22304A" text-anchor="middle" font-weight="700">you</text>
+<line x1="235.2" y1="143.2" x2="325.2" y2="238.2" fill="none" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="325.2" cy="238.2" r="4.0" fill="#22304A"/>
+<rect x="139.2" y="122.2" width="200.0" height="50.0" rx="10" fill="#22304A" opacity="0.9"/>
+<rect x="135.2" y="118.2" width="200.0" height="50.0" rx="10" fill="#FFFFFF" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="135.2" y="118.2" width="12.0" height="50.0" rx="0" fill="#3D7DD8" clip-path="inset(0 round 10px 0 0 10px)"/>
+<rect x="135.2" y="118.2" width="200.0" height="50.0" rx="10" fill="none" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="157.2" y="138.2" font-size="13.5" fill="#22304A" text-anchor="start" font-weight="700">PRODUCT</text>
+<circle cx="163.2" cy="153.2" r="5.5" fill="#3D7DD8" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="178.2" cy="153.2" r="5.5" fill="#3D7DD8" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="193.2" cy="153.2" r="5.5" fill="#FFFFFF" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="208.2" cy="153.2" r="5.5" fill="#FFFFFF" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="223.2" cy="153.2" r="5.5" fill="#FFFFFF" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="325.2" y="157.2" font-size="12" fill="#22304A" text-anchor="end" font-weight="700">tech debt 20</text>
+<line x1="698.2" y1="158.4" x2="595.2" y2="263.4" fill="none" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="595.2" cy="263.4" r="4.0" fill="#22304A"/>
+<rect x="609.2" y="137.4" width="186.0" height="50.0" rx="10" fill="#22304A" opacity="0.9"/>
+<rect x="605.2" y="133.4" width="186.0" height="50.0" rx="10" fill="#FFFFFF" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="605.2" y="133.4" width="12.0" height="50.0" rx="0" fill="#F0553A" clip-path="inset(0 round 10px 0 0 10px)"/>
+<rect x="605.2" y="133.4" width="186.0" height="50.0" rx="10" fill="none" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="627.2" y="153.4" font-size="13.5" fill="#22304A" text-anchor="start" font-weight="700">SALES &amp; MARKETING</text>
+<circle cx="633.2" cy="168.4" r="5.5" fill="#F0553A" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="648.2" cy="168.4" r="5.5" fill="#F0553A" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="663.2" cy="168.4" r="5.5" fill="#F0553A" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="678.2" cy="168.4" r="5.5" fill="#FFFFFF" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="693.2" cy="168.4" r="5.5" fill="#FFFFFF" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="781.2" y="172.4" font-size="12" fill="#22304A" text-anchor="end" font-weight="700"></text>
+<line x1="160.0" y1="565.0" x2="321.2" y2="432.0" fill="none" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="321.2" cy="432.0" r="4.0" fill="#22304A"/>
+<rect x="64.0" y="544.0" width="200.0" height="50.0" rx="10" fill="#22304A" opacity="0.9"/>
+<rect x="60.0" y="540.0" width="200.0" height="50.0" rx="10" fill="#FFFFFF" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="60.0" y="540.0" width="12.0" height="50.0" rx="0" fill="#2BB58A" clip-path="inset(0 round 10px 0 0 10px)"/>
+<rect x="60.0" y="540.0" width="200.0" height="50.0" rx="10" fill="none" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="82.0" y="560.0" font-size="13.5" fill="#22304A" text-anchor="start" font-weight="700">CUSTOMER SUCCESS</text>
+<circle cx="88.0" cy="575.0" r="5.5" fill="#2BB58A" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="103.0" cy="575.0" r="5.5" fill="#2BB58A" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="118.0" cy="575.0" r="5.5" fill="#FFFFFF" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="133.0" cy="575.0" r="5.5" fill="#FFFFFF" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="148.0" cy="575.0" r="5.5" fill="#FFFFFF" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="250.0" y="579.0" font-size="12" fill="#22304A" text-anchor="end" font-weight="700">NPS 50</text>
+<line x1="776.0" y1="545.0" x2="624.4" y2="468.6" fill="none" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="624.4" cy="468.6" r="4.0" fill="#22304A"/>
+<rect x="680.0" y="524.0" width="200.0" height="50.0" rx="10" fill="#22304A" opacity="0.9"/>
+<rect x="676.0" y="520.0" width="200.0" height="50.0" rx="10" fill="#FFFFFF" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="676.0" y="520.0" width="12.0" height="50.0" rx="0" fill="#F2B01E" clip-path="inset(0 round 10px 0 0 10px)"/>
+<rect x="676.0" y="520.0" width="200.0" height="50.0" rx="10" fill="none" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="698.0" y="540.0" font-size="13.5" fill="#22304A" text-anchor="start" font-weight="700">OPS</text>
+<circle cx="704.0" cy="555.0" r="5.5" fill="#F2B01E" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="719.0" cy="555.0" r="5.5" fill="#FFFFFF" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="734.0" cy="555.0" r="5.5" fill="#FFFFFF" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="749.0" cy="555.0" r="5.5" fill="#FFFFFF" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="764.0" cy="555.0" r="5.5" fill="#FFFFFF" stroke="#22304A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="866.0" y="559.0" font-size="12" fill="#D8432E" text-anchor="end" font-weight="700">skipped 1 qtr</text>
+<rect x="413.0" y="145.8" width="116.0" height="40.0" rx="8" fill="#22304A" opacity="0.9"/>
+<rect x="410.0" y="142.8" width="116.0" height="40.0" rx="8" fill="#EAF7FF" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="468.0" y="158.8" font-size="10" fill="#22304A" text-anchor="middle" font-weight="700" letter-spacing="1.5">CASH</text>
+<text x="468.0" y="174.8" font-size="14" fill="#22304A" text-anchor="middle" font-weight="700">$1,420,000</text>
+<line x1="468.0" y1="182.8" x2="468.0" y2="192.8" fill="none" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="40.0" y="46.0" font-size="30" fill="#22304A" text-anchor="start" font-weight="700">SaaS Sim</text>
+<text x="40.0" y="68.0" font-size="13" fill="#22304A" text-anchor="start" font-weight="400" opacity="0.75">Manage the business. Survive the shareholders.</text>
+<rect x="404.0" y="26.0" width="150.0" height="54.0" rx="12" fill="#22304A" opacity="0.9"/>
+<rect x="400.0" y="22.0" width="150.0" height="54.0" rx="12" fill="#FFFFFF" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="414.0" y="42.0" font-size="10.5" fill="#22304A" text-anchor="start" font-weight="700" letter-spacing="1.2" opacity="0.7">QUARTER</text>
+<text x="414.0" y="65.0" font-size="19" fill="#22304A" text-anchor="start" font-weight="700">2 of 6</text>
+<rect x="570.0" y="26.0" width="150.0" height="54.0" rx="12" fill="#22304A" opacity="0.9"/>
+<rect x="566.0" y="22.0" width="150.0" height="54.0" rx="12" fill="#FFFFFF" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="580.0" y="42.0" font-size="10.5" fill="#22304A" text-anchor="start" font-weight="700" letter-spacing="1.2" opacity="0.7">RUNWAY</text>
+<text x="580.0" y="65.0" font-size="19" fill="#1E9E6A" text-anchor="start" font-weight="700">26 months</text>
+<rect x="736.0" y="26.0" width="150.0" height="54.0" rx="12" fill="#22304A" opacity="0.9"/>
+<rect x="732.0" y="22.0" width="150.0" height="54.0" rx="12" fill="#FFFFFF" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="746.0" y="42.0" font-size="10.5" fill="#22304A" text-anchor="start" font-weight="700" letter-spacing="1.2" opacity="0.7">ARR</text>
+<text x="746.0" y="65.0" font-size="19" fill="#22304A" text-anchor="start" font-weight="700">$310K</text>
+<rect x="902.0" y="26.0" width="150.0" height="54.0" rx="12" fill="#22304A" opacity="0.9"/>
+<rect x="898.0" y="22.0" width="150.0" height="54.0" rx="12" fill="#FFFFFF" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="912.0" y="42.0" font-size="10.5" fill="#22304A" text-anchor="start" font-weight="700" letter-spacing="1.2" opacity="0.7">SERIES A NEEDS</text>
+<text x="912.0" y="65.0" font-size="19" fill="#22304A" text-anchor="start" font-weight="700">$1.2M ARR</text>
+<rect x="913.0" y="113.0" width="336.0" height="300.0" rx="14" fill="#22304A" opacity="0.9"/>
+<rect x="908.0" y="108.0" width="336.0" height="300.0" rx="14" fill="#FFFDF6" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1026.0" y="96.0" width="100.0" height="26.0" rx="6" fill="#8D99AE" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="928.0" y="150.0" font-size="20" fill="#22304A" text-anchor="start" font-weight="700">Quarter 2 plan</text>
+<text x="928.0" y="170.0" font-size="12.5" fill="#22304A" text-anchor="start" font-weight="400" opacity="0.75">What this quarter should look like.</text>
+<line x1="928.0" y1="214.0" x2="1224.0" y2="214.0" fill="none" stroke="#D8D2C2" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="928.0" y="204.0" font-size="14.5" fill="#22304A" text-anchor="start" font-weight="400">New bookings</text>
+<text x="1224.0" y="204.0" font-size="14.5" fill="#1E9E6A" text-anchor="end" font-weight="700">+$11,200 MRR</text>
+<line x1="928.0" y1="248.0" x2="1224.0" y2="248.0" fill="none" stroke="#D8D2C2" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="928.0" y="238.0" font-size="14.5" fill="#22304A" text-anchor="start" font-weight="400">Lost to churn</text>
+<text x="1224.0" y="238.0" font-size="14.5" fill="#D8432E" text-anchor="end" font-weight="700">-$2,100 MRR</text>
+<line x1="928.0" y1="282.0" x2="1224.0" y2="282.0" fill="none" stroke="#D8D2C2" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="928.0" y="272.0" font-size="14.5" fill="#22304A" text-anchor="start" font-weight="400">Spend</text>
+<text x="1224.0" y="272.0" font-size="14.5" fill="#22304A" text-anchor="end" font-weight="700">$58,400 a month</text>
+<line x1="928.0" y1="316.0" x2="1224.0" y2="316.0" fill="none" stroke="#D8D2C2" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="928.0" y="306.0" font-size="14.5" fill="#22304A" text-anchor="start" font-weight="400">Runway after</text>
+<text x="1224.0" y="306.0" font-size="14.5" fill="#22304A" text-anchor="end" font-weight="700">24 months</text>
+<text x="928.0" y="350.0" font-size="12.5" fill="#22304A" text-anchor="start" font-weight="400" opacity="0.8">The forecast already includes the usual</text>
+<text x="928.0" y="367.0" font-size="12.5" fill="#22304A" text-anchor="start" font-weight="400" opacity="0.8">shortfall. Plans rarely survive the quarter.</text>
+<rect x="913.0" y="431.0" width="336.0" height="214.0" rx="14" fill="#22304A" opacity="0.9"/>
+<rect x="908.0" y="426.0" width="336.0" height="214.0" rx="14" fill="#FFFFFF" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="928.0" y="456.0" font-size="18" fill="#22304A" text-anchor="start" font-weight="700">The Series A door</text>
+<text x="928.0" y="475.0" font-size="12.5" fill="#22304A" text-anchor="start" font-weight="400" opacity="0.75">Opens at the end of Q6 if all four are green.</text>
+<circle cx="938.0" cy="501.0" r="9.0" fill="#D8432E" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="938.0" y="505.0" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="700">✗</text>
+<text x="958.0" y="506.0" font-size="14.5" fill="#22304A" text-anchor="start" font-weight="700">ARR</text>
+<text x="1224.0" y="506.0" font-size="13.5" fill="#22304A" text-anchor="end" font-weight="400">$310K of $1.2M</text>
+<circle cx="938.0" cy="533.0" r="9.0" fill="#1E9E6A" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="938.0" y="537.0" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="700">✓</text>
+<text x="958.0" y="538.0" font-size="14.5" fill="#22304A" text-anchor="start" font-weight="700">Growth</text>
+<text x="1224.0" y="538.0" font-size="13.5" fill="#22304A" text-anchor="end" font-weight="400">22% of 15%</text>
+<circle cx="938.0" cy="565.0" r="9.0" fill="#D8432E" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="938.0" y="569.0" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="700">✗</text>
+<text x="958.0" y="570.0" font-size="14.5" fill="#22304A" text-anchor="start" font-weight="700">NRR</text>
+<text x="1224.0" y="570.0" font-size="13.5" fill="#22304A" text-anchor="end" font-weight="400">96% of 100%</text>
+<circle cx="938.0" cy="597.0" r="9.0" fill="#1E9E6A" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="938.0" y="601.0" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="700">✓</text>
+<text x="958.0" y="602.0" font-size="14.5" fill="#22304A" text-anchor="start" font-weight="700">Investor confidence</text>
+<text x="1224.0" y="602.0" font-size="13.5" fill="#22304A" text-anchor="end" font-weight="400">63 of 50</text>
+<rect x="914.0" y="668.0" width="336.0" height="62.0" rx="16" fill="#22304A"/>
+<rect x="908.0" y="660.0" width="336.0" height="62.0" rx="16" fill="#F0553A" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1076.0" y="699.0" font-size="22" fill="#FFFFFF" text-anchor="middle" font-weight="700">Run the quarter  ▶</text>
+<text x="1076.0" y="752.0" font-size="11.5" fill="#22304A" text-anchor="middle" font-weight="400" opacity="0.6">Mockup. Numbers are examples.</text>
+<rect x="65.0" y="677.0" width="800.0" height="100.0" rx="16" fill="#22304A" opacity="0.9"/>
+<rect x="60.0" y="672.0" width="800.0" height="100.0" rx="16" fill="#FFFDF6" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="84.0" y="708.0" font-size="19" fill="#22304A" text-anchor="start" font-weight="700">3 coffees this quarter</text>
+<text x="84.0" y="730.0" font-size="12.5" fill="#22304A" text-anchor="start" font-weight="400" opacity="0.8">Drag one to a team to level it up. Levels are permanent.</text>
+<text x="84.0" y="747.0" font-size="12.5" fill="#22304A" text-anchor="start" font-weight="400" opacity="0.8">A team that gets no coffee for two quarters slips a level.</text>
+<circle cx="523.0" cy="726.0" r="22.0" fill="#22304A" opacity="0.9"/>
+<circle cx="520.0" cy="722.0" r="22.0" fill="#FFF6E3" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M531.0 713.0 q14 0 14 9 q0 9 -14 9" fill="none" stroke="#22304A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="520.0" cy="722.0" r="13.6" fill="#6B3F22" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M512.0 720.0 q5 -5 10 0" fill="none" stroke="#C89B6E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="587.0" cy="726.0" r="22.0" fill="#22304A" opacity="0.9"/>
+<circle cx="584.0" cy="722.0" r="22.0" fill="#FFF6E3" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M595.0 713.0 q14 0 14 9 q0 9 -14 9" fill="none" stroke="#22304A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="584.0" cy="722.0" r="13.6" fill="#6B3F22" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M576.0 720.0 q5 -5 10 0" fill="none" stroke="#C89B6E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="648.0" cy="722.0" r="22.0" fill="none" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.45" stroke-dasharray="5 5"/>
+<rect x="730.0" y="702.0" width="104.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="782.0" y="728.0" font-size="14" fill="#22304A" text-anchor="middle" font-weight="700">Take back</text>
+<path d="M648 700 C 600 560, 420 520, 465.6 370.2" fill="none" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 8"/>
+<circle cx="464.6" cy="360.2" r="22.0" fill="#22304A" opacity="0.9"/>
+<circle cx="461.6" cy="356.2" r="22.0" fill="#FFF6E3" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M472.6 347.2 q14 0 14 9 q0 9 -14 9" fill="none" stroke="#22304A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="461.6" cy="356.2" r="13.6" fill="#6B3F22" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M453.6 354.2 q5 -5 10 0" fill="none" stroke="#C89B6E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(465.6 380.2) scale(0.95)">
+<path d="M0 0 q-4 -16 4 -18 q7 -1 8 8 l1 -12 q1 -7 7 -6 q5 1 5 7 l0 10 q2 -8 8 -6 q4 2 4 8 l-1 10 q4 -5 8 -2 q3 3 1 9 l-6 20 q-4 12 -18 12 q-14 0 -18 -12 z" fill="#FFFFFF" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<rect x="408.6" y="437.2" width="196.0" height="46.0" rx="10" fill="#22304A" opacity="0.9"/>
+<rect x="405.6" y="434.2" width="196.0" height="46.0" rx="10" fill="#3D7DD8" stroke="#22304A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="417.6" y="453.2" font-size="14" fill="#FFFFFF" text-anchor="start" font-weight="700">Product 2 → 3</text>
+<text x="417.6" y="470.2" font-size="10.8" fill="#FFFFFF" text-anchor="start" font-weight="400">tech debt -3, more word of mouth</text>
+</svg>
