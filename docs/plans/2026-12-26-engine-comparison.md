@@ -1,6 +1,6 @@
 # Engine comparison: where the 3D game gets built
 
-Date: 2026-12-26. Status: **drafted, waiting on Brandon's choice.** Nothing is built.
+Date: 2026-12-26. Status: **decided: Unity (Brandon, 2026-12-26).** Nothing is built yet.
 
 ## What is decided
 
@@ -60,3 +60,16 @@ Then the cold-player playtest (Milestone 4).
 2. **What draws you to Unreal?** If it is the look, a picture or a game you have in mind would settle whether Unity can reach it. If it is wanting to learn Unreal, that is a fair reason and changes the answer.
 3. **Port and pin, or keep the JavaScript as the model?** *Recommended: port and pin.*
 4. **Does the new project live in this repository or a new one?** *Recommended: a new one, with this repository kept as the reference build and its live page left up.*
+
+## Brandon's answers (2026-12-26)
+
+- **Engine: Unity.** Brandon has also joined the beta of Unity Spark, Unity's prompt-based game generation. Planned use: the office, props and trying looks. The simulation is still ported by hand and pinned to the cent; a generated one would not reproduce the balance. No agent has used Spark yet.
+- **Style: not set.** The first build is a grey-box Cutaway office (plain shapes), so no look is committed; the style is chosen on top of a working office.
+- Questions 3 and 4 not answered; the recommendations stand as the working plan (port and pin; a new repository, with this one and its live page kept as the reference). Creating the repository still needs Brandon's go-ahead in the session that does it.
+
+## Where the next session starts
+
+1. Create the Unity project in a new repository (editors 6000.6 and 6000.7 are installed on Brandon's PC).
+2. Port the simulation from `index.html` (`CONFIG`, `freshState`, `finishQuarterMath`, `computeProjectedQuarter`, the firedrills, the persuasion core, the three seeded random streams) as a plain C# module with no engine code.
+3. Check it against the four pinned games (`GOLDEN` in `tools/harness.html`), then reproduce the win-rate table in [../STATUS.md](../STATUS.md) headless.
+4. Grey-box the Cutaway office from game state, with drag allocation; then the call as a close-up; then the cold-player playtest.
