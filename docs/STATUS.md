@@ -70,6 +70,3 @@ In order ([plans/2026-12-23-resume-plan.md](plans/2026-12-23-resume-plan.md)):
 - 2026-12-20: the balance harness and the test command added (`tools/`); SETUP and AGENTS updated.
 - 2026-12-20: `variability-system` reviewed against the plan; hypergrowth strain moved to `hypergrowth-strain`; seeded random streams added; `main` merged into the branch.
 - 2026-12-16: the repo brought up to the studio's game repo standard: `AGENTS.md` (from `CLAUDE.md`, which now points to it), `GEMINI.md`, and `docs/` with the GDD, roadmap, status, setup and credits; the Notion design notes moved into `docs/GDD.md`, `docs/ROADMAP.md` and `docs/plans/`.
-- 2026-12-12: the variability work pushed to `variability-system` (WIP).
-- 2026-12-12: the repo moved to `birchforge-games`.
-- 2026-08-25: playtest rounds 6-7 shipped (QoQ deltas in the review, persistent gate chips); the variability design pass and the reprioritization session.
